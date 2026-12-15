@@ -1,0 +1,806 @@
+{
+  "version": 1,
+  "source": "expected_sats = max(1, ceil(fiat * 100000000 / rate)); threshold_sats = max(1, ceil(fiat * (100 - tolerance) / 100 * 100000000 / rate)), the tolerance applied to the fiat price before conversion, then rounded up, never below 1 satoshi. Computed exactly (rational arithmetic) and checked with Python decimal at precision 50 and 200. outcome: unpaid when received_sats = 0; paid_partial when 0 < received_sats < threshold_sats; paid_over when received_sats > expected_sats (a rounding surplus is not overpaid because expected_sats is already rounded up); paid otherwise. tolerance is a percent from 0 to 100.",
+  "cases": [
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 0%, received = nothing received",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "0",
+      "expected_sats": 209033570,
+      "threshold_sats": 209033570,
+      "received_sats": 0,
+      "outcome": "unpaid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 0%, received = threshold - 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "0",
+      "expected_sats": 209033570,
+      "threshold_sats": 209033570,
+      "received_sats": 209033569,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 0%, received = threshold = expected",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "0",
+      "expected_sats": 209033570,
+      "threshold_sats": 209033570,
+      "received_sats": 209033570,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 0%, received = expected + 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "0",
+      "expected_sats": 209033570,
+      "threshold_sats": 209033570,
+      "received_sats": 209033571,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 1%, received = threshold - 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "1",
+      "expected_sats": 209033570,
+      "threshold_sats": 206943235,
+      "received_sats": 206943234,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 1%, received = threshold",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "1",
+      "expected_sats": 209033570,
+      "threshold_sats": 206943235,
+      "received_sats": 206943235,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 1%, received = expected",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "1",
+      "expected_sats": 209033570,
+      "threshold_sats": 206943235,
+      "received_sats": 209033570,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 1%, received = expected + 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "1",
+      "expected_sats": 209033570,
+      "threshold_sats": 206943235,
+      "received_sats": 209033571,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 2.5%, received = threshold - 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "2.5",
+      "expected_sats": 209033570,
+      "threshold_sats": 203807731,
+      "received_sats": 203807730,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 2.5%, received = threshold",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "2.5",
+      "expected_sats": 209033570,
+      "threshold_sats": 203807731,
+      "received_sats": 203807731,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 2.5%, received = expected",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "2.5",
+      "expected_sats": 209033570,
+      "threshold_sats": 203807731,
+      "received_sats": 209033570,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 2.5%, received = expected + 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "2.5",
+      "expected_sats": 209033570,
+      "threshold_sats": 203807731,
+      "received_sats": 209033571,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 99.99%, received = threshold - 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "99.99",
+      "expected_sats": 209033570,
+      "threshold_sats": 20904,
+      "received_sats": 20903,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 99.99%, received = threshold",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "99.99",
+      "expected_sats": 209033570,
+      "threshold_sats": 20904,
+      "received_sats": 20904,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 99.99%, received = expected",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "99.99",
+      "expected_sats": 209033570,
+      "threshold_sats": 20904,
+      "received_sats": 209033570,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 99.99%, received = expected + 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "99.99",
+      "expected_sats": 209033570,
+      "threshold_sats": 20904,
+      "received_sats": 209033571,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 100%, received = threshold - 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "100",
+      "expected_sats": 209033570,
+      "threshold_sats": 1,
+      "received_sats": 0,
+      "outcome": "unpaid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 100%, received = threshold",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "100",
+      "expected_sats": 209033570,
+      "threshold_sats": 1,
+      "received_sats": 1,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 100%, received = expected",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "100",
+      "expected_sats": 209033570,
+      "threshold_sats": 1,
+      "received_sats": 209033570,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD 100.00 at rate 47.83920594587312, tolerance 100%, received = expected + 1",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "tolerance": "100",
+      "expected_sats": 209033570,
+      "threshold_sats": 1,
+      "received_sats": 209033571,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 0%, received = nothing received",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "0",
+      "expected_sats": 103714357,
+      "threshold_sats": 103714357,
+      "received_sats": 0,
+      "outcome": "unpaid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 0%, received = threshold - 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "0",
+      "expected_sats": 103714357,
+      "threshold_sats": 103714357,
+      "received_sats": 103714356,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 0%, received = threshold = expected",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "0",
+      "expected_sats": 103714357,
+      "threshold_sats": 103714357,
+      "received_sats": 103714357,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 0%, received = expected + 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "0",
+      "expected_sats": 103714357,
+      "threshold_sats": 103714357,
+      "received_sats": 103714358,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 1%, received = threshold - 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "1",
+      "expected_sats": 103714357,
+      "threshold_sats": 102677214,
+      "received_sats": 102677213,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 1%, received = threshold",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "1",
+      "expected_sats": 103714357,
+      "threshold_sats": 102677214,
+      "received_sats": 102677214,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 1%, received = expected",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "1",
+      "expected_sats": 103714357,
+      "threshold_sats": 102677214,
+      "received_sats": 103714357,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 1%, received = expected + 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "1",
+      "expected_sats": 103714357,
+      "threshold_sats": 102677214,
+      "received_sats": 103714358,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 2.5%, received = threshold - 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "2.5",
+      "expected_sats": 103714357,
+      "threshold_sats": 101121498,
+      "received_sats": 101121497,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 2.5%, received = threshold",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "2.5",
+      "expected_sats": 103714357,
+      "threshold_sats": 101121498,
+      "received_sats": 101121498,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 2.5%, received = expected",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "2.5",
+      "expected_sats": 103714357,
+      "threshold_sats": 101121498,
+      "received_sats": 103714357,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 2.5%, received = expected + 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "2.5",
+      "expected_sats": 103714357,
+      "threshold_sats": 101121498,
+      "received_sats": 103714358,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 99.99%, received = threshold - 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "99.99",
+      "expected_sats": 103714357,
+      "threshold_sats": 10372,
+      "received_sats": 10371,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 99.99%, received = threshold",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "99.99",
+      "expected_sats": 103714357,
+      "threshold_sats": 10372,
+      "received_sats": 10372,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 99.99%, received = expected",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "99.99",
+      "expected_sats": 103714357,
+      "threshold_sats": 10372,
+      "received_sats": 103714357,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 99.99%, received = expected + 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "99.99",
+      "expected_sats": 103714357,
+      "threshold_sats": 10372,
+      "received_sats": 103714358,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 100%, received = threshold - 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "100",
+      "expected_sats": 103714357,
+      "threshold_sats": 1,
+      "received_sats": 0,
+      "outcome": "unpaid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 100%, received = threshold",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "100",
+      "expected_sats": 103714357,
+      "threshold_sats": 1,
+      "received_sats": 1,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 100%, received = expected",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "100",
+      "expected_sats": 103714357,
+      "threshold_sats": 1,
+      "received_sats": 103714357,
+      "outcome": "paid"
+    },
+    {
+      "name": "JPY 7500 at rate 7231.4, tolerance 100%, received = expected + 1",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "tolerance": "100",
+      "expected_sats": 103714357,
+      "threshold_sats": 1,
+      "received_sats": 103714358,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 0%, received = nothing received",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "0",
+      "expected_sats": 68310093,
+      "threshold_sats": 68310093,
+      "received_sats": 0,
+      "outcome": "unpaid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 0%, received = threshold - 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "0",
+      "expected_sats": 68310093,
+      "threshold_sats": 68310093,
+      "received_sats": 68310092,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 0%, received = threshold = expected",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "0",
+      "expected_sats": 68310093,
+      "threshold_sats": 68310093,
+      "received_sats": 68310093,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 0%, received = expected + 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "0",
+      "expected_sats": 68310093,
+      "threshold_sats": 68310093,
+      "received_sats": 68310094,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 1%, received = threshold - 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "1",
+      "expected_sats": 68310093,
+      "threshold_sats": 67626993,
+      "received_sats": 67626992,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 1%, received = threshold",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "1",
+      "expected_sats": 68310093,
+      "threshold_sats": 67626993,
+      "received_sats": 67626993,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 1%, received = expected",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "1",
+      "expected_sats": 68310093,
+      "threshold_sats": 67626993,
+      "received_sats": 68310093,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 1%, received = expected + 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "1",
+      "expected_sats": 68310093,
+      "threshold_sats": 67626993,
+      "received_sats": 68310094,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 2.5%, received = threshold - 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "2.5",
+      "expected_sats": 68310093,
+      "threshold_sats": 66602341,
+      "received_sats": 66602340,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 2.5%, received = threshold",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "2.5",
+      "expected_sats": 68310093,
+      "threshold_sats": 66602341,
+      "received_sats": 66602341,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 2.5%, received = expected",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "2.5",
+      "expected_sats": 68310093,
+      "threshold_sats": 66602341,
+      "received_sats": 68310093,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 2.5%, received = expected + 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "2.5",
+      "expected_sats": 68310093,
+      "threshold_sats": 66602341,
+      "received_sats": 68310094,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 99.99%, received = threshold - 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "99.99",
+      "expected_sats": 68310093,
+      "threshold_sats": 6832,
+      "received_sats": 6831,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 99.99%, received = threshold",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "99.99",
+      "expected_sats": 68310093,
+      "threshold_sats": 6832,
+      "received_sats": 6832,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 99.99%, received = expected",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "99.99",
+      "expected_sats": 68310093,
+      "threshold_sats": 6832,
+      "received_sats": 68310093,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 99.99%, received = expected + 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "99.99",
+      "expected_sats": 68310093,
+      "threshold_sats": 6832,
+      "received_sats": 68310094,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 100%, received = threshold - 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "100",
+      "expected_sats": 68310093,
+      "threshold_sats": 1,
+      "received_sats": 0,
+      "outcome": "unpaid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 100%, received = threshold",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "100",
+      "expected_sats": 68310093,
+      "threshold_sats": 1,
+      "received_sats": 1,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 100%, received = expected",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "100",
+      "expected_sats": 68310093,
+      "threshold_sats": 1,
+      "received_sats": 68310093,
+      "outcome": "paid"
+    },
+    {
+      "name": "BHD-style 12.345 at rate 18.072, tolerance 100%, received = expected + 1",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "tolerance": "100",
+      "expected_sats": 68310093,
+      "threshold_sats": 1,
+      "received_sats": 68310094,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 0%, received = nothing received",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "0",
+      "expected_sats": 20899,
+      "threshold_sats": 20899,
+      "received_sats": 0,
+      "outcome": "unpaid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 0%, received = threshold - 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "0",
+      "expected_sats": 20899,
+      "threshold_sats": 20899,
+      "received_sats": 20898,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 0%, received = threshold = expected",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "0",
+      "expected_sats": 20899,
+      "threshold_sats": 20899,
+      "received_sats": 20899,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 0%, received = expected + 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "0",
+      "expected_sats": 20899,
+      "threshold_sats": 20899,
+      "received_sats": 20900,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 1%, received = threshold - 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "1",
+      "expected_sats": 20899,
+      "threshold_sats": 20690,
+      "received_sats": 20689,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 1%, received = threshold",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "1",
+      "expected_sats": 20899,
+      "threshold_sats": 20690,
+      "received_sats": 20690,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 1%, received = expected",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "1",
+      "expected_sats": 20899,
+      "threshold_sats": 20690,
+      "received_sats": 20899,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 1%, received = expected + 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "1",
+      "expected_sats": 20899,
+      "threshold_sats": 20690,
+      "received_sats": 20900,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 2.5%, received = threshold - 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "2.5",
+      "expected_sats": 20899,
+      "threshold_sats": 20377,
+      "received_sats": 20376,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 2.5%, received = threshold",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "2.5",
+      "expected_sats": 20899,
+      "threshold_sats": 20377,
+      "received_sats": 20377,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 2.5%, received = expected",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "2.5",
+      "expected_sats": 20899,
+      "threshold_sats": 20377,
+      "received_sats": 20899,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 2.5%, received = expected + 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "2.5",
+      "expected_sats": 20899,
+      "threshold_sats": 20377,
+      "received_sats": 20900,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 99.99%, received = threshold - 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "99.99",
+      "expected_sats": 20899,
+      "threshold_sats": 3,
+      "received_sats": 2,
+      "outcome": "paid_partial"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 99.99%, received = threshold",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "99.99",
+      "expected_sats": 20899,
+      "threshold_sats": 3,
+      "received_sats": 3,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 99.99%, received = expected",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "99.99",
+      "expected_sats": 20899,
+      "threshold_sats": 3,
+      "received_sats": 20899,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 99.99%, received = expected + 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "99.99",
+      "expected_sats": 20899,
+      "threshold_sats": 3,
+      "received_sats": 20900,
+      "outcome": "paid_over"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 100%, received = threshold - 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "100",
+      "expected_sats": 20899,
+      "threshold_sats": 1,
+      "received_sats": 0,
+      "outcome": "unpaid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 100%, received = threshold",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "100",
+      "expected_sats": 20899,
+      "threshold_sats": 1,
+      "received_sats": 1,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 100%, received = expected",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "100",
+      "expected_sats": 20899,
+      "threshold_sats": 1,
+      "received_sats": 20899,
+      "outcome": "paid"
+    },
+    {
+      "name": "USD smallest cent 0.01 at rate 47.85, tolerance 100%, received = expected + 1",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "tolerance": "100",
+      "expected_sats": 20899,
+      "threshold_sats": 1,
+      "received_sats": 20900,
+      "outcome": "paid_over"
+    }
+  ]
+}

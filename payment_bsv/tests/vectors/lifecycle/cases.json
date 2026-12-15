@@ -1,0 +1,4441 @@
+{
+  "version": 1,
+  "source": "Rules in lifecycle/README.md (event vocabulary, snapshot, harness steps, evaluate steps 1 to 7). Every expectation was written by hand and reproduced by a reference harness.",
+  "cases": [
+    {
+      "name": "row 1 New: nothing paid before expiry",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:01:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:14:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 2 New + Paid partial: part paid, listed by two families",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 40000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 3 Processing: full amount listed by two families, waiting for 1 confirmation",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 4 Processing + Paid over",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100001,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 5 Settled at 1 confirmation; watched until monitoring end and 6 confirmations",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T11:00:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900006
+          }
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 6 Settled + Paid over: done, the Paid over message is the state message",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 120000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "row 7 point of sale order already posted or invoiced, then overpaid: held, the transaction stays pending",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 40000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:04:00Z",
+          "kind": "pos_closed",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 70000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "processing",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "processing",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 7,
+          "status": "settled",
+          "exception": "paid_over",
+          "held": "pos_closed",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "row 8 more money after Settled and done: only Received grows, status and exception stay",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 5000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 8 a new payment 3 hours after Settled with 6 confirmations: status and exception stay",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T11:00:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900006
+          }
+        },
+        {
+          "at": "2026-12-01T13:09:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 1000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T13:09:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 9 Expired: nothing paid by expiry, watched until monitoring end",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:14:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 10 Expired + Paid partial",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 40000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 11 Expired + Paid late: full payment first listed after expiry",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:40:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900003
+          }
+        },
+        {
+          "at": "2026-12-01T10:40:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900003,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 12 Invalid: Processing at monitoring end",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-02T10:14:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "invalid",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "error",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 12 Processing + Paid over at monitoring end becomes Invalid and keeps Paid over",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 120000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "invalid",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "error",
+          "watching": false,
+          "delayed": false
+        }
+      ],
+      "note": "Invalid at monitoring end. The rules name no exception for this Invalid. Reading: the exception is kept as it was, as for the Invalid after settlement."
+    },
+    {
+      "name": "row 13 Double-spend conflict before settlement: the transaction is dropped, back to New, then Expired",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "double_spend",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "state": "conflict"
+          }
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 13 Processing that loses its transaction with a double-spend conflict: back to New, then Expired",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:10:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:10:00Z",
+          "kind": "double_spend",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "state": "conflict"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 2,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 13 conflict, then the payer's transaction is mined: it counts again and the payment settles",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "double_spend",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "state": "conflict"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 2,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "row 14 Settled, then gone in two observations 10 minutes apart: stays Settled and done",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "unmined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:21:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:26:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:31:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 7,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "gone seen once, then listed again: no change, and the 10-minute count starts again",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "unmined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:21:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:25:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:32:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:35:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:40:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900002
+          }
+        },
+        {
+          "at": "2026-12-01T10:40:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900002,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 5,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 7,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 8,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 10,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 15 Marked: Mark settled on Expired + Paid partial, then gone: stays Settled (Marked)",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 40000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:30:00Z",
+          "kind": "merchant",
+          "data": {
+            "action": "mark_settled"
+          }
+        },
+        {
+          "at": "2026-12-01T10:40:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:50:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "settled",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 15 Marked: Expired + Paid late, then Mark settled, then gone: stays Settled (Marked)",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:25:00Z",
+          "kind": "merchant",
+          "data": {
+            "action": "mark_settled"
+          }
+        },
+        {
+          "at": "2026-12-01T10:35:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:45:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "settled",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 15 Marked: Mark invalid on Processing; later outputs are recorded, status kept",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:10:00Z",
+          "kind": "merchant",
+          "data": {
+            "action": "mark_invalid"
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:30:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 1000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:30:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "invalid",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "error",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "invalid",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "error",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "invalid",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "error",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 7,
+          "status": "invalid",
+          "exception": "marked",
+          "held": "none",
+          "odoo_target": "error",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "part payment completed before expiry",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 40000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:08:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 60000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:08:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "part payment, then late completion after expiry",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 40000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 60000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "payment first listed exactly at expiry is on time",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": true
+        },
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "listed by one family before expiry and by the second after it: New and delayed, then Processing, not Paid late",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:10:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:17:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:25:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900002
+          }
+        },
+        {
+          "at": "2026-12-01T10:25:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900002,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": true
+        },
+        {
+          "after_event": 2,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "listed by one family only until monitoring end: Expired",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:10:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-02T10:14:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": true
+        },
+        {
+          "after_event": 2,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": true
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "first seen after expiry, already mined at a height not above expiry_height: stays Expired, Paid late",
+      "settings": {
+        "speed_policy": "2",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva",
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks",
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:30:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900002
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        }
+      ],
+      "note": "An Expired payment never moves to Processing by itself: the full amount after expiry gives Expired, Paid late, target cancel, until the merchant clicks Mark settled."
+    },
+    {
+      "name": "first seen after expiry, mined above expiry_height: Paid late; a tip read exactly at expiry does not move expiry_height",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900002
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva",
+            "height": 900002
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks",
+            "height": 900002
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900002,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "Processing that loses its transaction without a double-spend verdict: back to New, then Expired",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:10:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": false,
+          "delayed": false
+        }
+      ],
+      "note": "Invalid only comes from a fully paid payment that is not settled at the end of monitoring. A payment that lost its transaction is no longer fully paid."
+    },
+    {
+      "name": "conflict on a part-paid New invoice: the transaction is dropped, New without Paid partial",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 40000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "double_spend",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "state": "conflict"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "Is unconfirmed, double-spend check accepted: Settled at 0 confirmations; watched past monitoring end until 6 confirmations",
+      "settings": {
+        "speed_policy": "0",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 10,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-01T10:25:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "double_spend",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "state": "accepted"
+          }
+        },
+        {
+          "at": "2026-12-01T10:25:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:30:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:30:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T11:20:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900006
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "Is unconfirmed, double-spend check pending: waits for 1 confirmation",
+      "settings": {
+        "speed_policy": "0",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:10:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Is unconfirmed, double-spend check unavailable: no double spend is assumed, Settled at 0 confirmations",
+      "settings": {
+        "speed_policy": "0",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "double_spend",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "state": "unavailable"
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 2,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "Is unconfirmed, double-spend conflict: the transaction is dropped; mined later it counts again and settles",
+      "settings": {
+        "speed_policy": "0",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "double_spend",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "state": "conflict"
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test mode: Is unconfirmed settles at 0 confirmations, as on the main network (no double-spend check)",
+      "settings": {
+        "speed_policy": "0",
+        "test_mode": true,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 1700000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bitails"
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 1700001
+          }
+        },
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 1700001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 0,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 1,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 2,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "coinbase output settles only at 100 confirmations",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:04:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva",
+            "height": 900001,
+            "coinbase": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks",
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-02T02:25:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900099
+          }
+        },
+        {
+          "at": "2026-12-02T02:35:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900100
+          }
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        },
+        {
+          "after_event": 6,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": false,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "a proof that does not fold gives no confirmation",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": false
+          }
+        },
+        {
+          "at": "2026-12-01T10:10:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 3,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tolerance 1 %: the threshold is reached below the expected amount",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "1",
+        "expected_sats": 100000,
+        "threshold_sats": 99000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 98999,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 1,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "transaction not final at expiry: Expired, then the full amount is counted: stays Expired, Paid late",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva",
+            "final": false
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "finality",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "final": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:25:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900002
+          }
+        },
+        {
+          "at": "2026-12-01T10:25:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900002,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        }
+      ],
+      "note": "An Expired payment never moves to Processing by itself: the full amount after expiry gives Expired, Paid late, target cancel, until the merchant clicks Mark settled."
+    },
+    {
+      "name": "same arrival time, txid order decides: the on-time output comes last and brings the total to the threshold: stays Expired, Paid late",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 50000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 50000,
+            "family": "bsva",
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks",
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        }
+      ],
+      "note": "An Expired payment never moves to Processing by itself: the full amount after expiry gives Expired, Paid late, target cancel, until the merchant clicks Mark settled."
+    },
+    {
+      "name": "same arrival time, txid order decides: the late output comes last and brings the total to the threshold",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:12:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 50000,
+            "family": "bsva",
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks",
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 50000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:20:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 2,
+          "status": "expired",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "expired",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 6,
+          "status": "expired",
+          "exception": "paid_late",
+          "held": "none",
+          "odoo_target": "cancel",
+          "watching": true,
+          "delayed": false
+        }
+      ],
+      "note": "Waiting after expiry: the rule keeps an invoice New only while it is still New ('stays New'). An Expired invoice whose only uncounted output is on time (first seen already mined at a height not above expiry_height) but listed by one family stays Expired, target cancel, delayed false, until a second family lists it."
+    },
+    {
+      "name": "row 13 Processing that loses its transaction, the customer pays again before expiry: Settled",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:02:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:02:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:13:00Z",
+          "kind": "gone_observed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        {
+          "at": "2026-12-01T10:14:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:14:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:14:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:14:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "height": 900001,
+            "proof_ok": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "new",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 5,
+          "status": "processing",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 7,
+          "status": "settled",
+          "exception": "none",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "settled_outputs": [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "row 13 Processing that loses one of two transactions: back to New with Paid partial",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 40000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:03:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 70000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:07:00Z",
+          "kind": "double_spend",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "state": "conflict"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "after_event": 1,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "draft",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 3,
+          "status": "processing",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        },
+        {
+          "after_event": 4,
+          "status": "new",
+          "exception": "paid_partial",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false
+        }
+      ]
+    },
+    {
+      "name": "row 12 an extra payment that is still unconfirmed does not hold back a payment confirmed in full: Settled, and still Settled at monitoring end",
+      "settings": {
+        "speed_policy": "1",
+        "test_mode": false,
+        "fiat": "0.05",
+        "rate": "50",
+        "tolerance": "0",
+        "expected_sats": 100000,
+        "threshold_sats": 100000,
+        "invoice_expiration": 15,
+        "monitoring_expiration": 1440,
+        "created_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:15:00Z",
+        "monitoring_ends_at": "2026-12-02T10:15:00Z",
+        "issued_height": 900000
+      },
+      "events": [
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "sats": 100000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:05:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "sats": 1000,
+            "family": "bsva"
+          }
+        },
+        {
+          "at": "2026-12-01T10:06:00Z",
+          "kind": "output_listed",
+          "data": {
+            "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "vout": 0,
+            "family": "bananablocks"
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "tip",
+          "data": {
+            "height": 900001
+          }
+        },
+        {
+          "at": "2026-12-01T10:09:00Z",
+          "kind": "output_mined",
+          "data": {
+            "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "height": 900001,
+            "proof_ok": true
+          }
+        },
+        {
+          "at": "2026-12-02T10:15:00Z",
+          "kind": "time",
+          "data": {}
+        }
+      ],
+      "expect": [
+        {
+          "status": "processing",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "pending",
+          "watching": true,
+          "delayed": false,
+          "after_event": 3
+        },
+        {
+          "status": "settled",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "after_event": 5,
+          "settled_outputs": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0"
+          ]
+        },
+        {
+          "status": "settled",
+          "exception": "paid_over",
+          "held": "none",
+          "odoo_target": "done",
+          "watching": true,
+          "delayed": false,
+          "after_event": 6
+        }
+      ]
+    }
+  ]
+}

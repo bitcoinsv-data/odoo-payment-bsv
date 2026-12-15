@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="redirect_form">
+        <form t-att-action="api_url" method="get">
+            <input type="hidden" name="access_token" t-att-value="access_token"/>
+        </form>
+    </template>
+
+    <!-- The status block: the title and the text of the current status. -->
+    <template id="pay_status">
+        <t t-if="status_title">
+            <h2 class="h4 bsv-status-title">
+                <i t-if="status_icon" class="oi oi-filled me-2" t-att-data-icon="status_icon" aria-hidden="true"/>
+                <span t-out="status_title"/>
+                <t t-if="kind == 'processing'">
+                    <span class="bsv-spinner" aria-hidden="true"/>
+                    <span class="bsv-dots" aria-hidden="true" t-translation="off">…</span>
+                </t>
+            </h2>
+        </t>
+        <p t-foreach="status_paragraphs" t-as="paragraph" class="bsv-text" t-out="paragraph"/>
+    </template>
+
+    <!-- Amount, countdown, address and QR codes: shown only while the invoice is New. -->
+    <template id="pay_block">
+        <t t-if="show_pay">
+            <p class="bsv-expiry mb-1" t-att-hidden="'hidden' if timer_hidden else None">
+                <span t-out="t['expiry_info']"/>
+                <span class="bsv-countdown" role="timer" data-bsv-countdown="1" t-out="countdown_text"/>
+            </p>
+            <t t-if="kind == 'partial'">
+                <h2 class="h4 bsv-status-title">
+                    <i class="oi oi-filled me-2" data-icon="error" aria-hidden="true"/>
+                    <span t-out="t['partial_payment_info']"/>
+                </h2>
+                <p class="bsv-text bsv-still-due">
+                    <t t-foreach="still_due_lines" t-as="line"><br t-if="not line_first"/><t t-out="line"/></t>
+                </p>
+            </t>
+            <p class="bsv-total mb-3">
+                <strong class="bsv-total-bsv" t-out="due_text"/>
+                <span t-if="not invoice.received_sats" class="bsv-total-fiat text-muted ms-2" t-out="invoice.fiat_amount" t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/>
+            </p>
+            <div class="bsv-field">
+                <div class="bsv-label" t-out="t['amount_due']"/>
+                <div class="bsv-value">
+                    <span class="bsv-due" t-out="due_text"/>
+                    <button type="button" class="btn btn-outline-primary bsv-btn" t-att-data-bsv-copy="due_number" t-att-aria-label="t['copy_amount_label']"><t t-out="t['copy']"/></button>
+                </div>
+            </div>
+            <div class="bsv-field">
+                <div class="bsv-label" t-out="t['address']"/>
+                <div class="bsv-value">
+                    <code class="bsv-address" t-out="invoice.address"/>
+                    <button type="button" class="btn btn-outline-primary bsv-btn" t-att-data-bsv-copy="invoice.address" t-att-aria-label="t['copy_address_label']"><t t-out="t['copy']"/></button>
+                </div>
+            </div>
+            <div class="bsv-qr-area">
+                <div class="bsv-qr" t-out="qr_uri"/>
+            </div>
+            <a class="btn btn-primary rounded-pill w-100 mt-4 bsv-btn" id="PayInWallet" target="_blank"
+               t-att-href="pay_uri" t-out="t['pay_in_wallet']"/>
+        </t>
+    </template>
+
+    <!-- The list inside "View Details". -->
+    <template id="pay_details">
+        <dl class="bsv-details-list">
+            <dt t-out="t['total_price']"/>
+            <dd t-out="total_text"/>
+            <dt t-out="t['total_fiat']"/>
+            <dd t-out="invoice.fiat_amount" t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/>
+            <dt t-out="t['exchange_rate']"/>
+            <dd>
+                <span t-out="rate_text"/>
+            </dd>
+            <t t-if="invoice.received_sats">
+                <dt t-out="t['amount_paid']"/>
+                <dd t-out="paid_text"/>
+            </t>
+            <t t-if="due">
+                <dt t-out="t['amount_due']"/>
+                <dd t-out="due_text"/>
+            </t>
+            <dt t-out="t['invoice_id']"/>
+            <dd t-out="tx.reference"/>
+            <t t-if="order_names">
+                <dt t-out="t['order_id']"/>
+                <dd t-out="', '.join(order_names)"/>
+            </t>
+        </dl>
+    </template>
+
+    <!-- The buttons under the details. -->
+    <template id="pay_actions">
+        <a t-if="return_url" class="btn btn-primary bsv-btn" t-att-href="return_url" t-out="return_label"/>
+    </template>
+
+    <!-- The customer page of one Bitcoin SV payment. -->
+    <template id="pay_page">
+        <t t-set="head">
+            <link rel="stylesheet" t-attf-href="/payment_bsv/static/src/css/bsv_pay.css?v=#{static_version}"/>
+            <meta name="robots" content="noindex"/>
+        </t>
+        <t t-set="page_title">Payment</t>
+        <t t-set="additional_title"><t t-out="page_title"/></t>
+        <t t-call="portal.frontend_layout" page_title="page_title" additional_title="additional_title">
+            <div id="wrap" class="bsv-wrap">
+                <div class="container my-4">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-6">
+                            <div id="bsv-pay"
+                                 t-att-data-status-url="url_for('/payment/bsv/status/%s' % tx.id) + '?access_token=' + access_token"
+                                 t-att-data-version="page['version']"
+                                 t-att-data-poll="page['poll']"
+                                 t-att-data-expires-at="page['expires_at']"
+                                 t-att-data-return-url="page['return_url']"
+                                 t-att-data-server-now="page['server_now']"
+                                 t-att-data-expiry-info="t['expiry_info']"
+                                 t-att-data-copy-text="t['copy']"
+                                 t-att-data-copied-text="t['copy_confirm']">
+                                <h1 class="h3 bsv-shop" t-out="shop"/>
+                                <p t-if="order_names" class="bsv-order">
+                                    <span t-out="t['order_id']"/>: <span t-out="', '.join(order_names)"/>
+                                </p>
+                                <div id="bsv-status" class="bsv-status" role="status" aria-live="polite" tabindex="-1">
+                                    <t t-call="payment_bsv.pay_status"/>
+                                </div>
+                                <!-- Hidden by the style sheet until the script has run. -->
+                                <div id="bsv-pay-block" class="bsv-pay-block" v-cloak="v-cloak">
+                                    <t t-call="payment_bsv.pay_block"/>
+                                </div>
+                                <noscript>
+                                    <div class="p-5 text-center">
+                                        <h2>Javascript is currently disabled in your browser.</h2>
+                                        <h5>Please enable Javascript and refresh this page for the best experience.</h5>
+                                    </div>
+                                </noscript>
+                                <details id="bsv-details" class="bsv-details">
+                                    <summary t-out="t['view_details']"/>
+                                    <div id="bsv-details-body">
+                                        <t t-call="payment_bsv.pay_details"/>
+                                    </div>
+                                </details>
+                                <div id="bsv-actions" class="bsv-actions">
+                                    <t t-call="payment_bsv.pay_actions"/>
+                                </div>
+                                <p t-if="contact_url" class="bsv-footer">
+                                    <a class="bsv-contact" t-att-href="contact_url" t-out="t['contact_us']"/>
+                                </p>
+                                <p t-if="credit" class="bsv-footer bsv-credit" t-out="credit"/>
+                                <span id="bsv-copied" class="visually-hidden" aria-live="polite"/>
+                                <span id="bsv-announcer" class="visually-hidden" role="status" aria-live="polite"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script t-attf-src="/payment_bsv/static/src/js/bsv_pay.js?v=#{static_version}" defer="defer"/>
+        </t>
+    </template>
+
+    <!-- The refund claim page: the customer enters the address that receives the refund. -->
+    <template id="claim_page">
+        <t t-set="head">
+            <link rel="stylesheet" t-attf-href="/payment_bsv/static/src/css/bsv_pay.css?v=#{static_version}"/>
+            <meta name="robots" content="noindex"/>
+        </t>
+        <t t-call="portal.frontend_layout" page_title="claim_title" additional_title="claim_title">
+            <div id="wrap" class="bsv-wrap">
+                <div class="container my-4">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-6">
+                            <div id="bsv-claim" class="bsv-claim">
+                                <h1 class="h3" t-out="claim_title"/>
+                                <div t-if="claim_message" class="alert alert-success" role="status" t-out="claim_message"/>
+                                <div t-if="claim_amount" class="bsv-field">
+                                    <div class="bsv-label" t-out="texts['claim_amount']"/>
+                                    <div class="bsv-value"><strong class="bsv-claim-amount" t-out="claim_amount"/></div>
+                                </div>
+                                <form t-if="claim_form" method="post" class="bsv-claim-form" t-att-action="claim_action" novalidate="novalidate">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="access_token" t-att-value="claim.access_token"/>
+                                    <label for="bsv-claim-address" class="form-label" t-out="texts['claim_address_label']"/>
+                                    <input type="text" id="bsv-claim-address" name="address" class="form-control bsv-input"
+                                           required="required" autocomplete="off" autocapitalize="off" spellcheck="false"
+                                           t-att-placeholder="texts['claim_address_label']"
+                                           t-att-value="claim_entered"
+                                           t-att-aria-invalid="'true' if claim_error else None"
+                                           t-att-aria-describedby="'bsv-claim-error' if claim_error else None"/>
+                                    <div t-if="claim_error" id="bsv-claim-error" class="alert alert-danger mt-2" role="alert" t-out="claim_error"/>
+                                    <button type="submit" class="btn btn-primary bsv-btn mt-3" t-out="texts['claim_submit']"/>
+                                </form>
+                                <h2 class="h4 mt-4" t-out="texts['claim_claims']"/>
+                                <p t-if="not claim_rows" class="text-muted" t-out="texts['claim_none']"/>
+                                <div t-else="" class="table-responsive">
+                                    <table class="table bsv-claims">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" t-out="texts['claim_destination']"/>
+                                                <th scope="col" t-out="texts['claim_method']"/>
+                                                <th scope="col" class="text-end" t-out="texts['claim_requested']"/>
+                                                <th scope="col" class="text-end" t-out="texts['claim_status']"/>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="claim_rows" t-as="row">
+                                                <td class="text-break" t-out="row['destination']"/>
+                                                <td t-out="row['method']"/>
+                                                <td class="text-end text-nowrap" t-out="row['amount']"/>
+                                                <td class="text-end text-nowrap" t-out="row['status']"/>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

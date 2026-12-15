@@ -1,0 +1,927 @@
+{
+  "version": 1,
+  "source": "Reply mapping as stated in the README.md at the top of the vectors folder. Bodies shaped as the BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster) and the BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md). Text values inside bodies (extraInfo, title) are illustrative; only status, txStatus and competingTxs drive the result. Txids are made up (sha256 of a label).",
+  "cases": [
+    {
+      "name": "post_202_seen_on_network",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 202 answer and transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "SEEN_ON_NETWORK"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_seen_multiple_nodes",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 202 answer and transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "SEEN_MULTIPLE_NODES"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_mined",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 202 answer and transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "MINED"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_immutable",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 202 answer and transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "IMMUTABLE"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_received",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "RECEIVED"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_sent_to_network",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "SENT_TO_NETWORK"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_accepted_by_network",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "ACCEPTED_BY_NETWORK"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_pending_retry",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "PENDING_RETRY"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_stump_processing",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "STUMP_PROCESSING"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_unknown",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "UNKNOWN"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_no_txstatus",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 202 answer (body without txStatus)",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_resubmit_mined",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 202 answer (a resubmission returns the current status)",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "MINED",
+        "blockHash": "00000000000000000084fa06e6eb43643fc2f4e1d4d8cbbb097f3d5386b37fdf",
+        "blockHeight": 971333
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 2
+    },
+    {
+      "name": "post_202_double_spend_attempted",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 202 answer and transaction status table (DOUBLE_SPEND_ATTEMPTED)",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "DOUBLE_SPEND_ATTEMPTED",
+        "competingTxs": [
+          "323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4"
+        ]
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": [
+        "323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4"
+      ],
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_double_spend_attempted_no_competing",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table (DOUBLE_SPEND_ATTEMPTED)",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 202,
+        "txStatus": "DOUBLE_SPEND_ATTEMPTED"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_rejected_466_with_competing",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), REJECTED and ARC code 466",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 466,
+        "txStatus": "REJECTED",
+        "extraInfo": "UTXO_SPENT already spent by tx 323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4",
+        "competingTxs": [
+          "323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4"
+        ]
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": [
+        "323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4"
+      ],
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_rejected_466_no_competing",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), REJECTED and ARC code 466 (TX_CONFLICTING names no spender)",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 466,
+        "txStatus": "REJECTED",
+        "extraInfo": "TX_CONFLICTING"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_rejected_other_code",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), REJECTED statuses",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 465,
+        "txStatus": "REJECTED",
+        "extraInfo": "fee too low"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_202_rejected_no_network_verdict",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), REJECTED statuses",
+      "method": "POST",
+      "http_status": 202,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "REJECTED",
+        "extraInfo": "no network verdict after 288 durable retry attempts: parent not accepted"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "unavailable",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_400_460_first_time",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), Submit Transaction (POST /tx), ARC code 460",
+      "method": "POST",
+      "http_status": 400,
+      "headers": {},
+      "body": {
+        "error": "not extended format",
+        "reason": "not extended format",
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 460,
+        "title": "not extended format",
+        "detail": "not extended format",
+        "type": "arc-error-460"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": true,
+      "expected_reread_policy": true,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_400_460_second_time",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), Submit Transaction (POST /tx), ARC code 460",
+      "method": "POST",
+      "http_status": 400,
+      "headers": {},
+      "body": {
+        "error": "not extended format",
+        "reason": "not extended format",
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 460,
+        "title": "not extended format",
+        "detail": "not extended format",
+        "type": "arc-error-460"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 1,
+      "expected_double_spend_state": "unavailable",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": true,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 2
+    },
+    {
+      "name": "post_400_476_first_submit",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 400 answers",
+      "method": "POST",
+      "http_status": 400,
+      "headers": {},
+      "body": {
+        "error": "not final",
+        "reason": "not final",
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 476,
+        "title": "not final",
+        "detail": "not final",
+        "type": "arc-error-476"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": true,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_400_476_second_submit",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 400 answers",
+      "method": "POST",
+      "http_status": 400,
+      "headers": {},
+      "body": {
+        "error": "not final",
+        "reason": "not final",
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 476,
+        "title": "not final",
+        "detail": "not final",
+        "type": "arc-error-476"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": true,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 2
+    },
+    {
+      "name": "post_400_476_third_submit_cap",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 400 answers; at most 3 submits per transaction",
+      "method": "POST",
+      "http_status": 400,
+      "headers": {},
+      "body": {
+        "error": "not final",
+        "reason": "not final",
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 476,
+        "title": "not final",
+        "detail": "not final",
+        "type": "arc-error-476"
+      },
+      "double_spend_submits_before": 2,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 3
+    },
+    {
+      "name": "post_400_465_terminal",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 400 answers",
+      "method": "POST",
+      "http_status": 400,
+      "headers": {},
+      "body": {
+        "error": "fee too low",
+        "reason": "fee too low",
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 465,
+        "title": "fee too low",
+        "detail": "fee too low",
+        "type": "arc-error-465"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_400_461_terminal",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 400 answers",
+      "method": "POST",
+      "http_status": 400,
+      "headers": {},
+      "body": {
+        "error": "malformed scripts",
+        "reason": "malformed scripts",
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 461,
+        "title": "malformed scripts",
+        "detail": "malformed scripts",
+        "type": "arc-error-461"
+      },
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_503_backpressure",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 503 answer",
+      "method": "POST",
+      "http_status": 503,
+      "headers": {},
+      "body": {},
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": true,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "post_503_with_retry_after",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), POST /tx 503 answer; Retry-After is honoured",
+      "method": "POST",
+      "http_status": 503,
+      "headers": {
+        "Retry-After": "30"
+      },
+      "body": {},
+      "double_spend_submits_before": 0,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": true,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_seen_on_network",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), GET /tx/{txid} answer and transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "SEEN_ON_NETWORK",
+        "timestamp": "2026-12-06T12:00:00Z"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_seen_multiple_nodes",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), GET /tx/{txid} answer and transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "SEEN_MULTIPLE_NODES",
+        "timestamp": "2026-12-06T12:00:00Z"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_mined",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), GET /tx/{txid} answer and transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "MINED",
+        "timestamp": "2026-12-06T12:00:00Z",
+        "blockHash": "00000000000000000084fa06e6eb43643fc2f4e1d4d8cbbb097f3d5386b37fdf",
+        "blockHeight": 971333
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_immutable",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), GET /tx/{txid} answer and transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "IMMUTABLE",
+        "timestamp": "2026-12-06T12:00:00Z",
+        "blockHash": "00000000000000000084fa06e6eb43643fc2f4e1d4d8cbbb097f3d5386b37fdf",
+        "blockHeight": 971333
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "accepted",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_received",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "RECEIVED",
+        "timestamp": "2026-12-06T12:00:00Z"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_sent_to_network",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "SENT_TO_NETWORK",
+        "timestamp": "2026-12-06T12:00:00Z"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_accepted_by_network",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "ACCEPTED_BY_NETWORK",
+        "timestamp": "2026-12-06T12:00:00Z"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_pending_retry",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "PENDING_RETRY",
+        "timestamp": "2026-12-06T12:00:00Z"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_stump_processing",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "STUMP_PROCESSING",
+        "timestamp": "2026-12-06T12:00:00Z"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_unknown",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "UNKNOWN",
+        "timestamp": "2026-12-06T12:00:00Z"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_no_txstatus",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), GET /tx/{txid} answer (body without txStatus)",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_double_spend_attempted",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), transaction status table (DOUBLE_SPEND_ATTEMPTED)",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "DOUBLE_SPEND_ATTEMPTED",
+        "competingTxs": [
+          "323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4"
+        ]
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": [
+        "323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4"
+      ],
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_rejected_466",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), REJECTED and ARC code 466",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 466,
+        "txStatus": "REJECTED",
+        "extraInfo": "UTXO_SPENT already spent by tx 323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4",
+        "competingTxs": [
+          "323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4"
+        ]
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": [
+        "323707011a8fb8d6589e8b3a977f82c268f0cc7277fcdd655d677580bdc87ec4"
+      ],
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_rejected_other_code",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), REJECTED statuses",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "status": 465,
+        "txStatus": "REJECTED",
+        "extraInfo": "fee too low"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "conflict",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_200_rejected_no_network_verdict",
+      "source": "BSV Broadcaster README (https://github.com/bsv-blockchain/broadcaster/blob/main/README.md), REJECTED statuses",
+      "method": "GET",
+      "http_status": 200,
+      "headers": {},
+      "body": {
+        "txid": "1a8256f8f081d239a52ff709e4b7a879fa5d0d731c546c701884ea10633214c2",
+        "txStatus": "REJECTED",
+        "extraInfo": "no network verdict after 288 durable retry attempts"
+      },
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "unavailable",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_404_submits_1",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), GET /tx/{txid} answer (404: this instance never issued a verdict)",
+      "method": "GET",
+      "http_status": 404,
+      "headers": {},
+      "body": {},
+      "double_spend_submits_before": 1,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "pending",
+      "expected_resubmit": true,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 1
+    },
+    {
+      "name": "get_404_submits_2",
+      "source": "BSV Broadcaster documentation (https://docs.bsvblockchain.org/broadcasting/bsv-broadcaster), GET /tx/{txid} answer (404: this instance never issued a verdict)",
+      "method": "GET",
+      "http_status": 404,
+      "headers": {},
+      "body": {},
+      "double_spend_submits_before": 2,
+      "prior_460_count": 0,
+      "expected_double_spend_state": "unavailable",
+      "expected_resubmit": false,
+      "expected_reread_policy": false,
+      "expected_module_error": false,
+      "expected_competing_txs": null,
+      "expected_double_spend_submits_after": 2
+    }
+  ]
+}

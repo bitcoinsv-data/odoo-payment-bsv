@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "source": "Bitcoin Wiki, Technical background of version 1 Bitcoin addresses (https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses): worked example key 0250863a..., hash160 f54a5851..., address 1PMycacn...; BSV Hub pages https://hub.bsvblockchain.org/wiki/addresses-and-wallets/bitcoin-address and https://hub.bsvblockchain.org/higher-learning/bsv-academy/introduction-to-bitcoin-script/chapter-4-simple-scripts/03-pay-to-public-key-hash-p2pkh (script 76a914{hash160}88ac); keys from BIP 32 test vector 1 (https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki), except the case 'hash160 that starts with a zero byte', whose key is a made-up curve point. Two separate implementations (the BSV Python SDK PublicKey.address and an own script on the Bitcoin Core test framework RIPEMD160) agreed on every address.",
+  "notes": [
+    "valid cases: pubkey_hex (33 bytes compressed) gives address and script_hex (76a914{hash160_hex}88ac) on network main (version byte 00) or test (version byte 6F). Invalid cases: network is the network the address is checked against; reason is one of: wrong version, bad checksum, bad length (payload is not 1 version byte + 20 bytes), bad character."
+  ],
+  "cases": [
+    {
+      "name": "worked example, main network",
+      "pubkey_hex": "0250863ad64a87ae8a2fe83c1af1a8403cb53f53e486d8511dad8a04887e5b2352",
+      "network": "main",
+      "address": "1PMycacnJaSqwwJqjawXBErnLsZ7RkXUAs",
+      "script_hex": "76a914f54a5851e9372b87810a8e60cdd2e7cfd80b6e3188ac",
+      "hash160_hex": "f54a5851e9372b87810a8e60cdd2e7cfd80b6e31",
+      "valid": true
+    },
+    {
+      "name": "worked example, test network",
+      "pubkey_hex": "0250863ad64a87ae8a2fe83c1af1a8403cb53f53e486d8511dad8a04887e5b2352",
+      "network": "test",
+      "address": "n3svudhm7bt6j3nTT9uu1A57Cs9pKK3iXW",
+      "script_hex": "76a914f54a5851e9372b87810a8e60cdd2e7cfd80b6e3188ac",
+      "hash160_hex": "f54a5851e9372b87810a8e60cdd2e7cfd80b6e31",
+      "valid": true
+    },
+    {
+      "name": "BIP32 test vector 1 key m, receive key 0/0, main network",
+      "pubkey_hex": "02756de182c5dd4b717ea87e693006da62dbb3cddaa4a5cad2ed1f5bbab755f0f5",
+      "network": "main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac",
+      "hash160_hex": "0d1c9c02a7be9ba8b8842804feb961481ce6561b",
+      "valid": true
+    },
+    {
+      "name": "BIP32 test vector 1 key m, receive key 0/1, main network",
+      "pubkey_hex": "02e740d213a1aa5746c66bae1ecda3b95d7f64d4bf8aff9d93702fc302f28df0f1",
+      "network": "main",
+      "address": "13Q3u97PKtyERBpXg31MLoJbQsECgJiMMw",
+      "script_hex": "76a9141a4c3d16409dddc499160230dc84a1182b2ab38e88ac",
+      "hash160_hex": "1a4c3d16409dddc499160230dc84a1182b2ab38e",
+      "valid": true
+    },
+    {
+      "name": "BIP32 test vector 1 key m, receive key 0/2, main network",
+      "pubkey_hex": "0347ff3dacd07a1f43805ec6808e801505a6e18245178609972a68afbc2777ff2b",
+      "network": "main",
+      "address": "1J4LVanjHMu3JkXbVrahNuQCTGCRRgfWWx",
+      "script_hex": "76a914bb1ba8718014b1c284d2b8dd758ff23d2648cd5b88ac",
+      "hash160_hex": "bb1ba8718014b1c284d2b8dd758ff23d2648cd5b",
+      "valid": true
+    },
+    {
+      "name": "BIP32 test vector 1 key m, receive key 0/3, main network",
+      "pubkey_hex": "025b80fcc12bbbcff8f5562b86642fe8583738d9c0e558d39313701a24ac9b90a6",
+      "network": "main",
+      "address": "1EBPs7ApVkRNy9Y8Z8xLAueeH4wuD1Aixb",
+      "script_hex": "76a9149090e17118cc7604b26ac340772ced18a8fda75288ac",
+      "hash160_hex": "9090e17118cc7604b26ac340772ced18a8fda752",
+      "valid": true
+    },
+    {
+      "name": "BIP32 test vector 1 key m, receive key 0/0, test network",
+      "pubkey_hex": "02756de182c5dd4b717ea87e693006da62dbb3cddaa4a5cad2ed1f5bbab755f0f5",
+      "network": "test",
+      "address": "mgiHMN7dJsANUWwLfgbiw7hc4kR5xMjPhw",
+      "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac",
+      "hash160_hex": "0d1c9c02a7be9ba8b8842804feb961481ce6561b",
+      "valid": true
+    },
+    {
+      "name": "BIP32 test vector 1 key m, receive key 0/1, test network",
+      "pubkey_hex": "02e740d213a1aa5746c66bae1ecda3b95d7f64d4bf8aff9d93702fc302f28df0f1",
+      "network": "test",
+      "address": "mhv1CCCN8vQVCJJ9PbyjAiWvGrpucJDxkU",
+      "script_hex": "76a9141a4c3d16409dddc499160230dc84a1182b2ab38e88ac",
+      "hash160_hex": "1a4c3d16409dddc499160230dc84a1182b2ab38e",
+      "valid": true
+    },
+    {
+      "name": "compressed key with first byte 03, main network",
+      "pubkey_hex": "0347ff3dacd07a1f43805ec6808e801505a6e18245178609972a68afbc2777ff2b",
+      "network": "main",
+      "address": "1J4LVanjHMu3JkXbVrahNuQCTGCRRgfWWx",
+      "script_hex": "76a914bb1ba8718014b1c284d2b8dd758ff23d2648cd5b88ac",
+      "hash160_hex": "bb1ba8718014b1c284d2b8dd758ff23d2648cd5b",
+      "valid": true
+    },
+    {
+      "name": "hash160 that starts with a zero byte (leading 1 character), main network",
+      "pubkey_hex": "02f655dee10b16823334de2beec1c3914d01dc6a87de43add9e465974beb6ff311",
+      "network": "main",
+      "address": "1168PRT2M1cYYDYhK6qzXcaX9sSrDTYsig",
+      "script_hex": "76a91400f83eeda7711bb9b75422f859d719fd1c0366ed88ac",
+      "hash160_hex": "00f83eeda7711bb9b75422f859d719fd1c0366ed",
+      "valid": true
+    },
+    {
+      "name": "script-hash address (version byte 05) on main",
+      "network": "main",
+      "address": "3Q3zY87DrUmE371Grgc7bsDiVPqpu4mN1f",
+      "valid": false,
+      "reason": "wrong version"
+    },
+    {
+      "name": "test address on main",
+      "network": "main",
+      "address": "n3svudhm7bt6j3nTT9uu1A57Cs9pKK3iXW",
+      "valid": false,
+      "reason": "wrong version"
+    },
+    {
+      "name": "main address on test",
+      "network": "test",
+      "address": "1PMycacnJaSqwwJqjawXBErnLsZ7RkXUAs",
+      "valid": false,
+      "reason": "wrong version"
+    },
+    {
+      "name": "version byte 80 on main",
+      "network": "main",
+      "address": "ttdBeUmfBfkzdR9vsHaKFHhUuSXrRQc6AB",
+      "valid": false,
+      "reason": "wrong version"
+    },
+    {
+      "name": "changed last character",
+      "network": "main",
+      "address": "1PMycacnJaSqwwJqjawXBErnLsZ7RkXUA2",
+      "valid": false,
+      "reason": "bad checksum"
+    },
+    {
+      "name": "changed second character",
+      "network": "main",
+      "address": "12MycacnJaSqwwJqjawXBErnLsZ7RkXUAs",
+      "valid": false,
+      "reason": "bad checksum"
+    },
+    {
+      "name": "payload with 19 hash bytes",
+      "network": "main",
+      "address": "164r5SHiXiZbCYLSzgQgTnjYa3r2zhfVn",
+      "valid": false,
+      "reason": "bad length"
+    },
+    {
+      "name": "payload with 21 hash bytes",
+      "network": "main",
+      "address": "12hhat3Nvxad53Uhk6xoeCCAj8i8iyqhYLd9",
+      "valid": false,
+      "reason": "bad length"
+    },
+    {
+      "name": "character 0 is not in the Base58 alphabet",
+      "network": "main",
+      "address": "1PMyc0cnJaSqwwJqjawXBErnLsZ7RkXUAs",
+      "valid": false,
+      "reason": "bad character"
+    },
+    {
+      "name": "character l is not in the Base58 alphabet",
+      "network": "main",
+      "address": "1PMyclcnJaSqwwJqjawXBErnLsZ7RkXUAs",
+      "valid": false,
+      "reason": "bad character"
+    },
+    {
+      "name": "empty string",
+      "network": "main",
+      "address": "",
+      "valid": false,
+      "reason": "bad length"
+    },
+    {
+      "name": "leading space",
+      "network": "main",
+      "address": " 1PMycacnJaSqwwJqjawXBErnLsZ7RkXUAs",
+      "valid": false,
+      "reason": "bad character"
+    },
+    {
+      "name": "bech32 style text",
+      "network": "main",
+      "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+      "valid": false,
+      "reason": "bad character"
+    }
+  ]
+}

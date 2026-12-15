@@ -1,0 +1,168 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Bitcoin SV (BSV) Payments</h2>
+    <h3 class="oe_slogan">Accept Bitcoin SV in your Odoo shop, invoices and point of sale. The money goes straight into your own wallet.</h3>
+    <div class="oe_span12">
+      <div class="oe_bg_img">
+        <img src="bsv_screenshot.png" alt="Bitcoin SV" class="oe_picture oe_screenshot">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Features</h2>
+    <div class="oe_span12">
+      <ul>
+        <li>This module lets merchants accept Bitcoin SV directly, without fees or intermediaries.</li>
+        <li>Payments go directly to your own wallet. You enter only an extended public key.</li>
+        <li>Customers pay by scanning the QR code or copying the address and amount.</li>
+        <li>An invoice fixes an amount and exchange rate for a limited period and tracks the resulting payment.</li>
+        <li><strong>Checked payments</strong>: confirmations are checked with a Merkle proof.</li>
+      </ul>
+    </div>
+    <div class="oe_span12">
+      <div class="oe_bg_img">
+        <img src="checkout.png" alt="Payment method" class="oe_picture oe_screenshot">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Requirements</h2>
+    <div class="oe_span12">
+      <ul>
+        <li>Odoo 20.0, with the Invoicing app (<code>account_payment</code>). Website, Sales and Point of Sale are used when they are installed.</li>
+        <li>The Odoo scheduler (cron workers) must run. It does not work on Odoo Online.</li>
+        <li>The Python package <code>qrcode</code>, which comes with Odoo 20.</li>
+        <li>A Bitcoin SV wallet that shows an extended public key (xpub on the main network, tpub on the test network).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Setup</h2>
+    <div class="oe_span12">
+      <ol>
+        <li>Copy the module into your Odoo addons path, restart Odoo, update the apps list and install "Bitcoin SV (BSV) Payments".</li>
+        <li>Open Invoicing &gt; Configuration &gt; Online Payments (or Website &gt; Configuration &gt; eCommerce &gt; Payments, or Sales &gt; Configuration &gt; Payments) and open Bitcoin SV.</li>
+        <li>In the Credentials section, click "Set up a wallet", paste the extended public key and click Continue.</li>
+        <li>Check the 10 addresses against your wallet and click Confirm. A main network key switches the provider on and publishes it. A test network key sets test mode and leaves it unpublished, for internal users to test.</li>
+        <li>Click "Test Connection". You get "Connection Test Successful!" or "Connection test failed: &lt;reason&gt;". The result stays on the form under "Connection Status".</li>
+        <li>Test with a normal order.</li>
+      </ol>
+    </div>
+    <div class="oe_span12">
+      <div class="oe_bg_img">
+        <img src="provider_settings.png" alt="Payment Providers" class="oe_picture oe_screenshot">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Statuses</h2>
+    <div class="oe_span12">
+      <table style="border-collapse: collapse;">
+        <tr><th style="text-align: left; padding: 4px 8px;">Status</th><th style="text-align: left; padding: 4px 8px;">What it means</th></tr>
+        <tr><td style="padding: 4px 8px;">New</td><td style="padding: 4px 8px;">The address is waiting for money. The Odoo transaction is draft.</td></tr>
+        <tr><td style="padding: 4px 8px;">New, Paid partial</td><td style="padding: 4px 8px;">Some money arrived, less than the price. The page asks for the rest. If the rest arrives before expiry, the payment moves on to Processing by itself.</td></tr>
+        <tr><td style="padding: 4px 8px;">Processing</td><td style="padding: 4px 8px;">Enough money was seen and is waiting for the confirmations you chose. The transaction is pending.</td></tr>
+        <tr><td style="padding: 4px 8px;">Processing, Paid over</td><td style="padding: 4px 8px;">As Processing, and more than the price was sent.</td></tr>
+        <tr><td style="padding: 4px 8px;">Settled</td><td style="padding: 4px 8px;">The settle condition is met. The transaction is done and Odoo books the payment.</td></tr>
+        <tr><td style="padding: 4px 8px;">Settled, Paid over</td><td style="padding: 4px 8px;">Settled with more than the price. The transaction is done and shows "Bitcoin SV: This is an overpayment of the initial amount."</td></tr>
+        <tr><td style="padding: 4px 8px;">Settled, point of sale order posted</td><td style="padding: 4px 8px;">Odoo refuses payments on a posted or invoiced point of sale order. The transaction stays Pending with the message "You cannot edit a payment for a posted order." Refund it from the Refund button.</td></tr>
+        <tr><td style="padding: 4px 8px;">Expired</td><td style="padding: 4px 8px;">Nothing counted before the invoice expired. The transaction is cancelled.</td></tr>
+        <tr><td style="padding: 4px 8px;">Expired, Paid partial</td><td style="padding: 4px 8px;">Part of the price arrived before expiry. The transaction is cancelled. Refund it from the Refund button.</td></tr>
+        <tr><td style="padding: 4px 8px;">Expired, Paid late</td><td style="padding: 4px 8px;">The full amount arrived after expiry. The transaction is cancelled. It waits for your decision with Mark as settled.</td></tr>
+        <tr><td style="padding: 4px 8px;">Invalid</td><td style="padding: 4px 8px;">The payment did not confirm in the monitoring period. The transaction is in error.</td></tr>
+        <tr><td style="padding: 4px 8px;">Marked</td><td style="padding: 4px 8px;">You used Mark as settled or Mark as invalid.</td></tr>
+      </table>
+      <p>Payments that are Invalid or have an exception are in the On-Chain Payments list with the Unusual filter.</p>
+    </div>
+    <div class="oe_span12">
+      <div class="oe_bg_img">
+        <img src="payment_details.png" alt="On-Chain Payments" class="oe_picture oe_screenshot">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Refunds</h2>
+    <div class="oe_span12">
+      <ul>
+        <li>Odoo's Refund button opens Odoo's own wizard. A full refund pays what the "How much to refund?" setting says. A smaller amount is a custom amount in the order currency.</li>
+        <li>Money Odoo never booked is refunded from the Refund button on the BSV payment, with an optional deduction in percent. The button shows once the payment is no longer New or Processing and its money meets the settle condition you chose (for example 1 confirmation).</li>
+        <li>The customer opens a claim link and gives a Bitcoin SV address. A claim in BSV made from the Refund button on the BSV payment is approved by the address. Every claim from Odoo's Refund button, and a claim in the order currency or another currency, waits for "Approve". For a claim in the order currency or another currency, Approve fixes the BSV amount at that moment's rate. A claim under one of the two crypto currency price options keeps the BSV amount set when the refund was created. After approval the scheduled check watches the destination. A payment of exactly the amount, mined after the approval, is found by itself. A payment that spends outputs the module recorded for the shop's own payments moves the refund to In Progress by itself. Any other payment waits with "A payment that was made to an approved payout by an external wallet is waiting for your confirmation." Click "Mark as already paid" to move it to In Progress. One confirmation completes the refund.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Outside services and your data</h2>
+    <div class="oe_span12">
+      <p>The module sends no telemetry. Until you set up a wallet key, it contacts no outside service on its own. After that, it connects to:</p>
+      <ul>
+        <li>Blockchain services, to find and check payments: WhatsOnChain, BananaBlocks and Bitails. They receive the payment addresses, the transaction IDs and the refund addresses customers enter.</li>
+        <li>The BSV Broadcaster of GorillaPool and of the BSV Association, for the double-spend check on the main network. It receives the payer's transaction.</li>
+        <li>Price sources, to convert the order amount: CoinGecko, and BananaBlocks if CoinGecko does not answer. The request carries only the currency code, no order or customer details.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Key safety</h2>
+    <div class="oe_span12">
+      <p>The module only requires an extended public key. No private key is stored. If Odoo is hosted by a third party, use a newly generated extended public key.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">FAQ</h2>
+    <div class="oe_span12">
+      <h4>Is there address re-use for companies using the same key?</h4>
+      <p>No. Providers that share a key share its address counter, so an address is never used twice. This has to be done in the same database.</p>
+      <h4>What is the gap limit?</h4>
+      <p>Wallets limit the number of addresses without balance that they track, typically 20. The module makes a new address for every payment. After 20 consecutive unpaid payments, an external wallet stops fetching the transactions, assuming no new transactions occurred, and later payments do not show in it. Increase the gap limit in your existing (external) wallet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Troubleshooting</h2>
+    <div class="oe_span12">
+      <h4>Your payment has not been processed yet.</h4>
+      <p>Start Odoo with cron workers and check that the scheduled action "Bitcoin SV: check payments" is active.</p>
+      <h4>Bitcoin SV is not offered for a currency</h4>
+      <p>No price source quotes that currency.</p>
+      <h4>Bitcoin SV: Technical error. Please try again later.</h4>
+      <p>The payment could not start. Click "Test Connection" on the provider to see the reason. The server log has a line "Bitcoin SV payment &lt;reference&gt; could not be created: &lt;reason&gt;".</p>
+      <h4>Header check failed. Update the module.</h4>
+      <p>This line in the server log means the block headers sent by the blockchain services failed the header checks. Payments cannot start until later headers pass the checks. Install the latest release of the module.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Support and licence</h2>
+    <div class="oe_span12">
+      <p>Questions and bug reports: GitHub issues in the bitcoinsv-data/odoo-payment-bsv repository. The module is released under LGPL-3. It includes two files copied from Bitcoin Core and two helpers adapted from Bitcoin Core under the MIT licence, texts, translations and the exchange-rate rounding from BTCPay Server under the MIT licence, and texts adapted from the BTCPay Server documentation under the MIT licence. Publisher: BSV Data.</p>
+    </div>
+  </div>
+</section>

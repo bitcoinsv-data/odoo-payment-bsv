@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_bsv_refund_dialog_view_form" model="ir.ui.view">
+        <field name="name">payment.bsv.refund.dialog.form</field>
+        <field name="model">payment.bsv.refund.dialog</field>
+        <field name="arch" type="xml">
+            <form string="How much to refund?">
+                <field name="invoice_id" invisible="True"/>
+                <field name="options" nolabel="1"/>
+                <group>
+                    <field name="option" widget="radio"/>
+                    <field name="custom_amount" invisible="option != 'custom'"/>
+                    <field name="custom_currency" invisible="option != 'custom'"/>
+                    <field name="deduction"/>
+                </group>
+                <field name="overpay_warning" invisible="True"/>
+                <div class="alert alert-warning" role="alert"
+                     invisible="not overpay_warning or option != 'custom'">
+                    This is an overpayment of the initial amount.
+                </div>
+                <group>
+                    <field name="refunded_amount" invisible="not refunded_amount"/>
+                </group>
+                <footer>
+                    <button string="Refund" name="action_confirm" type="object"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

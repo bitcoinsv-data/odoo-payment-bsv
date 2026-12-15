@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="service_woc_main" model="payment.bsv.service">
+        <field name="code">woc_main</field>
+        <field name="name">WhatsOnChain (main)</field>
+        <field name="family">bsva</field>
+        <field name="kind">read</field>
+        <field name="network">main</field>
+        <field name="base_url">https://api.whatsonchain.com/v1/bsv/main</field>
+        <field name="budget_per_sec">1</field>
+        <field name="budget_per_min">50</field>
+    </record>
+
+    <record id="service_woc_test" model="payment.bsv.service">
+        <field name="code">woc_test</field>
+        <field name="name">WhatsOnChain (test)</field>
+        <field name="family">bsva</field>
+        <field name="kind">read</field>
+        <field name="network">test</field>
+        <field name="base_url">https://api.whatsonchain.com/v1/bsv/test</field>
+        <field name="budget_per_sec">1</field>
+        <field name="budget_per_min">50</field>
+    </record>
+
+    <record id="service_bb_main" model="payment.bsv.service">
+        <field name="code">bb_main</field>
+        <field name="name">BananaBlocks (main)</field>
+        <field name="family">bananablocks</field>
+        <field name="kind">read</field>
+        <field name="network">main</field>
+        <field name="base_url">https://bananablocks.com/api/v1</field>
+        <field name="budget_per_min">180</field>
+    </record>
+
+    <record id="service_bitails_main" model="payment.bsv.service">
+        <field name="code">bitails_main</field>
+        <field name="name">Bitails (main)</field>
+        <field name="family">bitails</field>
+        <field name="kind">read</field>
+        <field name="network">main</field>
+        <field name="base_url">https://api.bitails.io</field>
+        <field name="budget_per_sec">10</field>
+        <field name="budget_per_day">800</field>
+    </record>
+
+    <record id="service_bitails_test" model="payment.bsv.service">
+        <field name="code">bitails_test</field>
+        <field name="name">Bitails (test)</field>
+        <field name="family">bitails</field>
+        <field name="kind">read</field>
+        <field name="network">test</field>
+        <field name="base_url">https://test-api.bitails.io</field>
+        <field name="budget_per_sec">10</field>
+        <field name="budget_per_day">800</field>
+    </record>
+
+    <record id="service_arc_gp" model="payment.bsv.service">
+        <field name="code">arc_gp</field>
+        <field name="name">BSV Broadcaster (GorillaPool)</field>
+        <field name="family">gorillapool</field>
+        <field name="kind">broadcaster</field>
+        <field name="network">main</field>
+        <field name="base_url">https://arcade.gorillapool.io</field>
+        <field name="budget_per_min">40</field>
+    </record>
+
+    <record id="service_arc_bsva_eu" model="payment.bsv.service">
+        <field name="code">arc_bsva_eu</field>
+        <field name="name">BSV Broadcaster (BSV Association EU)</field>
+        <field name="family">bsva</field>
+        <field name="kind">broadcaster</field>
+        <field name="network">main</field>
+        <field name="base_url">https://arcade-eu-1.bsvblockchain.tech</field>
+        <field name="budget_per_min">40</field>
+    </record>
+
+    <record id="service_coingecko" model="payment.bsv.service">
+        <field name="code">coingecko</field>
+        <field name="name">CoinGecko</field>
+        <field name="family">none</field>
+        <field name="kind">rate</field>
+        <field name="network">main</field>
+        <field name="base_url">https://api.coingecko.com/api/v3</field>
+        <field name="budget_per_min">10</field>
+    </record>
+
+    <record id="chain_main" model="payment.bsv.chain">
+        <field name="network">main</field>
+    </record>
+
+    <record id="chain_test" model="payment.bsv.chain">
+        <field name="network">test</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,193 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  PG_USER: odoo
+  PG_PASSWORD: odoo
+
+jobs:
+  core:
+    name: core (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Core and vector tests
+        run: python -m unittest discover -s payment_bsv/tests -t payment_bsv/tests -p "test_core_*.py" -v
+
+  odoo:
+    name: odoo (${{ matrix.odoo }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        odoo: ["20.0", "master"]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y libpq-dev libldap2-dev libsasl2-dev
+      - name: Odoo source
+        run: git clone --depth 1 --branch ${{ matrix.odoo }} https://github.com/odoo/odoo.git "$HOME/odoo"
+      - name: Python packages
+        run: pip install -r "$HOME/odoo/requirements.txt"
+      - name: Tests with sales, website and point of sale
+        run: |
+          python "$HOME/odoo/odoo-bin" \
+            --addons-path="$HOME/odoo/addons,$HOME/odoo/odoo/addons,$GITHUB_WORKSPACE" \
+            --db_host=localhost --db_user=$PG_USER --db_password=$PG_PASSWORD \
+            -d test -i account_payment,sale,website_sale,point_of_sale,pos_online_payment,payment_bsv \
+            --test-enable --test-tags /payment_bsv --stop-after-init --log-level=test
+
+  odoo-invoicing:
+    name: odoo-invoicing (${{ matrix.odoo }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        odoo: ["20.0", "master"]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y libpq-dev libldap2-dev libsasl2-dev
+      - name: Odoo source
+        run: git clone --depth 1 --branch ${{ matrix.odoo }} https://github.com/odoo/odoo.git "$HOME/odoo"
+      - name: Python packages
+        run: pip install -r "$HOME/odoo/requirements.txt"
+      - name: Tests with account_payment only
+        run: |
+          python "$HOME/odoo/odoo-bin" \
+            --addons-path="$HOME/odoo/addons,$HOME/odoo/odoo/addons,$GITHUB_WORKSPACE" \
+            --db_host=localhost --db_user=$PG_USER --db_password=$PG_PASSWORD \
+            -d test -i account_payment,payment_bsv \
+            --test-enable --test-tags /payment_bsv --stop-after-init --log-level=test
+
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test vectors match SHA256SUMS
+        run: |
+          cd payment_bsv/tests/vectors
+          sha256sum -c SHA256SUMS
+      - name: bsv_core is identical on the 19.0 and 18.0 branches
+        run: |
+          here=$(git ls-files -s payment_bsv/bsv_core | awk '{print $4 " " $2}' | sort | sha256sum)
+          for branch in 19.0 18.0; do
+            if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+              git fetch --depth 1 origin "$branch"
+              other=$(git ls-tree -r FETCH_HEAD payment_bsv/bsv_core | awk '{print $4 " " $3}' | sort | sha256sum)
+              if [ "$here" != "$other" ]; then
+                echo "bsv_core differs from branch $branch"
+                exit 1
+              fi
+            else
+              echo "branch $branch does not exist yet, skipped"
+            fi
+          done
+      - name: No extended keys in tests outside the vector files
+        run: |
+          if grep -rEn "[xt]pub[1-9A-HJ-NP-Za-km-z]{100,}" payment_bsv/tests --include=*.py; then
+            echo "A key value is written in a test file"
+            exit 1
+          fi
+      - name: Translations follow the rule
+        run: |
+          python - <<'PY'
+          import ast, pathlib, sys
+
+          def entries(path):
+              rows, key, field = {}, None, None
+              msgid = msgstr = ""
+              for line in path.read_text(encoding="utf-8").splitlines() + ["msgid"]:
+                  line = line.strip()
+                  if line.startswith("msgid"):
+                      if key is not None or field is not None:
+                          rows[msgid] = msgstr
+                      msgid = msgstr = ""
+                      key, field = True, "id"
+                      line = line[5:].strip()
+                  elif line.startswith("msgstr"):
+                      field = "str"
+                      line = line[6:].strip()
+                  elif line.startswith("msgctxt"):
+                      field = None
+                      continue
+                  if field and line.startswith('"'):
+                      text = ast.literal_eval(line)
+                      if field == "id":
+                          msgid += text
+                      else:
+                          msgstr += text
+              rows.pop("", None)
+              return rows
+
+          folder = pathlib.Path("payment_bsv/i18n")
+          pot = entries(folder / "payment_bsv.pot")
+          tree = ast.parse(pathlib.Path("payment_bsv/tests/test_i18n.py").read_text(encoding="utf-8"))
+          lists = {t.id: set(ast.literal_eval(n.value)) for n in tree.body if isinstance(n, ast.Assign)
+                  for t in n.targets if getattr(t, "id", None) in ("CHECKOUT_TEXTS", "ODOO_OWN")}
+          checkout, odoo = lists["CHECKOUT_TEXTS"], lists["ODOO_OWN"]
+          stale = sorted((checkout | odoo) - set(pot))
+          if stale:
+              print("Sourced texts missing from the .pot:", stale[:3])
+              sys.exit(1)
+          bad = []
+          for po in sorted(folder.glob("*.po")):
+              done = entries(po)
+              unsourced = [k for k, v in done.items() if v and k not in checkout | odoo]
+              missing = [k for k in checkout if not done.get(k)]
+              if unsourced or missing:
+                  bad.append((po.name, unsourced[:3], missing[:3]))
+          if bad:
+              print("Translation rule broken:", bad)
+              sys.exit(1)
+          print("translations follow the rule:", len(pot), "texts")
+          PY

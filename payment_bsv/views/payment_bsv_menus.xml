@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_payment_bsv_invoice"
+              name="On-Chain Payments"
+              parent="account.menu_finance_receivables"
+              action="payment_bsv_invoice_action"
+              groups="account.group_account_invoice"
+              sequence="40"/>
+
+    <menuitem id="menu_payment_bsv_refund"
+              name="BSV Refunds"
+              parent="account.menu_finance_receivables"
+              action="payment_bsv_refund_action"
+              groups="account.group_account_invoice"
+              sequence="41"/>
+
+
+</odoo>

@@ -1,0 +1,1089 @@
+{
+  "version": 1,
+  "source": "Live proof: BananaBlocks answer of 2026-12-06 (https://bananablocks.com/api/v1/tx/13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89/proof) with the block header from the Bitails API (https://api.bitails.io/block/00000000000000000085985685d702b6c2911db73800cc5601333e2f60312ba2/header), both public chain data; Bitails proof shape and example from the Bitails API documentation (https://docs.bitails.io/); TSC Merkle proof standard (https://tsc.bsvblockchain.org/standards/merkle-proof-standardised-format/): algorithm, '*' or an equal node only at an even index, JSON form. The live proof was folded again with an independent script (txid and nodes reversed to internal order; left when the index is even; index halved per level): root 10aff887...0d8d, 15 nodes, index 0 at the end; the header double SHA-256 equals the target block hash. Crafted small-tree cases use the plain fold for their stated root so only the rules refuse them.",
+  "cases": [
+    {
+      "name": "bananablocks_live_proof",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": true,
+      "index": 6,
+      "note": "BananaBlocks answer as saved: 15 nodes, merkleRoot target. Header: the Bitails answer for the target block (header only; proof of work is not part of the proof check).",
+      "source": "BananaBlocks proof answer and Bitails block header answer of 2026-12-06 (URLs in the file source)"
+    },
+    {
+      "name": "bitails_form_same_nodes_block_hash_target",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "target": "00000000000000000085985685d702b6c2911db73800cc5601333e2f60312ba2",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": true,
+      "index": 6,
+      "note": "Derived: the same 15 nodes in the Bitails answer shape (no targetType, so the target is the block hash; shape from the Bitails API documentation). Folds to the root of the header whose hash is the target.",
+      "source": "derived from the BananaBlocks proof answer and the Bitails API documentation (https://docs.bitails.io/)"
+    },
+    {
+      "name": "bitails_doc_example_four_nodes",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "target": "00000000000000000085985685d702b6c2911db73800cc5601333e2f60312ba2",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "root_mismatch",
+      "note": "Bitails documentation example: only 4 of the 15 nodes, so it does not fold to the root.",
+      "source": "Bitails API documentation (https://docs.bitails.io/), TSC proof example"
+    },
+    {
+      "name": "bitails_live_404_not_a_proof",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": "{\"statusCode\":404,\"timestamp\":\"2026-12-06T21:24:29.666Z\",\"message\":\"Not Found.\"}",
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "missing_field",
+      "note": "The live Bitails answer for this txid: an error body that has no proof fields. proof is raw answer text.",
+      "source": "Bitails API answer of 2026-12-06 for https://api.bitails.io/tx/13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89/proof/tsc"
+    },
+    {
+      "name": "changed_node",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "821c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "root_mismatch",
+      "note": "Node 3 has one bit changed."
+    },
+    {
+      "name": "other_txid_in_proof",
+      "txid": "a248d80a37f1942357c3352058011f545ae739104a6cabf027b372e7ceddf4fd",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "txid_mismatch",
+      "note": "The caller asks for a txid that the proof does not name (txOrId differs from txid)."
+    },
+    {
+      "name": "other_txid_consistent_but_not_in_block",
+      "txid": "a248d80a37f1942357c3352058011f545ae739104a6cabf027b372e7ceddf4fd",
+      "proof": {
+        "index": 6,
+        "txOrId": "a248d80a37f1942357c3352058011f545ae739104a6cabf027b372e7ceddf4fd",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "root_mismatch",
+      "note": "txOrId and txid agree on another txid, but it does not fold to the header root."
+    },
+    {
+      "name": "wrong_header_root",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "000000244cb109b45517ade64b00c63bbf15a6147de1f834108641050000000000000000d78c9bee2f11a478f4dbcc57fe2b4f3e0365e6dbf0c7c7842f1aab6f8d2711181fcb156b02db161853ba5b0f",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "root_mismatch",
+      "note": "Proof is fine but the header belongs to another block (the live tip header)."
+    },
+    {
+      "name": "index_changed",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 4,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "root_mismatch",
+      "note": "Index 4 instead of 6: the left/right order of the first nodes changes, so the fold gives another root."
+    },
+    {
+      "name": "index_has_bit_above_last_level",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 32774,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "index_not_zero",
+      "note": "Index 6 + 32768: the same left/right path as index 6 for 15 levels, so the fold gives the right root, but the index is not 0 after the last level."
+    },
+    {
+      "name": "tiny_no_nodes_index_0_single_tx_block",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 0,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "nodes": []
+      },
+      "header_hex": "0000002018f1a10fc388e29a9a4d4e787daa4f9056c0da2f8672325d02bab63c32fd95a84676a489fdeb0fb447620935725b8d987870409e04504b66f514541fd540495b1fcb156b02db161800000000",
+      "valid": true,
+      "index": 0,
+      "note": "A block with one transaction: the txid is the root, index 0 (coinbase position)."
+    },
+    {
+      "name": "tiny_no_nodes_index_1",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 1,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "nodes": []
+      },
+      "header_hex": "000000204587a26e727e8bffc08d3175de80b7c0ee4e9ad873e9ea751ea42658696795044676a489fdeb0fb447620935725b8d987870409e04504b66f514541fd540495b1fcb156b02db161800000000",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "index_not_zero",
+      "note": "No nodes but index 1: the index is not 0 after the last level."
+    },
+    {
+      "name": "tiny_star_at_even_index",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 0,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "77f8b4d79c89688dfad73bb920d48a03531f6095f156680170f6fa88292e4773",
+        "nodes": [
+          "*"
+        ]
+      },
+      "header_hex": "00000020685f689947300b537867c8caa2071ab6a68f0e1080ef3ce324949dc470904b1073472e2988faf670016856f195601f53038ad420b93bd7fa8d68899cd7b4f8771fcb156b02db161800000000",
+      "valid": true,
+      "index": 0,
+      "note": "Last transaction of an odd layer: '*' at index 0 (left node) is accepted."
+    },
+    {
+      "name": "tiny_equal_node_at_even_index",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 0,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "77f8b4d79c89688dfad73bb920d48a03531f6095f156680170f6fa88292e4773",
+        "nodes": [
+          "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646"
+        ]
+      },
+      "header_hex": "000000209de2adeed887a109064eae992bc84de451cc521aa02a37f48da0270f20942acd73472e2988faf670016856f195601f53038ad420b93bd7fa8d68899cd7b4f8771fcb156b02db161800000000",
+      "valid": true,
+      "index": 0,
+      "note": "A node equal to the calculated one at index 0 (left node) is accepted."
+    },
+    {
+      "name": "tiny_star_at_odd_index",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 1,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "77f8b4d79c89688dfad73bb920d48a03531f6095f156680170f6fa88292e4773",
+        "nodes": [
+          "*"
+        ]
+      },
+      "header_hex": "0000002020712c1782e2d7d93ec757ff1ed2aa21e8eb7af500bee8775dda00785639ff0273472e2988faf670016856f195601f53038ad420b93bd7fa8d68899cd7b4f8771fcb156b02db161800000000",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "duplicate_at_odd_index",
+      "note": "'*' at index 1 (right node) is refused (TSC Merkle proof standard), although the plain fold gives the stated root."
+    },
+    {
+      "name": "tiny_equal_node_at_odd_index",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 1,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "77f8b4d79c89688dfad73bb920d48a03531f6095f156680170f6fa88292e4773",
+        "nodes": [
+          "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646"
+        ]
+      },
+      "header_hex": "0000002006f0332061005b0a66c5ee1ddea4d9b69df469048a0fcffc3835beb3e277044473472e2988faf670016856f195601f53038ad420b93bd7fa8d68899cd7b4f8771fcb156b02db161800000000",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "duplicate_at_odd_index",
+      "note": "A node equal to the calculated one at index 1 is refused (TSC Merkle proof standard)."
+    },
+    {
+      "name": "tiny_star_at_odd_index_second_level",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 2,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "f864ae1609d6828788693cbb888a261c47e34e3bd5a6da399b41ffa2ca9df212",
+        "nodes": [
+          "b965232fd1425ad62ca73f9757d9bfe157efd7f010508f81b23cbdb2e6ef74b1",
+          "*"
+        ]
+      },
+      "header_hex": "00000020dca1a7ee5c962b7190af35eb322a444c8ce0eb9241aa4d89db772a4bff8bf6c612f29dcaa2ff419b39daa6d53b4ee3471c268a88bb3c69888782d60916ae64f81fcb156b02db161800000000",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "duplicate_at_odd_index",
+      "note": "Index 2: level 0 is a left node (fine), level 1 has index 1 and '*': refused."
+    },
+    {
+      "name": "tiny_equal_node_at_odd_index_second_level",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 2,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "f864ae1609d6828788693cbb888a261c47e34e3bd5a6da399b41ffa2ca9df212",
+        "nodes": [
+          "b965232fd1425ad62ca73f9757d9bfe157efd7f010508f81b23cbdb2e6ef74b1",
+          "a7470aa6a4305ea41b197bbe435fb2eece163542e60c7f46ad05a7c54a0697de"
+        ]
+      },
+      "header_hex": "000000203443e01a41a5bb8e4e8cdc73e180a83ad29b2f1593171dba320bf05e91fed98512f29dcaa2ff419b39daa6d53b4ee3471c268a88bb3c69888782d60916ae64f81fcb156b02db161800000000",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "duplicate_at_odd_index",
+      "note": "Index 2: at level 1 the provided node equals the calculated one while the index is odd: refused."
+    },
+    {
+      "name": "tiny_two_levels_valid",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 2,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "4e908b0556c747784bbbb523b435f9170d32af420e1cad6829eff19679700425",
+        "nodes": [
+          "b965232fd1425ad62ca73f9757d9bfe157efd7f010508f81b23cbdb2e6ef74b1",
+          "eafa47bc420288cfdc3e030705299b20c499538e547d94e6527773a3f67c6146"
+        ]
+      },
+      "header_hex": "00000020ad97a2e40df415d6a3266f989d29a81756be9af05c588db52ea5e2a8870ad0712504707996f1ef2968ad1c0e42af320d17f935b423b5bb4b7847c756058b904e1fcb156b02db161800000000",
+      "valid": true,
+      "index": 2,
+      "note": "A valid two-level proof at index 2."
+    },
+    {
+      "name": "tiny_index_not_zero_after_last_level",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 2,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "a7470aa6a4305ea41b197bbe435fb2eece163542e60c7f46ad05a7c54a0697de",
+        "nodes": [
+          "b965232fd1425ad62ca73f9757d9bfe157efd7f010508f81b23cbdb2e6ef74b1"
+        ]
+      },
+      "header_hex": "000000203253d9dff4933f1ed35974093d0bfdb2a8bf6b5edb76265ed1d7d90268bc9107de97064ac5a705ad467f0ce6423516ceeeb25f43be7b191ba45e30a4a60a47a71fcb156b02db161800000000",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "index_not_zero",
+      "note": "Index 2 with one node: index is 1 after the last level, the plain fold gives the stated root."
+    },
+    {
+      "name": "tiny_index_3_one_node",
+      "txid": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+      "proof": {
+        "index": 3,
+        "txOrId": "5b4940d51f5414f5664b50049e407078988d5b7235096247b40febfd89a47646",
+        "targetType": "merkleRoot",
+        "target": "18153132f8a68aa39b3d76d058d079a86a6c50f0d371767111fb61a9544db6c4",
+        "nodes": [
+          "b965232fd1425ad62ca73f9757d9bfe157efd7f010508f81b23cbdb2e6ef74b1"
+        ]
+      },
+      "header_hex": "00000020ecbd01e193237f8a5aa7df1662d128ac9c17e0c928e0b92248321033d570e89bc4b64d54a961fb11717671d3f0506c6aa879d058d0763d9ba38aa6f8323115181fcb156b02db161800000000",
+      "valid": false,
+      "error": "ProofError",
+      "reason": "index_not_zero",
+      "note": "Index 3 with one node: index is 1 after the last level."
+    },
+    {
+      "name": "not_json",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": "<html><body>502 Bad Gateway</body></html>",
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "not_json",
+      "note": "HTML error page. proof is raw answer text."
+    },
+    {
+      "name": "empty_answer",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": "",
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "not_json",
+      "note": "Empty answer."
+    },
+    {
+      "name": "json_array",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": "[1,2,3]",
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "not_object",
+      "note": "Valid JSON that is not an object."
+    },
+    {
+      "name": "json_null",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": "null",
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "not_object",
+      "note": "JSON null."
+    },
+    {
+      "name": "truncated_json",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": "{\"index\":6,\"txOrId\":\"13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89\",\"targetType\":",
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "not_json",
+      "note": "Answer cut off in the middle."
+    },
+    {
+      "name": "missing_nodes",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d"
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "missing_field",
+      "note": "No nodes field."
+    },
+    {
+      "name": "missing_index",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "missing_field",
+      "note": "No index field."
+    },
+    {
+      "name": "missing_target",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "missing_field",
+      "note": "No target field."
+    },
+    {
+      "name": "missing_txorid",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "missing_field",
+      "note": "No txOrId field."
+    },
+    {
+      "name": "index_is_string",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": "6",
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "bad_index",
+      "note": "index is a string, not an integer."
+    },
+    {
+      "name": "index_negative",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": -1,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "bad_index",
+      "note": "Negative index."
+    },
+    {
+      "name": "index_is_float",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6.5,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "bad_index",
+      "note": "index is not an integer."
+    },
+    {
+      "name": "nodes_not_a_list",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": "946e8cf5"
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error": "ParseError",
+      "reason": "bad_nodes",
+      "note": "nodes is a string."
+    },
+    {
+      "name": "node_31_bytes",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f5639",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "bad_node",
+      "note": "One node has 31 bytes."
+    },
+    {
+      "name": "node_not_hex",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "bad_node",
+      "note": "One node is not hex."
+    },
+    {
+      "name": "node_empty_string",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "bad_node",
+      "note": "An empty string is not a node (only '*' is a marker)."
+    },
+    {
+      "name": "node_null",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          null,
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "bad_node",
+      "note": "null is not a node."
+    },
+    {
+      "name": "node_is_integer",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          7,
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "bad_node",
+      "note": "An integer node (subtree reference, extension only) is not supported."
+    },
+    {
+      "name": "more_than_64_nodes",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "too_many_nodes",
+      "note": "65 nodes."
+    },
+    {
+      "name": "txorid_is_full_transaction_hex",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f8900",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "txid_mismatch",
+      "note": "txOrId longer than 64 characters (a full transaction) is not the txid."
+    },
+    {
+      "name": "txorid_not_hex",
+      "txid": "13d94f78bcaddcadf0fb7672f788c62cb93d5cdaa73e187d44cee24849d80f89",
+      "proof": {
+        "index": 6,
+        "txOrId": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+        "targetType": "merkleRoot",
+        "target": "10aff887bac4789106e85312b2afdcebd71926c15b0604236af9f2972ab30d8d",
+        "nodes": [
+          "946e8cf5a6d812f2cb666531ba59e80847abd6cdc05d65695a5fc41682d4379c",
+          "966d90b60347991a47feff12dd3533d89b68cda452488e236481da0456a169d6",
+          "ea0b162823c00a628575ab0c4c008837a1d8e6544932be457dff1c5ef8c5a2bc",
+          "831c2840c0882ca369fd18b5187ea55a3108245480c6b25ff6cd15ec0f563990",
+          "f9327547eb257792e485dcc942b6ae61263e28e167f48eefbf47bf822c0791d2",
+          "4c19b5d0dbb935946506ddb0880a80e979d891af80b21724c522b6e8d06a35a8",
+          "e9b4210567f28b3b77c4979c4ed8f9e5fd9a123eee01d0dd5f31d9dc6315286e",
+          "0742b9ce2dece061afe25143b108e727478d82033ca839af8dff6dbbe783d1ae",
+          "5d9719dadb3d67267b0111c3e16a288e6399350b9ee93de9d66d8b7f06a4ed9f",
+          "ff2eb3498fc17bc3726fa17554fdf9d43f1cfcd91953708f1dc907550ab7aaf5",
+          "fa0431dea001e7691f4c885994737e9377561ba063e6dc775d15bc68d034ac32",
+          "968aad9859c940394f8c562af8f41ef59179eec5a30797277ea9b1ad6c263b60",
+          "65c328893015ef5327f7a2fc9bf2746ea00bf3517d85a3551e7777e78df8ff5f",
+          "110aeaaaed03955041f22b6fe4e11cd157e84ae7b05b7eeff8b5969a1cce42f3",
+          "e6c435ede10b252f8ee4f8bdd43ee5c93414d8e02aefbcc3921e33da5c6802d3"
+        ]
+      },
+      "header_hex": "00a06932a8079c616225c8bf5fe375e725acffca56cdfc13d98fb20a00000000000000008d0db32a97f2f96a2304065bc12619d7ebdcafb21253e8069178c4ba87f8af10460fd96236380e184dd2daab",
+      "valid": false,
+      "error_any_of": [
+        "ParseError",
+        "ProofError"
+      ],
+      "reason": "txid_mismatch",
+      "note": "txOrId is not hex; the txid asked for is the real one of the live proof."
+    }
+  ]
+}

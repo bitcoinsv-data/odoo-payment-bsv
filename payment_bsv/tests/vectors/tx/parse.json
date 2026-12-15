@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "source": "Real transactions: the Electrum protocol documentation example (https://github.com/spesmilo/electrum-protocol/blob/master/docs/protocol-methods.rst), the coinbase transaction of block 1 as quoted in a public document (public chain data), and BSV Python SDK test data (tests/bsv/transaction/test_transaction.py in https://github.com/bsv-blockchain/py-sdk); their txids are stated in the same documents and match. Everything else is made up for these vectors. The BSV Python SDK and an own script on the Bitcoin Core test framework secp256k1.py and ripemd160.py agreed on every value (txid, round trip, fields).",
+  "notes": [
+    "inputs: [{prev_txid (display order, lowercase hex), vout, script_sig_hex, sequence}]. outputs: [{satoshis (integer), script_hex}]. version, locktime, vout and sequence are unsigned integers. txid = sha256(sha256(raw)) reversed, hex.",
+    "valid false: the parser must raise error (ParseError, TooLarge); raw_hex may be an empty string or text that is not hex.",
+    "generate: {kind: repeat_output, version, locktime, inputs: [...], output: {satoshis, script_hex}, count}. Expanded raw bytes = version (4 bytes LE) | varint(number of inputs) | each input (txid reversed 32 bytes | vout 4 bytes LE | varint(script length) | script | sequence 4 bytes LE) | varint(count) | count times [satoshis 8 bytes LE | varint(script length) | script] | locktime (4 bytes LE). expected_size and expected_sha256 (of the raw bytes, lowercase hex) let a test check the expansion. The raw hex is not stored: cases with generate have no raw_hex. For the valid generated case, outputs_repeat replaces outputs."
+  ],
+  "cases": [
+    {
+      "name": "real transaction, ElectrumX documentation example (lock time 519777, sequence 4294967294)",
+      "raw_hex": "01000000015bb9142c960a838329694d3fe9ba08c2a6421c5158d8f7044cb7c48006c1b484000000006a4730440220229ea5359a63c2b83a713fcc20d8c41b20d48fe639a639d2a8246a137f29d0fc02201de12de9c056912a4e581a62d12fb5f43ee6c08ed0238c32a1ee769213ca8b8b412103bcf9a004f1f7a9a8d8acce7b51c983233d107329ff7c4fb53e44c855dbe1f6a4feffffff02c6b68200000000001976a9141041fb024bd7a1338ef1959026bbba860064fe5f88ac50a8cf00000000001976a91445dac110239a7a3814535c15858b939211f8529888ac61ee0700",
+      "txid": "36a3692a41a8ac60b73f7f41ee23f5c917413e5b2fad9e44b34865bd0d601a3d",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "84b4c10680c4b74c04f7d858511c42a6c208bae93f4d692983830a962c14b95b",
+          "vout": 0,
+          "script_sig_hex": "4730440220229ea5359a63c2b83a713fcc20d8c41b20d48fe639a639d2a8246a137f29d0fc02201de12de9c056912a4e581a62d12fb5f43ee6c08ed0238c32a1ee769213ca8b8b412103bcf9a004f1f7a9a8d8acce7b51c983233d107329ff7c4fb53e44c855dbe1f6a4",
+          "sequence": 4294967294
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 8566470,
+          "script_hex": "76a9141041fb024bd7a1338ef1959026bbba860064fe5f88ac"
+        },
+        {
+          "satoshis": 13609040,
+          "script_hex": "76a91445dac110239a7a3814535c15858b939211f8529888ac"
+        }
+      ],
+      "locktime": 519777,
+      "is_coinbase": false,
+      "valid": true,
+      "source": "Electrum protocol documentation, protocol-methods.rst (https://github.com/spesmilo/electrum-protocol/blob/master/docs/protocol-methods.rst)"
+    },
+    {
+      "name": "real coinbase transaction, block 1",
+      "raw_hex": "01000000010000000000000000000000000000000000000000000000000000000000000000ffffffff0704ffff001d0104ffffffff0100f2052a0100000043410496b538e853519c726a2c91e61ec11600ae1390813a627c66fb8be7947be63c52da7589379515d4e0a604f8141781e62294721166bf621e73a82cbf2342c858eeac00000000",
+      "txid": "0e3e2357e806b6cdb1f70b54c3a3a17b6714ee1f0e68bebb44a74b1efd512098",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "0000000000000000000000000000000000000000000000000000000000000000",
+          "vout": 4294967295,
+          "script_sig_hex": "04ffff001d0104",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 5000000000,
+          "script_hex": "410496b538e853519c726a2c91e61ec11600ae1390813a627c66fb8be7947be63c52da7589379515d4e0a604f8141781e62294721166bf621e73a82cbf2342c858eeac"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": true,
+      "valid": true,
+      "source": "coinbase transaction of block 1 (public chain data)"
+    },
+    {
+      "name": "real transaction with two inputs and two outputs (BSV Python SDK test data)",
+      "raw_hex": "01000000029e8d016a7b0dc49a325922d05da1f916d1e4d4f0cb840c9727f3d22ce8d1363f000000008c493046022100e9318720bee5425378b4763b0427158b1051eec8b08442ce3fbfbf7b30202a44022100d4172239ebd701dae2fbaaccd9f038e7ca166707333427e3fb2a2865b19a7f27014104510c67f46d2cbb29476d1f0b794be4cb549ea59ab9cc1e731969a7bf5be95f7ad5e7f904e5ccf50a9dc1714df00fbeb794aa27aaff33260c1032d931a75c56f2ffffffffa3195e7a1ab665473ff717814f6881485dc8759bebe97e31c301ffe7933a656f020000008b48304502201c282f35f3e02a1f32d2089265ad4b561f07ea3c288169dedcf2f785e6065efa022100e8db18aadacb382eed13ee04708f00ba0a9c40e3b21cf91da8859d0f7d99e0c50141042b409e1ebbb43875be5edde9c452c82c01e3903d38fa4fd89f3887a52cb8aea9dc8aec7e2c9d5b3609c03eb16259a2537135a1bf0f9c5fbbcbdbaf83ba402442ffffffff02206b1000000000001976a91420bb5c3bfaef0231dc05190e7f1c8e22e098991e88acf0ca0100000000001976a9149e3e2d23973a04ec1b02be97c30ab9f2f27c3b2c88ac00000000",
+      "txid": "8c9aa966d35bfeaf031409e0001b90ccdafd8d859799eb945a3c515b8260bcf2",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "3f36d1e82cd2f327970c84cbf0d4e4d116f9a15dd02259329ac40d7b6a018d9e",
+          "vout": 0,
+          "script_sig_hex": "493046022100e9318720bee5425378b4763b0427158b1051eec8b08442ce3fbfbf7b30202a44022100d4172239ebd701dae2fbaaccd9f038e7ca166707333427e3fb2a2865b19a7f27014104510c67f46d2cbb29476d1f0b794be4cb549ea59ab9cc1e731969a7bf5be95f7ad5e7f904e5ccf50a9dc1714df00fbeb794aa27aaff33260c1032d931a75c56f2",
+          "sequence": 4294967295
+        },
+        {
+          "prev_txid": "6f653a93e7ff01c3317ee9eb9b75c85d4881684f8117f73f4765b61a7a5e19a3",
+          "vout": 2,
+          "script_sig_hex": "48304502201c282f35f3e02a1f32d2089265ad4b561f07ea3c288169dedcf2f785e6065efa022100e8db18aadacb382eed13ee04708f00ba0a9c40e3b21cf91da8859d0f7d99e0c50141042b409e1ebbb43875be5edde9c452c82c01e3903d38fa4fd89f3887a52cb8aea9dc8aec7e2c9d5b3609c03eb16259a2537135a1bf0f9c5fbbcbdbaf83ba402442",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 1076000,
+          "script_hex": "76a91420bb5c3bfaef0231dc05190e7f1c8e22e098991e88ac"
+        },
+        {
+          "satoshis": 117488,
+          "script_hex": "76a9149e3e2d23973a04ec1b02be97c30ab9f2f27c3b2c88ac"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": false,
+      "valid": true,
+      "source": "BSV Python SDK test data, tests/bsv/transaction/test_transaction.py (https://github.com/bsv-blockchain/py-sdk)"
+    },
+    {
+      "name": "crafted coinbase: one input, outpoint of 32 zero bytes and index 0xFFFFFFFF",
+      "raw_hex": "01000000010000000000000000000000000000000000000000000000000000000000000000ffffffff1d0360ae0a7061796d656e745f627376207465737420636f696e62617365ffffffff01807c814a000000001976a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac00000000",
+      "txid": "8875d2fcde8a5bd4aa4093e29813cc1d80b41f11615a57ccbe336d21f1a2f55b",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "0000000000000000000000000000000000000000000000000000000000000000",
+          "vout": 4294967295,
+          "script_sig_hex": "0360ae0a7061796d656e745f627376207465737420636f696e62617365",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 1250000000,
+          "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": true,
+      "valid": true
+    },
+    {
+      "name": "crafted coinbase with sequence 0 and version 2",
+      "raw_hex": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff1d0360ae0a7061796d656e745f627376207465737420636f696e62617365000000000240be4025000000001976a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac0000000000000000066a04deadbeef00000000",
+      "txid": "176751f1ff29d2a5bb0df6abe4b8eacc26237a5477dce609504ef0387d4c1015",
+      "version": 2,
+      "inputs": [
+        {
+          "prev_txid": "0000000000000000000000000000000000000000000000000000000000000000",
+          "vout": 4294967295,
+          "script_sig_hex": "0360ae0a7061796d656e745f627376207465737420636f696e62617365",
+          "sequence": 0
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 625000000,
+          "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac"
+        },
+        {
+          "satoshis": 0,
+          "script_hex": "6a04deadbeef"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": true,
+      "valid": true
+    },
+    {
+      "name": "not a coinbase: null outpoint txid but index 0",
+      "raw_hex": "01000000010000000000000000000000000000000000000000000000000000000000000000000000001d0360ae0a7061796d656e745f627376207465737420636f696e62617365ffffffff01e8030000000000001976a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac00000000",
+      "txid": "d41b27ecbe8f460024fea8dad3a43c1942274c95f62746d1b9c5f325422dc824",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "0000000000000000000000000000000000000000000000000000000000000000",
+          "vout": 0,
+          "script_sig_hex": "0360ae0a7061796d656e745f627376207465737420636f696e62617365",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 1000,
+          "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": false,
+      "valid": true
+    },
+    {
+      "name": "not a coinbase: index 0xFFFFFFFF but a non-zero txid",
+      "raw_hex": "010000000181481a9217872502dbc43c90b10f53c8f532acfba97c620144b026b74216712dffffffff1d0360ae0a7061796d656e745f627376207465737420636f696e62617365ffffffff01e8030000000000001976a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac00000000",
+      "txid": "87ca509d735163657b6c790e86b1ca910c1f10572fea52d9dbd330059be3c2ae",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+          "vout": 4294967295,
+          "script_sig_hex": "0360ae0a7061796d656e745f627376207465737420636f696e62617365",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 1000,
+          "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": false,
+      "valid": true
+    },
+    {
+      "name": "not a coinbase: two inputs, the first with the null outpoint",
+      "raw_hex": "01000000020000000000000000000000000000000000000000000000000000000000000000ffffffff1d0360ae0a7061796d656e745f627376207465737420636f696e62617365fffffffffab04811b1d0379bf78c2a41902368c200d675788e4bff8c88ff543836e4fca1010000006a47ae2ae01d604b8f9d15cc9732c9b3ce8c648a7a4cc97ce4ebe806854eda1a5fdf37eabdfd541ddb7779261fb56bd94160e7b99e0a1ec35c28756364c667c1ea744175d163c9df66210221520d2a4dc576102050e2379ffefdba066198183c6adaaf9afa0cb08c2f9e52ffffffff01e8030000000000001976a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac00000000",
+      "txid": "3699e96da391052a4a1d0f8c42ef78c5e460325fda20e3dc82b9813ac77841e6",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "0000000000000000000000000000000000000000000000000000000000000000",
+          "vout": 4294967295,
+          "script_sig_hex": "0360ae0a7061796d656e745f627376207465737420636f696e62617365",
+          "sequence": 4294967295
+        },
+        {
+          "prev_txid": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+          "vout": 1,
+          "script_sig_hex": "47ae2ae01d604b8f9d15cc9732c9b3ce8c648a7a4cc97ce4ebe806854eda1a5fdf37eabdfd541ddb7779261fb56bd94160e7b99e0a1ec35c28756364c667c1ea744175d163c9df66210221520d2a4dc576102050e2379ffefdba066198183c6adaaf9afa0cb08c2f9e52",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 1000,
+          "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": false,
+      "valid": true
+    },
+    {
+      "name": "not a coinbase: the null outpoint txid with the last byte 01",
+      "raw_hex": "01000000010100000000000000000000000000000000000000000000000000000000000000ffffffff1d0360ae0a7061796d656e745f627376207465737420636f696e62617365ffffffff01e8030000000000001976a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac00000000",
+      "txid": "320dfcee16c889c1d70a38fbd8e779e34b8ffc8006555256be45d4c38d4285ef",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "0000000000000000000000000000000000000000000000000000000000000001",
+          "vout": 4294967295,
+          "script_sig_hex": "0360ae0a7061796d656e745f627376207465737420636f696e62617365",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 1000,
+          "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": false,
+      "valid": true
+    },
+    {
+      "name": "crafted payment, two outputs, lock time 700000, non-final sequence",
+      "raw_hex": "020000000162e21cb4586ea3f0e4d59da5ff5c035525de36cbd2b56446057f8a45851e2bb7030000006a470c9feda96bc39cb15491f464a00925fcaf5c4c2f35fc4fd4dfc2fe884afa0e4f24ee09f8395c984775cde0890f407f2c4142bfdbce26fe24fa95cf1375e38c9099a7a6c6c05dce2102580b987784cf333dfc48bdfc49ed05358f77233b439777bded51fc5500ea2253feffffff02409c0000000000001976a9141a4c3d16409dddc499160230dc84a1182b2ab38e88ac01000000000000001976a914bb1ba8718014b1c284d2b8dd758ff23d2648cd5b88ac60ae0a00",
+      "txid": "ea940b7f5801ce895f884e13634c85d5768bd60f6b9427f7105519e4119bc7c9",
+      "version": 2,
+      "inputs": [
+        {
+          "prev_txid": "b72b1e85458a7f054664b5d2cb36de2555035cffa59dd5e4f0a36e58b41ce262",
+          "vout": 3,
+          "script_sig_hex": "470c9feda96bc39cb15491f464a00925fcaf5c4c2f35fc4fd4dfc2fe884afa0e4f24ee09f8395c984775cde0890f407f2c4142bfdbce26fe24fa95cf1375e38c9099a7a6c6c05dce2102580b987784cf333dfc48bdfc49ed05358f77233b439777bded51fc5500ea2253",
+          "sequence": 4294967294
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 40000,
+          "script_hex": "76a9141a4c3d16409dddc499160230dc84a1182b2ab38e88ac"
+        },
+        {
+          "satoshis": 1,
+          "script_hex": "76a914bb1ba8718014b1c284d2b8dd758ff23d2648cd5b88ac"
+        }
+      ],
+      "locktime": 700000,
+      "is_coinbase": false,
+      "valid": true
+    },
+    {
+      "name": "crafted transaction with an OP_RETURN output and a zero value",
+      "raw_hex": "01000000018313e0145b4a8d6e8ff29d9b4772061e3357665a1b8160a4ace348307dad592b000000006a47b8ba27d387bb32dece630cc35085cb1d35584f924c6052a583938688537b0a407c061a67d690c33ac40d181f8eb94ec0a173efe78faa14b1f092d1c4670f3c2bedc683c63a82aa2102117b80bfc05955892a977815d811adc12f069bcc27bdd9adcafb598c9d9686fdffffffff0200000000000000000e006a0b68656c6c6f20776f726c640040075af07507001976a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac00000000",
+      "txid": "2067bacf61b4e65f94e77ea3111878fbfcca61178ff57f724fe684dace73265d",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "2b59ad7d3048e3aca460811b5a6657331e0672479b9df28f6e8d4a5b14e01383",
+          "vout": 0,
+          "script_sig_hex": "47b8ba27d387bb32dece630cc35085cb1d35584f924c6052a583938688537b0a407c061a67d690c33ac40d181f8eb94ec0a173efe78faa14b1f092d1c4670f3c2bedc683c63a82aa2102117b80bfc05955892a977815d811adc12f069bcc27bdd9adcafb598c9d9686fd",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 0,
+          "script_hex": "006a0b68656c6c6f20776f726c64"
+        },
+        {
+          "satoshis": 2100000000000000,
+          "script_hex": "76a9140d1c9c02a7be9ba8b8842804feb961481ce6561b88ac"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": false,
+      "valid": true
+    },
+    {
+      "name": "crafted transaction with script lengths 252, 253 and 300 (variable-length integer sizes)",
+      "raw_hex": "0100000002777557ba39c45abfa709e865ae543d9608a6bbdf4070857244baf3a5613ee44501000000fc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff1804ba787477af702d6a04770a9b88e1c4458c05a29d6238bf61e4b2d4408da102000000fdfd0051515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151ffffffff020100000000000000fdfd00515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151510200000000000000fd2c0151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515100000000",
+      "txid": "fc0adaf9349811d8660208c2c35ef5d19b3477454e6cd8ca8e2d1d06c7a5502e",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "45e43e61a5f3ba4472857040dfbba608963d54ae65e809a7bf5ac439ba577577",
+          "vout": 1,
+          "script_sig_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sequence": 4294967295
+        },
+        {
+          "prev_txid": "a18d40d4b2e461bf38629da2058c45c4e1889b0a77046a2d70af777478ba0418",
+          "vout": 2,
+          "script_sig_hex": "51515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 1,
+          "script_hex": "51515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151"
+        },
+        {
+          "satoshis": 2,
+          "script_hex": "515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151"
+        }
+      ],
+      "locktime": 0,
+      "is_coinbase": false,
+      "valid": true
+    },
+    {
+      "name": "crafted transaction with an empty scriptSig, an empty locking script and lock time 4294967295",
+      "raw_hex": "0100000001315ed2456f469f96a97504d331eccfdced7317d74b2c40b42abbc4e9adead7c50000000000ffffffff01000000000000000000ffffffff",
+      "txid": "a86b8899b2068b27953f5c750e6ebe6f0b4ba6f88b62561cfd6e40be78337bde",
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "c5d7eaade9c4bb2ab4402c4bd71773eddccfec31d30475a9969f466f45d25e31",
+          "vout": 0,
+          "script_sig_hex": "",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs": [
+        {
+          "satoshis": 0,
+          "script_hex": ""
+        }
+      ],
+      "locktime": 4294967295,
+      "is_coinbase": false,
+      "valid": true
+    },
+    {
+      "name": "empty input",
+      "raw_hex": "",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "no data"
+    },
+    {
+      "name": "only the version",
+      "raw_hex": "01000000",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "truncated"
+    },
+    {
+      "name": "truncated by one byte",
+      "raw_hex": "020000000162e21cb4586ea3f0e4d59da5ff5c035525de36cbd2b56446057f8a45851e2bb7030000006a470c9feda96bc39cb15491f464a00925fcaf5c4c2f35fc4fd4dfc2fe884afa0e4f24ee09f8395c984775cde0890f407f2c4142bfdbce26fe24fa95cf1375e38c9099a7a6c6c05dce2102580b987784cf333dfc48bdfc49ed05358f77233b439777bded51fc5500ea2253feffffff02409c0000000000001976a9141a4c3d16409dddc499160230dc84a1182b2ab38e88ac01000000000000001976a914bb1ba8718014b1c284d2b8dd758ff23d2648cd5b88ac60ae0a",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "truncated"
+    },
+    {
+      "name": "one extra byte at the end",
+      "raw_hex": "020000000162e21cb4586ea3f0e4d59da5ff5c035525de36cbd2b56446057f8a45851e2bb7030000006a470c9feda96bc39cb15491f464a00925fcaf5c4c2f35fc4fd4dfc2fe884afa0e4f24ee09f8395c984775cde0890f407f2c4142bfdbce26fe24fa95cf1375e38c9099a7a6c6c05dce2102580b987784cf333dfc48bdfc49ed05358f77233b439777bded51fc5500ea2253feffffff02409c0000000000001976a9141a4c3d16409dddc499160230dc84a1182b2ab38e88ac01000000000000001976a914bb1ba8718014b1c284d2b8dd758ff23d2648cd5b88ac60ae0a0000",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "trailing bytes"
+    },
+    {
+      "name": "input script length runs past the end",
+      "raw_hex": "0100000001111111111111111111111111111111111111111111111111111111111111111100000000fd000100000000000000000000",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "truncated"
+    },
+    {
+      "name": "input count 0xFFFFFFFF with no data",
+      "raw_hex": "01000000feffffffff",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "truncated"
+    },
+    {
+      "name": "output count 0xFFFFFFFFFFFFFFFF",
+      "raw_hex": "010000000111111111111111111111111111111111111111111111111111111111111111110000000000ffffffffffffffffffffffffff",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "truncated"
+    },
+    {
+      "name": "odd-length hex text",
+      "raw_hex": "020000000162e21cb4586ea3f0e4d59da5ff5c035525de36cbd2b56446057f8a45851e2bb7030000006a470c9feda96bc39cb15491f464a00925fcaf5c4c2f35fc4fd4dfc2fe884afa0e4f24ee09f8395c984775cde0890f407f2c4142bfdbce26fe24fa95cf1375e38c9099a7a6c6c05dce2102580b987784cf333dfc48bdfc49ed05358f77233b439777bded51fc5500ea2253feffffff02409c0000000000001976a9141a4c3d16409dddc499160230dc84a1182b2ab38e88ac01000000000000001976a914bb1ba8718014b1c284d2b8dd758ff23d2648cd5b88ac60ae0a000",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "not hex"
+    },
+    {
+      "name": "text that is not hex",
+      "raw_hex": "zz0000000162e21cb4586ea3f0e4d59da5ff5c035525de36cbd2b56446057f8a45851e2bb7030000006a470c9feda96bc39cb15491f464a00925fcaf5c4c2f35fc4fd4dfc2fe884afa0e4f24ee09f8395c984775cde0890f407f2c4142bfdbce26fe24fa95cf1375e38c9099a7a6c6c05dce2102580b987784cf333dfc48bdfc49ed05358f77233b439777bded51fc5500ea2253feffffff02409c0000000000001976a9141a4c3d16409dddc499160230dc84a1182b2ab38e88ac01000000000000001976a914bb1ba8718014b1c284d2b8dd758ff23d2648cd5b88ac60ae0a00",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "not hex"
+    },
+    {
+      "name": "an Extended Format transaction given to the raw parser (the marker 0000000000EF reads as 0 inputs, 0 outputs and lock time 4009754624, then bytes are left over)",
+      "raw_hex": "010000000000000000ef0111111111111111111111111111111111111111111111111111111111111111110000000000ffffffff0000000000000000000000000000",
+      "txid": null,
+      "valid": false,
+      "error": "ParseError",
+      "reason": "trailing bytes"
+    },
+    {
+      "name": "raw transaction of exactly 1,000,000 bytes (largest accepted)",
+      "generate": {
+        "kind": "repeat_output",
+        "version": 1,
+        "locktime": 0,
+        "inputs": [
+          {
+            "prev_txid": "f22ec2f473dc05ef9fe6601451b23a2062a56810f313b0f60bdd26b8ede2e7b4",
+            "vout": 0,
+            "script_sig_hex": "",
+            "sequence": 4294967295
+          }
+        ],
+        "output": {
+          "satoshis": 0,
+          "script_hex": ""
+        },
+        "count": 111105
+      },
+      "expected_size": 1000000,
+      "expected_sha256": "4adec84c6b20704735516a5d417447b3604ea4d1a0fa9db69eec326c75a87514",
+      "txid": "4f1b5a4764fc2db16375a1a94d6c5cd3c9080811f91f8c7cba1c0aec346e90ec",
+      "valid": true,
+      "version": 1,
+      "inputs": [
+        {
+          "prev_txid": "f22ec2f473dc05ef9fe6601451b23a2062a56810f313b0f60bdd26b8ede2e7b4",
+          "vout": 0,
+          "script_sig_hex": "",
+          "sequence": 4294967295
+        }
+      ],
+      "outputs_repeat": {
+        "satoshis": 0,
+        "script_hex": "",
+        "count": 111105
+      },
+      "locktime": 0,
+      "is_coinbase": false
+    },
+    {
+      "name": "raw transaction of exactly 1,000,001 bytes (cap is 1,000,000)",
+      "generate": {
+        "kind": "repeat_output",
+        "version": 1,
+        "locktime": 0,
+        "inputs": [
+          {
+            "prev_txid": "f22ec2f473dc05ef9fe6601451b23a2062a56810f313b0f60bdd26b8ede2e7b4",
+            "vout": 0,
+            "script_sig_hex": "",
+            "sequence": 4294967295
+          }
+        ],
+        "output": {
+          "satoshis": 0,
+          "script_hex": "6a00000000000000000000000000"
+        },
+        "count": 43476
+      },
+      "expected_size": 1000001,
+      "expected_sha256": "c4e699ecc40b926209307ca2cdd5e27780a9ac434e30930a6245b2407dec81aa",
+      "txid": "2d8e3a0abd521a318f4d1d15d4d53d6380b7d7488c2c35b06b18d007bb80e360",
+      "valid": false,
+      "error": "TooLarge",
+      "reason": "raw transaction is larger than 1,000,000 bytes"
+    }
+  ]
+}

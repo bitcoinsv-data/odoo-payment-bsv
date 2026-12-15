@@ -1,0 +1,24 @@
+id,name,model_id,group_id/id,operation,domain
+bsv_invoice_invoice,payment.bsv.invoice.invoice,payment.bsv.invoice,account.group_account_invoice,ru,
+bsv_invoice_system,payment.bsv.invoice.system,payment.bsv.invoice,base.group_system,crud,
+bsv_invoice_company_rule,BSV payments in own companies,payment.bsv.invoice,,crud,"[('company_id', 'in', company_ids)]"
+bsv_output_invoice,payment.bsv.output.invoice,payment.bsv.output,account.group_account_invoice,r,
+bsv_output_system,payment.bsv.output.system,payment.bsv.output,base.group_system,crud,
+bsv_output_company_rule,BSV outputs in own companies,payment.bsv.output,,crud,"[('invoice_id.company_id', 'in', company_ids)]"
+bsv_refund_invoice,payment.bsv.refund.invoice,payment.bsv.refund,account.group_account_invoice,cru,
+bsv_refund_system,payment.bsv.refund.system,payment.bsv.refund,base.group_system,crud,
+bsv_refund_company_rule,BSV refunds in own companies,payment.bsv.refund,,crud,"[('invoice_id.company_id', 'in', company_ids)]"
+bsv_refund_output_invoice,payment.bsv.refund.output.invoice,payment.bsv.refund.output,account.group_account_invoice,r,
+bsv_refund_output_system,payment.bsv.refund.output.system,payment.bsv.refund.output,base.group_system,crud,
+bsv_refund_output_company_rule,BSV refund outputs in own companies,payment.bsv.refund.output,,crud,"[('claim_id.invoice_id.company_id', 'in', company_ids)]"
+bsv_key_system,payment.bsv.key.system,payment.bsv.key,base.group_system,crud,
+bsv_header_system,payment.bsv.header.system,payment.bsv.header,base.group_system,crud,
+bsv_chain_system,payment.bsv.chain.system,payment.bsv.chain,base.group_system,crud,
+bsv_service_system,payment.bsv.service.system,payment.bsv.service,base.group_system,crud,
+bsv_raw_cache_system,payment.bsv.raw.cache.system,payment.bsv.raw.cache,base.group_system,crud,
+bsv_rate_system,payment.bsv.rate.system,payment.bsv.rate,base.group_system,crud,
+bsv_export_invoice,payment.bsv.export.invoice,payment.bsv.export,account.group_account_invoice,crud,
+bsv_export_rule,Export Bitcoin SV payments: access only your own wizard,payment.bsv.export,,crud,"[('create_uid', '=', user.id)]"
+bsv_key_setup_system,payment.bsv.key.setup.system,payment.bsv.key.setup,base.group_system,crud,
+bsv_refund_dialog_invoice,payment.bsv.refund.dialog.invoice,payment.bsv.refund.dialog,account.group_account_invoice,crud,
+bsv_refund_dialog_rule,Refund a Bitcoin SV payment: access only your own wizard,payment.bsv.refund.dialog,,crud,"[('create_uid', '=', user.id)]"
