@@ -109,7 +109,7 @@ class TestStoreFiles(TransactionCase):
 
     def test_the_cover_and_the_screenshots(self):
         manifest = ast.literal_eval((MODULE / "__manifest__.py").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["images"], ["static/description/bsv_cover.gif", "static/description/bsv_screenshot.png"])
+        self.assertEqual(manifest["images"], ["static/description/bsv_cover.gif"])
         cover = (MODULE / "static/description/bsv_cover.gif").read_bytes()
         self.assertEqual(cover[:6], b"GIF89a")
         self.assertEqual(struct.unpack("<HH", cover[6:10]), (1120, 560))

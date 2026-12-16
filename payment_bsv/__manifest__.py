@@ -18,7 +18,7 @@
     "website": "https://github.com/bitcoinsv-data/odoo-payment-bsv",
     "author": "BSV Data",
     "license": "LGPL-3",
-    "images": ["static/description/bsv_cover.gif", "static/description/bsv_screenshot.png"],
+    "images": ["static/description/bsv_cover.gif"],
     "depends": ["account_payment"],
     "external_dependencies": {"python": ["qrcode"]},
     "data": [
