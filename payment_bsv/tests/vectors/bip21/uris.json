@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "source": "BIP 21 (https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki): amount in decimal with a dot, no grouping, 8 decimals; URI form bitcoin:ADDRESS?sv&amount=X.XXXXXXXX; addresses from BIP 32 test vector 1. Amount text written with integer arithmetic; it covers the fixed examples 1, 100000000, 12345678901 and 2100000000000000 satoshis; addresses agreed between both implementations.",
+  "notes": [
+    "uri = bitcoin:{address}?sv&amount={sats // 100000000}.{sats % 100000000 written with 8 digits}. address_only = address. sats is a JSON integer."
+  ],
+  "cases": [
+    {
+      "name": "1 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 1,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=0.00000001",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "10 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 10,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=0.00000010",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "99999999 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 99999999,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=0.99999999",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "100000000 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 100000000,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=1.00000000",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "100000001 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 100000001,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=1.00000001",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "1000000000 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 1000000000,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=10.00000000",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "12345678901 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 12345678901,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=123.45678901",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "2099999999999999 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 2099999999999999,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=20999999.99999999",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "2100000000000000 satoshis, main",
+      "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3",
+      "sats": 2100000000000000,
+      "uri": "bitcoin:12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3?sv&amount=21000000.00000000",
+      "address_only": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+    },
+    {
+      "name": "1 satoshis, main, other address",
+      "address": "13Q3u97PKtyERBpXg31MLoJbQsECgJiMMw",
+      "sats": 1,
+      "uri": "bitcoin:13Q3u97PKtyERBpXg31MLoJbQsECgJiMMw?sv&amount=0.00000001",
+      "address_only": "13Q3u97PKtyERBpXg31MLoJbQsECgJiMMw"
+    },
+    {
+      "name": "100000000 satoshis, main, other address",
+      "address": "1J4LVanjHMu3JkXbVrahNuQCTGCRRgfWWx",
+      "sats": 100000000,
+      "uri": "bitcoin:1J4LVanjHMu3JkXbVrahNuQCTGCRRgfWWx?sv&amount=1.00000000",
+      "address_only": "1J4LVanjHMu3JkXbVrahNuQCTGCRRgfWWx"
+    },
+    {
+      "name": "123456 satoshis, test network",
+      "address": "mgiHMN7dJsANUWwLfgbiw7hc4kR5xMjPhw",
+      "sats": 123456,
+      "uri": "bitcoin:mgiHMN7dJsANUWwLfgbiw7hc4kR5xMjPhw?sv&amount=0.00123456",
+      "address_only": "mgiHMN7dJsANUWwLfgbiw7hc4kR5xMjPhw"
+    }
+  ]
+}

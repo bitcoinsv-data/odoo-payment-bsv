@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_bsv_invoice_view_list" model="ir.ui.view">
+        <field name="name">payment.bsv.invoice.list</field>
+        <field name="model">payment.bsv.invoice</field>
+        <field name="arch" type="xml">
+            <list string="On-Chain Payments" create="0" delete="0">
+                <header>
+                    <button name="%(payment_bsv_export_action)d" type="action" string="Export"
+                            display="always" class="btn-secondary"/>
+                </header>
+                <field name="created_at"/>
+                <field name="reference"/>
+                <field name="document_refs"/>
+                <field name="status" widget="badge"
+                       decoration-info="status in ('new', 'processing')"
+                       decoration-success="status == 'settled'"
+                       decoration-danger="status in ('expired', 'invalid')"/>
+                <field name="exception"/>
+                <field name="held" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="fiat_amount"/>
+                <field name="expected_bsv" optional="hide"/>
+                <field name="received_bsv"/>
+                <field name="address"/>
+                <field name="is_test" optional="hide"/>
+                <field name="unusual" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="payment_bsv_invoice_view_form" model="ir.ui.view">
+        <field name="name">payment.bsv.invoice.form</field>
+        <field name="model">payment.bsv.invoice</field>
+        <field name="arch" type="xml">
+            <form string="Payment" create="0" delete="0">
+                <header>
+                    <button name="action_bsv_mark_settled" type="object" string="Mark as settled"
+                            groups="account.group_account_invoice"
+                            invisible="not bsv_can_settle"/>
+                    <button name="action_bsv_mark_invalid" type="object" string="Mark as invalid"
+                            groups="account.group_account_invoice"
+                            invisible="not bsv_can_invalidate"/>
+                    <button name="action_bsv_refund" type="object" string="Refund"
+                            groups="account.group_account_invoice"
+                            invisible="not bsv_can_refund"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="bsv_can_settle" invisible="True"/>
+                    <field name="bsv_can_invalidate" invisible="True"/>
+                    <field name="bsv_can_refund" invisible="True"/>
+                    <field name="currency_id" invisible="True"/>
+                    <field name="refunded_sats" invisible="True"/>
+                    <div class="oe_title">
+                        <h1><field name="reference"/></h1>
+                        <div>
+                            <field name="exception" widget="badge" invisible="exception == 'none'"/>
+                            <field name="held" widget="badge" invisible="held == 'none'"/>
+                            <span class="badge text-bg-warning" invisible="not is_test">Test</span>
+                        </div>
+                    </div>
+                    <group>
+                        <group name="main">
+                            <field name="transaction_id"/>
+                            <field name="document_refs"/>
+                            <field name="provider_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="is_live"/>
+                            <field name="network" groups="base.group_no_one"/>
+                            <field name="address"/>
+                        </group>
+                        <group name="amounts">
+                            <field name="fiat_amount"/>
+                            <field name="exchange_rate"/>
+                            <field name="rate" groups="base.group_no_one"/>
+                            <field name="rate_source"/>
+                            <field name="rate_time"/>
+                            <field name="expected_bsv"/>
+                            <field name="expected_sats" groups="base.group_no_one"/>
+                            <field name="received_bsv"/>
+                            <field name="received_sats" groups="base.group_no_one"/>
+                            <field name="threshold_sats" groups="base.group_no_one"/>
+                            <field name="tolerance" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Outputs" name="outputs">
+                            <field name="output_ids">
+                                <list>
+                                    <field name="txid_link"/>
+                                    <field name="vout" groups="base.group_no_one"/>
+                                    <field name="sats"/>
+                                    <field name="first_listed_at" groups="base.group_no_one"/>
+                                    <field name="on_time" groups="base.group_no_one"/>
+                                    <field name="final" groups="base.group_no_one"/>
+                                    <field name="double_spend_state" groups="base.group_no_one"/>
+                                    <field name="confirmations" width="120px"/>
+                                    <field name="block_height" groups="base.group_no_one"/>
+                                    <field name="coinbase" groups="base.group_no_one"/>
+                                    <field name="gone" groups="base.group_no_one"/>
+                                </list>
+                            </field>
+                            <group invisible="not large_txids">
+                                <field name="large_txids"/>
+                            </group>
+                        </page>
+                        <page string="General Information" name="settings">
+                            <group>
+                                <group>
+                                    <field name="speed_policy"/>
+                                    <field name="invoice_expiration"/>
+                                    <field name="monitoring_expiration"/>
+                                    <field name="issued_height" groups="base.group_no_one"/>
+                                    <field name="expiry_height" groups="base.group_no_one"/>
+                                </group>
+                                <group>
+                                    <field name="created_at"/>
+                                    <field name="expires_at"/>
+                                    <field name="monitoring_ends_at"/>
+                                    <field name="settled_at"/>
+                                    <field name="accepted_by" groups="base.group_no_one"/>
+                                    <field name="accepted_at" groups="base.group_no_one"/>
+                                    <field name="delayed" groups="base.group_no_one"/>
+                                    <field name="delayed_reason" groups="base.group_no_one"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Refunds" name="refunds">
+                            <field name="refund_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="payment_bsv_invoice_view_search" model="ir.ui.view">
+        <field name="name">payment.bsv.invoice.search</field>
+        <field name="model">payment.bsv.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="reference"/>
+                <field name="document_refs" string="Source Document"/>
+                <field name="address"/>
+                <field name="output_ids" string="Transaction ID" filter_domain="[('output_ids.txid', 'ilike', self)]"/>
+                <field name="refund_ids" string="Refund transaction ID" filter_domain="[('refund_ids.txid', 'ilike', self)]"/>
+                <filter name="unusual" string="Unusual" domain="[('unusual', '=', True)]"/>
+                <separator/>
+                <filter name="status_new" string="New" domain="[('status', '=', 'new')]"/>
+                <filter name="status_processing" string="Processing" domain="[('status', '=', 'processing')]"/>
+                <filter name="status_settled" string="Settled" domain="[('status', '=', 'settled')]"/>
+                <filter name="status_expired" string="Expired" domain="[('status', '=', 'expired')]"/>
+                <filter name="status_invalid" string="Invalid" domain="[('status', '=', 'invalid')]"/>
+                <separator/>
+                <filter name="test" string="Test" domain="[('is_live', '=', False)]"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="payment_bsv_invoice_action" model="ir.actions.act_window">
+        <field name="name">On-Chain Payments</field>
+        <field name="res_model">payment.bsv.invoice</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

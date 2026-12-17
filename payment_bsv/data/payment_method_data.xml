@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="payment_method_bsv" model="payment.method">
+        <field name="name">Bitcoin SV</field>
+        <field name="code">bsv</field>
+        <field name="sequence">1000</field>
+        <field name="provider_id" ref="payment_bsv.payment_provider_bsv"/>
+        <field name="image" type="bytes" file="payment_bsv/static/img/bsv.png"/>
+        <field name="support_tokenization">False</field>
+        <field name="support_express_checkout">False</field>
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,196 @@
+/* Payment and refund claim pages of the Bitcoin SV module. */
+.bsv-wrap {
+    color: inherit;
+}
+
+.bsv-status-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.bsv-text,
+.bsv-claim .alert {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.bsv-total-bsv {
+    font-size: 2rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.bsv-field {
+    margin-bottom: 1rem;
+}
+
+.bsv-label {
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color, #5f6b7a);
+}
+
+.bsv-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* The copy button follows the text. */
+.bsv-due,
+.bsv-address {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.bsv-address {
+    word-break: break-all;
+    font-size: 1rem;
+}
+
+.bsv-btn,
+.bsv-input {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* The pay block stays hidden until the script has run. */
+[v-cloak] {
+    display: none !important;
+}
+
+/* The QR code is centered in the card. */
+.bsv-qr-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.bsv-qr {
+    width: 100%;
+    max-width: 280px;
+}
+
+.bsv-qr-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+}
+
+.bsv-details {
+    margin: 1rem 0;
+}
+
+.bsv-details summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.bsv-details-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0 0;
+}
+
+.bsv-details-list dt {
+    font-weight: 600;
+}
+
+.bsv-details-list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* CoinGecko asks for its credit in a font size of 10 or more. */
+.bsv-credit {
+    font-size: 0.75rem;
+}
+
+.bsv-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.bsv-footer.bsv-credit {
+    margin-top: 0.5rem;
+}
+
+.bsv-contact {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+}
+
+.bsv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.bsv-actions .bsv-btn,
+.bsv-pay-block a.bsv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bsv-fallback {
+    flex: 1 1 100%;
+}
+
+.bsv-spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-left: 0.5rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: bsv-spin 1s linear infinite;
+}
+
+.bsv-dots {
+    display: none;
+    margin-left: 0.5rem;
+}
+
+.bsv-pay-block button:focus-visible,
+.bsv-actions a:focus-visible,
+.bsv-details summary:focus-visible,
+.bsv-input:focus-visible,
+.bsv-btn:focus-visible {
+    outline: 3px solid var(--bs-body-color, #0b57d0);
+    outline-offset: 2px;
+}
+
+@keyframes bsv-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bsv-wrap *,
+    .bsv-wrap *::before,
+    .bsv-wrap *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .bsv-spinner {
+        display: none;
+    }
+
+    .bsv-dots {
+        display: inline;
+    }
+}

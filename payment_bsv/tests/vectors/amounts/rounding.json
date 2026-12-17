@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "source": "expected_sats = max(1, ceil(fiat * 100000000 / rate)), computed exactly (rational arithmetic) and checked with Python decimal at precision 50 and 200. Rounded up to the whole satoshi. fiat is the order total already rounded to its currency; rate is fiat units per 1 BSV. Every expected_sats is below 2^53.",
+  "cases": [
+    {
+      "name": "exact quotient, no round-up",
+      "fiat": "50.00",
+      "rate": "50.00",
+      "expected_sats": 100000000
+    },
+    {
+      "name": "exact quotient with a decimal rate",
+      "fiat": "125.00",
+      "rate": "62.5",
+      "expected_sats": 200000000
+    },
+    {
+      "name": "round up a fraction of a satoshi",
+      "fiat": "10.00",
+      "rate": "48.37",
+      "expected_sats": 20673972
+    },
+    {
+      "name": "repeating decimal rounds up",
+      "fiat": "1.00",
+      "rate": "3",
+      "expected_sats": 33333334
+    },
+    {
+      "name": "rate with full CoinGecko precision",
+      "fiat": "100.00",
+      "rate": "47.83920594587312",
+      "expected_sats": 209033570
+    },
+    {
+      "name": "rate with 18 decimals",
+      "fiat": "19.99",
+      "rate": "48.123456789012345678",
+      "expected_sats": 41538995
+    },
+    {
+      "name": "rate with trailing zeros gives the same result as without",
+      "fiat": "10.00",
+      "rate": "48.3700000000",
+      "expected_sats": 20673972
+    },
+    {
+      "name": "smallest cent amount",
+      "fiat": "0.01",
+      "rate": "47.85",
+      "expected_sats": 20899
+    },
+    {
+      "name": "tiny fraction above a whole number still rounds up",
+      "fiat": "100.00",
+      "rate": "99.99999999",
+      "expected_sats": 100000001
+    },
+    {
+      "name": "binary floating point would give 1 satoshi more (110000001)",
+      "fiat": "1.10",
+      "rate": "1",
+      "expected_sats": 110000000
+    },
+    {
+      "name": "binary floating point would give 1 satoshi more (300000001)",
+      "fiat": "143.55",
+      "rate": "47.85",
+      "expected_sats": 300000000
+    },
+    {
+      "name": "JPY, no decimals",
+      "fiat": "7500",
+      "rate": "7231.4",
+      "expected_sats": 103714357
+    },
+    {
+      "name": "JPY, 1 yen",
+      "fiat": "1",
+      "rate": "7231.4",
+      "expected_sats": 13829
+    },
+    {
+      "name": "BHD-style 3 decimals",
+      "fiat": "12.345",
+      "rate": "18.072",
+      "expected_sats": 68310093
+    },
+    {
+      "name": "BHD-style smallest unit",
+      "fiat": "0.001",
+      "rate": "18.072",
+      "expected_sats": 5534
+    },
+    {
+      "name": "VND-style large amount, no decimals",
+      "fiat": "1250000",
+      "rate": "1215432.5",
+      "expected_sats": 102844050
+    },
+    {
+      "name": "rate below 1",
+      "fiat": "0.01",
+      "rate": "0.3",
+      "expected_sats": 3333334
+    },
+    {
+      "name": "very high rate gives less than 1 satoshi, rounded up to 1",
+      "fiat": "0.01",
+      "rate": "123456789.123456789",
+      "expected_sats": 1
+    },
+    {
+      "name": "zero amount gives the minimum of 1 satoshi",
+      "fiat": "0.00",
+      "rate": "47.85",
+      "expected_sats": 1
+    },
+    {
+      "name": "large order total",
+      "fiat": "999999999.99",
+      "rate": "47.85",
+      "expected_sats": 2089864158808778
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "source": "Teranode util/lock_time.go (https://github.com/bsv-blockchain/teranode/blob/main/util/lock_time.go): strict comparisons; 500000000 splits height from time. Own is_final and the Teranode functions IsTransactionFinal and ValidLockTime written again in a second form agreed on every case.",
+  "notes": [
+    "final is true when every sequence is 4294967295, or locktime is 0, or (locktime < 500000000 and locktime < next_height), or (locktime >= 500000000 and locktime < mtp). sequences is never empty. In a few boundary cases mtp is below 500000000: the values are test inputs only."
+  ],
+  "cases": [
+    {
+      "name": "lock time 0, sequence not final",
+      "locktime": 0,
+      "sequences": [
+        0
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "lock time 0, all sequences final",
+      "locktime": 0,
+      "sequences": [
+        4294967295
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "lock time 0, mixed sequences",
+      "locktime": 0,
+      "sequences": [
+        4294967295,
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "lock time 4294967295 but all sequences final",
+      "locktime": 4294967295,
+      "sequences": [
+        4294967295,
+        4294967295,
+        4294967295
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "height-sized lock time above next_height but all sequences final",
+      "locktime": 800005,
+      "sequences": [
+        4294967295
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "height lock below next_height",
+      "locktime": 799999,
+      "sequences": [
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "height lock equal to next_height",
+      "locktime": 800000,
+      "sequences": [
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": false
+    },
+    {
+      "name": "height lock above next_height",
+      "locktime": 800001,
+      "sequences": [
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": false
+    },
+    {
+      "name": "height lock 1",
+      "locktime": 1,
+      "sequences": [
+        0
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "height lock below next_height, one final and one non-final sequence",
+      "locktime": 799999,
+      "sequences": [
+        4294967295,
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "height lock equal to next_height, one final and one non-final sequence",
+      "locktime": 800000,
+      "sequences": [
+        4294967295,
+        0
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": false
+    },
+    {
+      "name": "time lock below mtp",
+      "locktime": 1699999999,
+      "sequences": [
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "time lock equal to mtp",
+      "locktime": 1700000000,
+      "sequences": [
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": false
+    },
+    {
+      "name": "time lock above mtp",
+      "locktime": 1700000001,
+      "sequences": [
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": false
+    },
+    {
+      "name": "time lock 500000000 against a realistic mtp",
+      "locktime": 500000000,
+      "sequences": [
+        0
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    },
+    {
+      "name": "time lock 4294967295 with a non-final sequence",
+      "locktime": 4294967295,
+      "sequences": [
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": false
+    },
+    {
+      "name": "lock time 499999999 is a height: equal to next_height, not final (a time rule would say final)",
+      "locktime": 499999999,
+      "sequences": [
+        0
+      ],
+      "next_height": 499999999,
+      "mtp": 1700000000,
+      "final": false
+    },
+    {
+      "name": "lock time 499999999 is a height: below next_height, final",
+      "locktime": 499999999,
+      "sequences": [
+        0
+      ],
+      "next_height": 500000000,
+      "mtp": 0,
+      "final": true
+    },
+    {
+      "name": "lock time 499999999 is a height: above next_height, not final",
+      "locktime": 499999999,
+      "sequences": [
+        0
+      ],
+      "next_height": 499999998,
+      "mtp": 1700000000,
+      "final": false
+    },
+    {
+      "name": "lock time 500000000 is a time: below mtp, final",
+      "locktime": 500000000,
+      "sequences": [
+        0
+      ],
+      "next_height": 600000000,
+      "mtp": 500000001,
+      "final": true
+    },
+    {
+      "name": "lock time 500000000 is a time: equal to mtp, not final (a height rule would say final)",
+      "locktime": 500000000,
+      "sequences": [
+        0
+      ],
+      "next_height": 600000000,
+      "mtp": 500000000,
+      "final": false
+    },
+    {
+      "name": "lock time 500000000 is a time: above mtp, not final (a height rule would say final)",
+      "locktime": 500000000,
+      "sequences": [
+        0
+      ],
+      "next_height": 600000000,
+      "mtp": 499999999,
+      "final": false
+    },
+    {
+      "name": "lock time 500000001 is a time: below mtp, final",
+      "locktime": 500000001,
+      "sequences": [
+        0
+      ],
+      "next_height": 600000000,
+      "mtp": 500000002,
+      "final": true
+    },
+    {
+      "name": "single input with sequence 4294967294 and lock time 0",
+      "locktime": 0,
+      "sequences": [
+        4294967294
+      ],
+      "next_height": 800000,
+      "mtp": 1700000000,
+      "final": true
+    }
+  ]
+}

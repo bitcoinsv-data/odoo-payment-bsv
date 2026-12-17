@@ -1,0 +1,1400 @@
+{
+  "version": 1,
+  "source": "BIP 32 (https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki): test vectors 1 and 2 (public steps and keys) and test vector 5 (one key per line; each of these cases gives source_line and why, the text in brackets on that line); made-up invalid keys and the tpub forms are built from those keys. The BSV Python SDK (https://github.com/bsv-blockchain/py-sdk) and an own script on the Bitcoin Core test framework secp256k1.py and ripemd160.py (https://github.com/bitcoin/bitcoin/tree/master/test/functional/test_framework/crypto) agreed on every value (addresses, public keys, child keys). BIP 32 lists the test vector 5 keys only as invalid; their error and reason follow the check order given in the notes field of this file.",
+  "notes": [
+    "kind: ckd_step = one public child step of a BIP32 test vector (extended_key is the parent; the child's own key is child_extended_key; parse with version, checksum and point checks only). wallet_key = a key the module accepts (any depth), derivations are the receive keys path 0/i. invalid = the module refuses it with the exception named in error.",
+    "path is relative to extended_key. 0/i means first child 0, then child i, both non-hardened (receive_pubkey).",
+    "Check order for the invalid cases (the first rule that fails gives error and reason): 1 the text starts with xprv or tprv: PrivateKeyRefused. 2 Base58Check decode (alphabet, checksum): BadKey. 3 length 78 bytes: BadKey. 4 version bytes 0488ADE4 or 04358394: PrivateKeyRefused; not 0488B21E or 043587CF: BadKey. 5 public key first byte 02 or 03 and a point on the curve: BadKey. 6 depth 0 needs parent fingerprint 00000000 and child number 0: BadKey. network comes from the version bytes (null when unknown or unreadable), depth from byte 4 (null when the length is not 78).",
+    "tpub cases reuse BIP32 test vector keys with the testnet version bytes 043587CF; they are not keys from a real wallet. Addresses on test use version byte 6F."
+  ],
+  "cases": [
+    {
+      "name": "bip32 test vector 1: public step m/0H -> m/0H/1",
+      "kind": "ckd_step",
+      "extended_key": "xpub68Gmy5EdvgibQVfPdqkBBCHxA5htiqg55crXYuXoQRKfDBFA1WEjWgP6LHhwBZeNK1VTsfTFUHCdrfp1bgwQ9xv5ski8PX9rL2dZXvgGDnw",
+      "network": "main",
+      "depth": 1,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "1",
+          "pubkey_hex": "03501e454bf00751f24b1b489aa925215d66af2234e3891c3b21a52bedb3cd711c",
+          "address": "1JQheacLPdM5ySCkrZkV66G2ApAXe1mqLj",
+          "child_extended_key": "xpub6ASuArnXKPbfEwhqN6e3mwBcDTgzisQN1wXN9BJcM47sSikHjJf3UFHKkNAWbWMiGj7Wf5uMash7SyYq527Hqck2AxYysAA7xmALppuCkwQ"
+        }
+      ],
+      "spec_lines": {
+        "parent": 225,
+        "child": 228
+      }
+    },
+    {
+      "name": "bip32 test vector 1: public step m/0H/1/2H -> m/0H/1/2H/2",
+      "kind": "ckd_step",
+      "extended_key": "xpub6D4BDPcP2GT577Vvch3R8wDkScZWzQzMMUm3PWbmWvVJrZwQY4VUNgqFJPMM3No2dFDFGTsxxpG5uJh7n7epu4trkrX7x7DogT5Uv6fcLW5",
+      "network": "main",
+      "depth": 3,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "2",
+          "pubkey_hex": "02e8445082a72f29b75ca48748a914df60622a609cacfce8ed0e35804560741d29",
+          "address": "1LjmJcdPnDHhNTUgrWyhLGnRDKxQjoxAgt",
+          "child_extended_key": "xpub6FHa3pjLCk84BayeJxFW2SP4XRrFd1JYnxeLeU8EqN3vDfZmbqBqaGJAyiLjTAwm6ZLRQUMv1ZACTj37sR62cfN7fe5JnJ7dh8zL4fiyLHV"
+        }
+      ],
+      "spec_lines": {
+        "parent": 231,
+        "child": 234
+      }
+    },
+    {
+      "name": "bip32 test vector 1: public step m/0H/1/2H/2 -> m/0H/1/2H/2/1000000000",
+      "kind": "ckd_step",
+      "extended_key": "xpub6FHa3pjLCk84BayeJxFW2SP4XRrFd1JYnxeLeU8EqN3vDfZmbqBqaGJAyiLjTAwm6ZLRQUMv1ZACTj37sR62cfN7fe5JnJ7dh8zL4fiyLHV",
+      "network": "main",
+      "depth": 4,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "1000000000",
+          "pubkey_hex": "022a471424da5e657499d1ff51cb43c47481a03b1e77f951fe64cec9f5a48f7011",
+          "address": "1LZiqrop2HGR4qrH1ULZPyBpU6AUP49Uam",
+          "child_extended_key": "xpub6H1LXWLaKsWFhvm6RVpEL9P4KfRZSW7abD2ttkWP3SSQvnyA8FSVqNTEcYFgJS2UaFcxupHiYkro49S8yGasTvXEYBVPamhGW6cFJodrTHy"
+        }
+      ],
+      "spec_lines": {
+        "parent": 234,
+        "child": 237
+      }
+    },
+    {
+      "name": "bip32 test vector 2: public step m -> m/0",
+      "kind": "ckd_step",
+      "extended_key": "xpub661MyMwAqRbcFW31YEwpkMuc5THy2PSt5bDMsktWQcFF8syAmRUapSCGu8ED9W6oDMSgv6Zz8idoc4a6mr8BDzTJY47LJhkJ8UB7WEGuduB",
+      "network": "main",
+      "depth": 0,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0",
+          "pubkey_hex": "02fc9e5af0ac8d9b3cecfe2a888e2117ba3d089d8585886c9c826b6b22a98d12ea",
+          "address": "19EuDJdgfRkwCmRzbzVBHZWQG9QNWhftbZ",
+          "child_extended_key": "xpub69H7F5d8KSRgmmdJg2KhpAK8SR3DjMwAdkxj3ZuxV27CprR9LgpeyGmXUbC6wb7ERfvrnKZjXoUmmDznezpbZb7ap6r1D3tgFxHmwMkQTPH"
+        }
+      ],
+      "spec_lines": {
+        "parent": 244,
+        "child": 247
+      }
+    },
+    {
+      "name": "bip32 test vector 2: public step m/0/2147483647H -> m/0/2147483647H/1",
+      "kind": "ckd_step",
+      "extended_key": "xpub6ASAVgeehLbnwdqV6UKMHVzgqAG8Gr6riv3Fxxpj8ksbH9ebxaEyBLZ85ySDhKiLDBrQSARLq1uNRts8RuJiHjaDMBU4Zn9h8LZNnBC5y4a",
+      "network": "main",
+      "depth": 2,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "1",
+          "pubkey_hex": "03a7d1d856deb74c508e05031f9895dab54626251b3806e16b4bd12e781a7df5b9",
+          "address": "1BxrAr2pHpeBheusmd6fHDP2tSLAUa3qsW",
+          "child_extended_key": "xpub6DF8uhdarytz3FWdA8TvFSvvAh8dP3283MY7p2V4SeE2wyWmG5mg5EwVvmdMVCQcoNJxGoWaU9DCWh89LojfZ537wTfunKau47EL2dhHKon"
+        }
+      ],
+      "spec_lines": {
+        "parent": 250,
+        "child": 253
+      }
+    },
+    {
+      "name": "bip32 test vector 2: public step m/0/2147483647H/1/2147483646H -> m/0/2147483647H/1/2147483646H/2",
+      "kind": "ckd_step",
+      "extended_key": "xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHWkY4ALHY2grBGRjaDMzQLcgJvLJuZZvRcEL",
+      "network": "main",
+      "depth": 4,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "2",
+          "pubkey_hex": "024d902e1a2fc7a8755ab5b694c575fce742c48d9ff192e63df5193e4c7afe1f9c",
+          "address": "14UKfRV9ZPUp6ZC9PLhqbRtxdihW9em3xt",
+          "child_extended_key": "xpub6FnCn6nSzZAw5Tw7cgR9bi15UV96gLZhjDstkXXxvCLsUXBGXPdSnLFbdpq8p9HmGsApME5hQTZ3emM2rnY5agb9rXpVGyy3bdW6EEgAtqt"
+        }
+      ],
+      "spec_lines": {
+        "parent": 256,
+        "child": 259
+      }
+    },
+    {
+      "name": "depth 0 xpub (BIP32 test vector 1, m), receive addresses 0 to 19",
+      "kind": "wallet_key",
+      "extended_key": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8",
+      "network": "main",
+      "depth": 0,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0/0",
+          "pubkey_hex": "02756de182c5dd4b717ea87e693006da62dbb3cddaa4a5cad2ed1f5bbab755f0f5",
+          "address": "12CL4K2eVqj7hQTix7dM7CVHCkpP17Pry3"
+        },
+        {
+          "path": "0/1",
+          "pubkey_hex": "02e740d213a1aa5746c66bae1ecda3b95d7f64d4bf8aff9d93702fc302f28df0f1",
+          "address": "13Q3u97PKtyERBpXg31MLoJbQsECgJiMMw"
+        },
+        {
+          "path": "0/2",
+          "pubkey_hex": "0347ff3dacd07a1f43805ec6808e801505a6e18245178609972a68afbc2777ff2b",
+          "address": "1J4LVanjHMu3JkXbVrahNuQCTGCRRgfWWx"
+        },
+        {
+          "path": "0/3",
+          "pubkey_hex": "025b80fcc12bbbcff8f5562b86642fe8583738d9c0e558d39313701a24ac9b90a6",
+          "address": "1EBPs7ApVkRNy9Y8Z8xLAueeH4wuD1Aixb"
+        },
+        {
+          "path": "0/4",
+          "pubkey_hex": "03534496ae8812a315020ddb12fced411b891fa1a1e53ce14064d052c56512ad77",
+          "address": "1H2RCEj5KFAxY4TvibjKivf8sPipZA62CF"
+        },
+        {
+          "path": "0/5",
+          "pubkey_hex": "0364a609ea30f2f9e137c3069b387321e6949baa097168e6dbfea48f13fbbe9f79",
+          "address": "1K6rDJZ54hn4XouChMSp1zcZN5vniP2fzw"
+        },
+        {
+          "path": "0/6",
+          "pubkey_hex": "02f066412376416a0e43f738d7816ab767ed265c609308d9f4810dd3c9f4b9da78",
+          "address": "1MGxajmnvNKW84o72fRynwzrDXj7htJYBo"
+        },
+        {
+          "path": "0/7",
+          "pubkey_hex": "0326abaa1f0174d87f16d63879e70b1425fc220f9d57ab4531c2328953c04260e5",
+          "address": "1H4STVrrTCPR6qiL7qFUXq97CBr3DHPwxD"
+        },
+        {
+          "path": "0/8",
+          "pubkey_hex": "02a76f4a4439a23385bff8a6a41963ed66798d8ec892376ef9f9bd487f0f93aff5",
+          "address": "1JLhjtQ9E5GyT9HARXc3xFxD9pYvgLzVU2"
+        },
+        {
+          "path": "0/9",
+          "pubkey_hex": "02ceee1b610f588e69d065fe7f95d4a8ada417960475ae2cf9aef06a63c41e6f4f",
+          "address": "15MbJzwHGPq5ETKLBp3yPHoxQ5GUB9avyS"
+        },
+        {
+          "path": "0/10",
+          "pubkey_hex": "02e1af42659f443499d4e6a7d0d338d690a8077b20b2b711b9399948ac21f4aa9b",
+          "address": "17fz4VHcFtJxS4GNoM2AkY76ZXkPUXUKXy"
+        },
+        {
+          "path": "0/11",
+          "pubkey_hex": "03ce7debcbe2e63d92e76790167e9b7eb737e0c311b9cb8c2dcb9933f017c83595",
+          "address": "1KgnZTQTagyR7j6quqFnQAecUooPoTZx9K"
+        },
+        {
+          "path": "0/12",
+          "pubkey_hex": "0233f06e01df4aa5b78816db36f38a73c5447e0a9bd3ff5688e189b3f8d76dc675",
+          "address": "17PmXRcXGxBXWWhqJeB94cfwbPmy1x9fN"
+        },
+        {
+          "path": "0/13",
+          "pubkey_hex": "031bcbee88958e2b2924df9ca40c6614505b2cba158a6a8cff98b88281ed4b5215",
+          "address": "1JgcEGhuFg4Aofmd6HbhCvxBXTPnSY6tXw"
+        },
+        {
+          "path": "0/14",
+          "pubkey_hex": "03f21506f09624f050c19921a0443d4b9f69f8830da25777e0d0211f28f999e277",
+          "address": "1G93sV7huAgSBfzzxi5eTeyq2VXL2MogBS"
+        },
+        {
+          "path": "0/15",
+          "pubkey_hex": "03627f1b24d10ff871666f9abe1d9b5592746961322dd1d27acf03ed43ac62bda3",
+          "address": "1LHcicpV6MZQDzZFE2ufDgDcAKUS9RGZSM"
+        },
+        {
+          "path": "0/16",
+          "pubkey_hex": "030535b2b6e0cb5c5ca6320c582b4d5315d5a5c6991043da841960f92ab50c64aa",
+          "address": "1PxLR3iTrEVDCjXGaRnf9bGb9FLMMmWH71"
+        },
+        {
+          "path": "0/17",
+          "pubkey_hex": "038307f69dcbcd27f38556ff7b5cb6e069aa8279bd4b7c313ebbc9aa29e2626084",
+          "address": "13iVwijHjo59m6HEYzDGM9U7U6pkVwPo83"
+        },
+        {
+          "path": "0/18",
+          "pubkey_hex": "038911e043bd8df0ff11ea4b687f1af7655bd6fe05bd941658e716a6087683d9a7",
+          "address": "1PDDAS6aCukFMnveYPDX1EbdxU5syfpEhk"
+        },
+        {
+          "path": "0/19",
+          "pubkey_hex": "0333d01526906c6e6ee632aa6898671894a09f815bf4c8b88b23d206c6f32a1895",
+          "address": "1Db133X5JXnw5fcadHLC84RYRZw8RYrVc3"
+        }
+      ],
+      "key_origin": "test vector 1 chain m"
+    },
+    {
+      "name": "depth 3 xpub (BIP32 test vector 1, m/0H/1/2H), receive addresses 0 to 19",
+      "kind": "wallet_key",
+      "extended_key": "xpub6D4BDPcP2GT577Vvch3R8wDkScZWzQzMMUm3PWbmWvVJrZwQY4VUNgqFJPMM3No2dFDFGTsxxpG5uJh7n7epu4trkrX7x7DogT5Uv6fcLW5",
+      "network": "main",
+      "depth": 3,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0/0",
+          "pubkey_hex": "024ac2b23769fb433a321cb602853dd3597c95d0ede67976045353372054a40e13",
+          "address": "1r1msgrPfqCMRAhg23cPBD9ZXH1UQ6jec"
+        },
+        {
+          "path": "0/1",
+          "pubkey_hex": "03cc5aedd8cdc42ff2a08b411df7212bc1119c3f8e3bd9b6c98d019b0264f0db85",
+          "address": "181yMj2Es6RNvoHgj6bX82r2Vm38rmHV8C"
+        },
+        {
+          "path": "0/2",
+          "pubkey_hex": "0390375355a791bb27f1f790b67fc20080d1d019901bc01b70dbbbf45650f59ed7",
+          "address": "17cszdrJMpZ7g9jMw81V4Mas5TQQw54Q7P"
+        },
+        {
+          "path": "0/3",
+          "pubkey_hex": "03d24aa5e439c315801be7df13a0c19ffd0f4dd784ab865fbc333f9ebb308ae4fd",
+          "address": "15SZYuCNprFvPL9HP4LBBBz2Db3WxGiiKh"
+        },
+        {
+          "path": "0/4",
+          "pubkey_hex": "039d109ae8f021dacc7915721ee3067897551ddc32df2f137de9ebc50439a797f7",
+          "address": "123gxSHM27bPByGefiJLbjyPx6kAZQfWeC"
+        },
+        {
+          "path": "0/5",
+          "pubkey_hex": "0230312170fe1ade61d414de75e58cd294aa4f235d2d12fb44eea4fe522f8619c9",
+          "address": "1MpnhvhgPYoWEUNnwzcvZg8UTAFdYmbKR3"
+        },
+        {
+          "path": "0/6",
+          "pubkey_hex": "022fa889b57ef2fe9b0170fb508709dd463c78454e5fbfcce9f5dcd82160214412",
+          "address": "1JCBDm8GDmGLgUzB8iyMDEcHrKJriPKDNQ"
+        },
+        {
+          "path": "0/7",
+          "pubkey_hex": "039d33e949692a8c161529e712d5835b6280ffc19e792fe260e454ccb9edb4843c",
+          "address": "16bAhLaEo2rR2oZ19up1Sna1KUrWgjdiEg"
+        },
+        {
+          "path": "0/8",
+          "pubkey_hex": "030bb12c01ce9dff7206b2f0384aa732dd9db0ab99e5fbf39b03b81c7383876ec1",
+          "address": "13qmUVvpb4Nej4P3Bnn1qC882w8BB4pcZo"
+        },
+        {
+          "path": "0/9",
+          "pubkey_hex": "0258474cf3ff9776729c6e36a36903b96b5d1bb663164b4e7b2c03c5364e8a1a23",
+          "address": "1GoqLPF9dFSTYALnGXJHsQVtvAaSUFk9DA"
+        },
+        {
+          "path": "0/10",
+          "pubkey_hex": "03c0a3c02e2e0cfde15aead9dca3c1be65a90ffbe73c387b12ff335ef6572701ae",
+          "address": "16iysSBEDa9WFcqUnSVk3dcMBTzHGmZES6"
+        },
+        {
+          "path": "0/11",
+          "pubkey_hex": "03d22242339db55859c608c4254557e4ae388d71a86ae1ddbed50b793a93e87af3",
+          "address": "1LM1Zuuss83NAvujs26n3A659BY6cMm3zc"
+        },
+        {
+          "path": "0/12",
+          "pubkey_hex": "038ce16e60a2290dbbda14658468d802d96a7fbdc5677a8e668fd7593c1c981dc1",
+          "address": "1AQaKV6z5fdLRXqSUUwPSqZAfu9BsX3gGR"
+        },
+        {
+          "path": "0/13",
+          "pubkey_hex": "032918b4c9ec78faaf6e9b3f01f1c7c2bdce6eb6b27b359a10b8c920085b415775",
+          "address": "1EsgbQdN1TisNdAW2PkZeDfAWnPqpEiNfa"
+        },
+        {
+          "path": "0/14",
+          "pubkey_hex": "02e2850f6e6adfd76fec40b58cb4a9d461a077bc90ad01b35c6ee07e1889734642",
+          "address": "1JVX6tTTiAiEr897thC6Lw6W9sQihvCiAo"
+        },
+        {
+          "path": "0/15",
+          "pubkey_hex": "03b166f981e15d4b196727ed78eee77a1ee24c06244cc58e29780f20ebb2e911f3",
+          "address": "1MvG9LPM8hvBwHHL6tRUZJXMZgrwy39CJQ"
+        },
+        {
+          "path": "0/16",
+          "pubkey_hex": "0392f0eca7f32f701f824535c99abec0bff4551d396efcb763a259d034e096dfdf",
+          "address": "1KsASLFfAi6FibEP2ADdg8LxuygSzrdVBD"
+        },
+        {
+          "path": "0/17",
+          "pubkey_hex": "022ae3521ee46d834361cb8b2cd9b4dcb3a4d52abff11bd170a426ea124a49484e",
+          "address": "1fCDdxfVyfbjQaJMd5bJSfK3zqn12nMmh"
+        },
+        {
+          "path": "0/18",
+          "pubkey_hex": "03d5029e589efb5ffa7829c14837780ab47e8069614549540d4bc127c48e209efc",
+          "address": "1BFkKTLtdf23c5hG3vvY8CmthQcHzwW13r"
+        },
+        {
+          "path": "0/19",
+          "pubkey_hex": "023863cc4c83717e3c8dc8ecbb7811db1072ee31034e13ac4d0961798ddf0f3ecb",
+          "address": "1NNk4PWso7KAgrL1hRNEzu7LoCrZKLsBrX"
+        }
+      ],
+      "key_origin": "test vector 1 chain m/0H/1/2H"
+    },
+    {
+      "name": "depth 0 tpub (BIP32 test vector 2 key m with the testnet version bytes), receive addresses 0 to 19",
+      "kind": "wallet_key",
+      "extended_key": "tpubD6NzVbkrYhZ4XJDrzRvuxHEyQaPd1mwwdDofEJwekX18tAdsqeKfxss79AJzg1431FybXg5rfpTrJF4iAhyR7RubberdzEQXiRmXGADH2eA",
+      "network": "test",
+      "depth": 0,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0/0",
+          "pubkey_hex": "0205c8897fd0ff5644adba4545a84020cd6aa94d90e1e0a56bb4b8eb7522e3ef8c",
+          "address": "n3VJyABADyfBGDQ3ayt4CMGZ52JXZ4Gikk"
+        },
+        {
+          "path": "0/1",
+          "pubkey_hex": "02d27a781fd1b3ec5ba5017ca55b9b900fde598459a0204597b37e6c66a0e35c98",
+          "address": "n2q5UwUgpCBuz43gdUAxxaTDqY5NuFP5fs"
+        },
+        {
+          "path": "0/2",
+          "pubkey_hex": "03cb465b7d2632350cc13956a808b11ebc4302327c1ba55982a51b779fbe0f1516",
+          "address": "mhQgWggiRA3tDhoWiZj4QYDuqSCd4uAEre"
+        },
+        {
+          "path": "0/3",
+          "pubkey_hex": "0341f3dac1554e01da5b32c8da7557c5864a56cec5d40c95489907870a2244aab4",
+          "address": "n1vYgDQvvhQpoPWRSb4VkjGgizUVS5YnwJ"
+        },
+        {
+          "path": "0/4",
+          "pubkey_hex": "03c03fb2a8b16108a6852af44b3304d5368f9411d31adc2f44b2dc5f2174294b16",
+          "address": "mjjaV4HHxDLMECzdTjDEPYaYthdEZEVrYy"
+        },
+        {
+          "path": "0/5",
+          "pubkey_hex": "03ecd17b9d0cfe18ae10c82d4883229464d1b9f9d55e44db92218df5aaec69b93b",
+          "address": "mouipXxqL9LzVKwquuFWj9hacuB7gkrJ6T"
+        },
+        {
+          "path": "0/6",
+          "pubkey_hex": "03461fc9ebd7f0c8c5284d762b0871e46265ca1a55f8942e0aeb53dd4fb15e7966",
+          "address": "moZ5H5vpSP9uZziLopjpRytjtb5QGag7Lz"
+        },
+        {
+          "path": "0/7",
+          "pubkey_hex": "027486e3bf04f24d4e39441cec606522eaea2650c13ef37470f3203acee5111102",
+          "address": "mjHdQg52MbHmz6Yd4s9F5FgJZUy172qYiD"
+        },
+        {
+          "path": "0/8",
+          "pubkey_hex": "027efff472106e9fe44761267bbef779640346cb24f12c2823d685abbbc66c2c19",
+          "address": "mzG5oJqi6ZE2HX2JNMduAEK4xZDntYFbgU"
+        },
+        {
+          "path": "0/9",
+          "pubkey_hex": "026f245134d53e488d7843caf21e0ae39b27fd8e5b0dc9f4891f20a7609582ea4b",
+          "address": "moWZBB65brTiqDZNg7kr3pPFEJwKDQnViE"
+        },
+        {
+          "path": "0/10",
+          "pubkey_hex": "025253a8d05ccd252f168a1c5bd2f1a44c2087387be7805ac31f21a9b9660e21e5",
+          "address": "mqQCj9NTjz4PUTjR6RYR3PGPuHAinU4Uqf"
+        },
+        {
+          "path": "0/11",
+          "pubkey_hex": "035d03ecb7752a280f3e1c5e1fcb62fa9fd199c54b218cdcfd04536e29414f7f74",
+          "address": "mzfHgJNZvZsyni6dJiNoUdeVq2MMzUkwic"
+        },
+        {
+          "path": "0/12",
+          "pubkey_hex": "02f63f862fa167bfe81a6205eec5fced316e4886489bc9bfdf0c5cc3542a359b8f",
+          "address": "n4VbAsPkU4kXEqptxd51moS9snpTYnNY8f"
+        },
+        {
+          "path": "0/13",
+          "pubkey_hex": "03909799f2d5dc87e8ba3482a483cbb8770e589625fdba39eb30872d2e3d8972fa",
+          "address": "mnqqEeKLaNDWTevNrfVdBME9MHSSMn6tFR"
+        },
+        {
+          "path": "0/14",
+          "pubkey_hex": "02a3f67f7d985e0f58f2d0bc3a06c4358b6cfea7976346e78aa903b682e4d64bae",
+          "address": "moSLErEcEeyFr8Za4ffe8RxwFecuAKjNQs"
+        },
+        {
+          "path": "0/15",
+          "pubkey_hex": "03802fcae54c425d449ff457f0809957e161a346b9446ca370a2dc9cb67136c607",
+          "address": "mnrVhhtDjm8mKBkrGShkktwXbsSBPmSQmv"
+        },
+        {
+          "path": "0/16",
+          "pubkey_hex": "02e5457e403c0c0e656a1b6c8e9913a693085934bdb656aa6c6894a545a95b5f72",
+          "address": "mzzM11dhWkrR7rkw2bAWxxBcqRex2TXYvv"
+        },
+        {
+          "path": "0/17",
+          "pubkey_hex": "03bbe444175b5bc3c9e0ca587f5b4356091822d1d9037880183bd47961ac78ef9e",
+          "address": "n23kLQ7BvVXTDbHDsSTjvUa2hrXNtAH8Sy"
+        },
+        {
+          "path": "0/18",
+          "pubkey_hex": "0373aed941271ec72d13c6da6ccf71d23a9c5994eb53508dda25a28b65efacae27",
+          "address": "msZdaegFj4u5RjJjNsgJqS9pqoVPixnFCj"
+        },
+        {
+          "path": "0/19",
+          "pubkey_hex": "03b3b1b70bef9c1247f49b474ce38cd7d491f600cd411bf063903b2b620c9c85bd",
+          "address": "n4FNaCjZhEcorEPokKFJaG3rERK2hBj5XF"
+        }
+      ],
+      "key_origin": "test vector 2 chain m, version bytes changed to 043587CF"
+    },
+    {
+      "name": "depth 3 tpub (BIP32 test vector 2 key m/0/2147483647H/1 with the testnet version bytes), receive addresses 0 to 19",
+      "kind": "wallet_key",
+      "extended_key": "tpubDDcmRwTGaFrSK3hUcKT1TNGHVpEHNRXBaz8RAaYCnYyvhGBULJcmDgcLAoi91hMrbGqrtP2T1F3FCsckjfauSWVR14RDTrF8e4pjnhENZ4d",
+      "network": "test",
+      "depth": 3,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0/0",
+          "pubkey_hex": "026e7fafa2b4675534375622842e33d659582918de4b8c36e36f1b0541d04a15d5",
+          "address": "mzxWEVJjcdhKLrf8tkqYmmxLmgxRdidjv9"
+        },
+        {
+          "path": "0/1",
+          "pubkey_hex": "026ed25dd8362e1d4fbc0b72ea0b0d864040dca4b96cee2b9c95ad13215015efbd",
+          "address": "mv9Z5DU7qTNy8r6b2FSjUp3W42ARJ68Bbb"
+        },
+        {
+          "path": "0/2",
+          "pubkey_hex": "03807bfbf7f8981511efc5991e7a591d76803b453cd6f808b6aae2d70033255c8e",
+          "address": "mk26wPPTkbXeckx8xnW1qL9cDHvwXRKWg7"
+        },
+        {
+          "path": "0/3",
+          "pubkey_hex": "03eca8edbce26506b0358c33d97b4e11d81de9cb6075aedaa3d9b3c93f01969a96",
+          "address": "n1BaRoBvYyZ2wL4zdbbzjKze8ug8RWX75G"
+        },
+        {
+          "path": "0/4",
+          "pubkey_hex": "02e4aceb21b075a16ff17c65ba3c545a017c537fefab6220dfa2394e23638b7384",
+          "address": "mmEiva4oZwk1ULAPHe3VZ6aBUoFBwZBvL5"
+        },
+        {
+          "path": "0/5",
+          "pubkey_hex": "02c4b1dfa7046280866dd12a030b7058a668358524f97b0c50c31d8190382e224a",
+          "address": "mn8sw9BHYyeLSbvTmgqfcSH8mpXYHe5Yfz"
+        },
+        {
+          "path": "0/6",
+          "pubkey_hex": "03c2ff8bda0a958606d0c11914e7e682d6262e3fe504158c9a2a984c049c8ca8b5",
+          "address": "mn6qwzeu6sHsq8JKFfQDAuDJDuM12DTdad"
+        },
+        {
+          "path": "0/7",
+          "pubkey_hex": "026cf002844617d78ada24d930fc01d067e01b33de1fd371398bd1900e49370583",
+          "address": "mhyCnSWGUQwSWVf2Sd7M5tx17HkfnaZBLG"
+        },
+        {
+          "path": "0/8",
+          "pubkey_hex": "027bf8aca986165d5f68b896377e6349c87bf6ebf7ddc559b9451f33efbd05d6b7",
+          "address": "mzsvWZGXU2Bbrt2g5HjRnqnPi7WDx2VaqP"
+        },
+        {
+          "path": "0/9",
+          "pubkey_hex": "03741c4211d1470108d7054f770d8e4cc0a9f8f984a08cb673902deb975c08d664",
+          "address": "mkneFB5x7HHxcsESzzrivFNMiybdTUWcyU"
+        },
+        {
+          "path": "0/10",
+          "pubkey_hex": "03431e2279053004a69de3e8c849f956a89eda2585bdca2c7f6be1acdb0a74c7ed",
+          "address": "moCVp7J1haLuD7BuQgpeTgfF9Z2pgMMBEF"
+        },
+        {
+          "path": "0/11",
+          "pubkey_hex": "027e332d4dd236b33d5651942f53ad2f5097734f3f461fd33106557ae6e8150d7c",
+          "address": "mpanQCwa5xHrCKyRYh7oUZF1DcG9s5rqri"
+        },
+        {
+          "path": "0/12",
+          "pubkey_hex": "028f93af952f2760b684ec88f481705698ec75b5d3e52222fd785424c1a070fa99",
+          "address": "n1TTppi9442swfKWggRpKDXVjnSyXBqYKN"
+        },
+        {
+          "path": "0/13",
+          "pubkey_hex": "039aeefd05cb93d7ec1dfbeffc13d873f4118d44ed1fd22720e7baac2d1088fa77",
+          "address": "msdX1n5TADZcBo17kvEEWxsKZtn8Ybj7Zb"
+        },
+        {
+          "path": "0/14",
+          "pubkey_hex": "0327419e8a6154feb75152c7c3ddd8ca630a59dd0a94d55f9560851ff6447af2e3",
+          "address": "mzE2DSo8WKMvVCA6o85aTLmynkLVmj6erR"
+        },
+        {
+          "path": "0/15",
+          "pubkey_hex": "03f0ca5a3125ced1a0ebdc26327553514262812a04aa68fa2938c3e41207faddab",
+          "address": "myauJUqsipis47ZaX1FuRgN8FQjmKC9u8Z"
+        },
+        {
+          "path": "0/16",
+          "pubkey_hex": "02e389c403a537106b4d1d18bc305c77141019faf7d39b617ae98f1abd674a40fa",
+          "address": "mysHDnL11WLoQjP9mLvjZuhau6KfW9DnkC"
+        },
+        {
+          "path": "0/17",
+          "pubkey_hex": "02daedc88a9c60f91f0c6bd657912eed8bdcc59401dafd7e9c12022dab3de6cfbc",
+          "address": "n4Y425RZiveNbTn6szw4mF4z8nuj174tXw"
+        },
+        {
+          "path": "0/18",
+          "pubkey_hex": "0339bfc3918bbae8471465646e7ec0f3025334150858294d02b5776e1779f69222",
+          "address": "mn7dRc75c6K6BrNKi1nuKTpyByfkhEWj5e"
+        },
+        {
+          "path": "0/19",
+          "pubkey_hex": "02318c1fff653854073b41f0263327a907089d076d108cd5c072aa705bc9d574b0",
+          "address": "mm2eehzW8eTQVxpvEFKnjmvuT9qmM4DPpZ"
+        }
+      ],
+      "key_origin": "test vector 2 chain m/0/2147483647H/1, version bytes changed to 043587CF"
+    },
+    {
+      "name": "xprv (BIP32 test vector 1, m)",
+      "kind": "invalid",
+      "extended_key": "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": []
+    },
+    {
+      "name": "tprv (test vector 1 m xprv with testnet private version bytes)",
+      "kind": "invalid",
+      "extended_key": "tprv8ZgxMBicQKsPeDgjzdC36fs6bMjGApWDNLR9erAXMs5skhMv36j9MV5ecvfavji5khqjWaWSFhN3YcCUUdiKH6isR4Pwy3U5y5egddBr16m",
+      "network": "test",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": []
+    },
+    {
+      "name": "xprv at depth 3 (BIP32 test vector 1, m/0H/1/2H)",
+      "kind": "invalid",
+      "extended_key": "xprv9z4pot5VBttmtdRTWfWQmoH1taj2axGVzFqSb8C9xaxKymcFzXBDptWmT7FwuEzG3ryjH4ktypQSAewRiNMjANTtpgP4mLTj34bhnZX7UiM",
+      "network": "main",
+      "depth": 3,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": []
+    },
+    {
+      "name": "xpub with a changed last character (bad checksum)",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMceta",
+      "network": null,
+      "depth": null,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad checksum",
+      "derivations": []
+    },
+    {
+      "name": "xpub with a character outside the Base58 alphabet",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcFtXg05sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8",
+      "network": null,
+      "depth": null,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad base58 character",
+      "derivations": []
+    },
+    {
+      "name": "empty string",
+      "kind": "invalid",
+      "extended_key": "",
+      "network": null,
+      "depth": null,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad checksum",
+      "derivations": []
+    },
+    {
+      "name": "depth 1 (BIP32 test vector 1, m/0H)",
+      "kind": "wallet_key",
+      "extended_key": "xpub68Gmy5EdvgibQVfPdqkBBCHxA5htiqg55crXYuXoQRKfDBFA1WEjWgP6LHhwBZeNK1VTsfTFUHCdrfp1bgwQ9xv5ski8PX9rL2dZXvgGDnw",
+      "network": "main",
+      "depth": 1,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0/0",
+          "pubkey_hex": "027b6a7dd645507d775215a9035be06700e1ed8c541da9351b4bd14bd50ab61428",
+          "address": "1BvgsfsZQVtkLS69NvGF8rw6NZW2ShJQHr"
+        },
+        {
+          "path": "0/1",
+          "pubkey_hex": "02c8a17867e2cadc451a3071eff3499769a8dc1f25f407acd8d71f7938a8160de7",
+          "address": "1B1TKfsCkW5LQ6R1kSXUx7hLt49m1kwz75"
+        },
+        {
+          "path": "0/2",
+          "pubkey_hex": "038f6d5dd3f4ba4f39331843328c28c4ffef9e37330c916a4426a0e3ae00d7d2d1",
+          "address": "1D2LvY1T3yT4xWgoXkXhAbh1fbY39owifJ"
+        },
+        {
+          "path": "0/3",
+          "pubkey_hex": "035245c01e98d988d45acc1f68c0fbaea261fadc1e3156894394e5b0e28dfb8bb1",
+          "address": "1L71JnrWfB45Z1g2et1zeDAkzrpY8eyJMH"
+        },
+        {
+          "path": "0/4",
+          "pubkey_hex": "03339a258d70ab04aa2b71fa4930851aca1af172b46f64dfc13655301742162d41",
+          "address": "1ACa2mfirthEwmnHVHcBEAVfTHJkajpjod"
+        },
+        {
+          "path": "0/5",
+          "pubkey_hex": "03c9bc8ed771b9d5837b68842e97250e0de00e20c4b36c3a5ab8683c2b75187389",
+          "address": "1CR1rZqA8cwbohoj9bNmcrYxx31Zx2jw4c"
+        },
+        {
+          "path": "0/6",
+          "pubkey_hex": "032e7007109c1ca1c8fc337dd5e556ae1cba2e8f3f9a062d4b99574454d7c677d9",
+          "address": "1PkyqPChrqwM1dee8KTMpsWWBuXgmGVNoi"
+        },
+        {
+          "path": "0/7",
+          "pubkey_hex": "0380d369afa4c595a8349e805ed9ad98c47f5315f95e10fd71d7fd32c3daceff4e",
+          "address": "1L3HVcGagSUEb2d24SfHV7Kyu6kUNpDL51"
+        },
+        {
+          "path": "0/8",
+          "pubkey_hex": "035f980e89a2c5d5805e44ac5c55441be195deba5aa46910f66be3d6e0b6c7c3c1",
+          "address": "17JbSP83rPWmbdcdtiiTNqBE8MgGN8kmUk"
+        },
+        {
+          "path": "0/9",
+          "pubkey_hex": "039962c50672c644031478ba738ec58bb66a36380a68d79a47e29d95ea46c27cf2",
+          "address": "1MWb4Pv4ZCUmbnFgA5D3MtYyhMh4q8KCrd"
+        },
+        {
+          "path": "0/10",
+          "pubkey_hex": "0333153c8200f7b7c06438f2496032115de836b6d1876aadb5ce0e279f4ee612ad",
+          "address": "1HVccubUT8iKTapMJ5AnNA4sLRN27xzQ4F"
+        },
+        {
+          "path": "0/11",
+          "pubkey_hex": "02b8ba0db9cfaac351807beb7f148b2f7c5f780e8b2bd9650073611e782f3bea78",
+          "address": "1LgggJPWRzZ318iJ5VSEhkW9gCPoXk8c3D"
+        },
+        {
+          "path": "0/12",
+          "pubkey_hex": "0380811dbf66117716e9a8c14265acdafd2fc4cd90de2c7057d5905e23eb08f3c8",
+          "address": "12qqWpMT7xMtvRcL7jVhhwdA9pHF8YbLdt"
+        },
+        {
+          "path": "0/13",
+          "pubkey_hex": "0304d02855c3939640013b3e582958b4bd7cabab6d2f8e9d91b99df9c81664a0b4",
+          "address": "1HiJ3ipKRQp1BNhoCGFhZkyXZSi2XFSK8N"
+        },
+        {
+          "path": "0/14",
+          "pubkey_hex": "03e5726537d794a3847826f027182a859318a406a5a83dc0f767a5502a856fe9b4",
+          "address": "15tZNgYaM2AykEqcVHjfNyx4ta4sEKKS9L"
+        },
+        {
+          "path": "0/15",
+          "pubkey_hex": "03c4a5115ab8ea1c4a3161b3e5203b2bf8eb8386678436c6c4b1d180f3fbd36840",
+          "address": "1GvxKCfJPwoWovbEVjKUpcX8VcZ8b9R343"
+        },
+        {
+          "path": "0/16",
+          "pubkey_hex": "027a045cd79de6e7d5982cf124ee5ffaf4f5a1e82ad73895aeba79a9c79e07e47a",
+          "address": "12uaZm7dARuCBoH4KqZ5zrbAm9eipJWYLd"
+        },
+        {
+          "path": "0/17",
+          "pubkey_hex": "03580b899101b0e774aa34dafd607d8b8f61cdf06be1080c0fa3d972e51303dd5b",
+          "address": "1ECcEGNusVJLH7YXRwrAdFZs8BYoaYnfSL"
+        },
+        {
+          "path": "0/18",
+          "pubkey_hex": "0333c2ea705f1fee93620b19840b89ce70efff4018463e4da302464705cc760f58",
+          "address": "1Bzr79mYjREqUpDp9voHXFWvZW35jpT5Qh"
+        },
+        {
+          "path": "0/19",
+          "pubkey_hex": "03831c921589bcf812d6bfa4da025c314095a2d63a95985a22c316d17c05cb94ed",
+          "address": "1AHXbPhHXWwGF9f4ZNjLTAztLNEzfQPKi2"
+        }
+      ]
+    },
+    {
+      "name": "depth 2 (BIP32 test vector 2, m/0/2147483647H)",
+      "kind": "wallet_key",
+      "extended_key": "xpub6ASAVgeehLbnwdqV6UKMHVzgqAG8Gr6riv3Fxxpj8ksbH9ebxaEyBLZ85ySDhKiLDBrQSARLq1uNRts8RuJiHjaDMBU4Zn9h8LZNnBC5y4a",
+      "network": "main",
+      "depth": 2,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0/0",
+          "pubkey_hex": "0391485e88c5a2bc881491691b5a84bcb9fb25f2df370607f7c0ec09eeaaff0237",
+          "address": "16yTqQ9dXvHV6NzgVtkMqS2E4agtCc8H24"
+        },
+        {
+          "path": "0/1",
+          "pubkey_hex": "02461b82c63bc62d2dd20a250b25e18b3b1fee48b00994fd555a4b0373b95291ea",
+          "address": "1HmkhsU2yPCfg7CyFcGUEFinxFDEt2pVmu"
+        },
+        {
+          "path": "0/2",
+          "pubkey_hex": "03a35f91f4a810e8847fb6f79a1f3267ff8150434d73fc11e0991f258a672e8b63",
+          "address": "1HpsBPMj3zEE4KjLLxHxaPxfvR5wEEgV38"
+        },
+        {
+          "path": "0/3",
+          "pubkey_hex": "023c75ad6db6a5c49ea798236b09726326ffe5b86a1c3ace522d838297fdb0ae05",
+          "address": "1PCaB7sGNLBu7bwfoSJCuZGU3jD5abTuER"
+        },
+        {
+          "path": "0/4",
+          "pubkey_hex": "03b59bcde31681addca633e768751303d44f24bf866fdf7291d6302d516de77606",
+          "address": "18MS5T8tB3q1qTnpqBD3R6qRbj43Ecvm74"
+        },
+        {
+          "path": "0/5",
+          "pubkey_hex": "02ca00ca42ebe966d3274d1cce41125eec97e0bd100ce71d1f12a82c020762d999",
+          "address": "1FFwPG1Ht5D64CxivB6rDEZAV3UnwqyJvQ"
+        },
+        {
+          "path": "0/6",
+          "pubkey_hex": "02d9ed562474560fc2b3db394e744c544695e99759c4e666efbb49a3f7832423ff",
+          "address": "1PM9hMLrxQEDQkSty812bou3ZhamwTpnRi"
+        },
+        {
+          "path": "0/7",
+          "pubkey_hex": "028ed1a89b58817e8fa2c8879e330a8eb219fe2be5b39077e2447db5005437825f",
+          "address": "1DJ2JR4kZC52zFLNSfh1mMp6HiJS1TmNok"
+        },
+        {
+          "path": "0/8",
+          "pubkey_hex": "036ba5c23beea6898497984e70bda311a9a8375778ac2a44ce2a5c28a0d17f8ba9",
+          "address": "1Anf3DW5Cqkh1wo9gRhspuhho265SW7rRJ"
+        },
+        {
+          "path": "0/9",
+          "pubkey_hex": "0225a948a820b7f94188d2feb9d82f22780f0502952ca864f24ba4835e67c4362d",
+          "address": "1GH6dz27h1N7aDckVWNJCYnsNUWZqtiUz1"
+        },
+        {
+          "path": "0/10",
+          "pubkey_hex": "02a597be17bdf5ca21d44fbd98a7f78a98ed4f283fa90e75280bcd203c596ed98f",
+          "address": "1713tLY4N1ynjLZQ6K4Ex5HwUPQi3jnkBK"
+        },
+        {
+          "path": "0/11",
+          "pubkey_hex": "03ce2a5b788301db0b0d82f56fe5d7255418fea8c8660544e48cb0528c07544e9c",
+          "address": "1K2zVKoDPdRgQU3Z33mnaYjFzZ8BhdGpM8"
+        },
+        {
+          "path": "0/12",
+          "pubkey_hex": "03899caf93773a34e2e4c4ff2f70983cc1dd97e2c8d20d3cc240e346747128174a",
+          "address": "1CcvQq3jyY8zrTsmEBmYS1Fk8LKhBeb1At"
+        },
+        {
+          "path": "0/13",
+          "pubkey_hex": "02b189ee3ffb006cd756b87f6fd206b10422f284e86b416384cb9f6b945ce62ebf",
+          "address": "18nw8NBTJH1ZyJdmDeww5S9dri39qTK5Z5"
+        },
+        {
+          "path": "0/14",
+          "pubkey_hex": "02f949181872bcd89d94b664e1c1bc8be67887d95b96fe3e552d6495dcf0f04b42",
+          "address": "19cgBaLNHJUxHnzwWnqsK8WTnK27EikMbV"
+        },
+        {
+          "path": "0/15",
+          "pubkey_hex": "0391703f62e47aee0f74f91234b607c4378d7626328f2c522e3541d7b3a291ee4e",
+          "address": "1GodAsjg62jZYWDiVAK9kJhX3PF83L61pD"
+        },
+        {
+          "path": "0/16",
+          "pubkey_hex": "03d53896fccb46d97bb633ca27e6b7b6d52877c6628fca804f416b48068b64c6f4",
+          "address": "1HhjLxsvUUsNSJoa9heG4Nn18rDVjMGHgQ"
+        },
+        {
+          "path": "0/17",
+          "pubkey_hex": "02a60b4b817eb8e61f1db73c0fc85b13a8b5e174dd48cf59ca5806d575f24bf3d3",
+          "address": "1Bq4UEnfCSmALJ9EARXCGcgmvJKKsBexsw"
+        },
+        {
+          "path": "0/18",
+          "pubkey_hex": "03febcd12a2045a7e7a7e99f30bb001ad4e79853e598200b092a61edb21e7786eb",
+          "address": "1HDFRyZAhsdC7xQ4yC3JkMpoNB3JAjS2iA"
+        },
+        {
+          "path": "0/19",
+          "pubkey_hex": "0347f6ff67fced10d5ed0ea0c0c8c297aec4598a567323dc1a344b0154588b1186",
+          "address": "1AKL8YWQM1ePrchnX3PmgiaiHh9CRXBUPW"
+        }
+      ]
+    },
+    {
+      "name": "depth 4 (BIP32 test vector 1, m/0H/1/2H/2)",
+      "kind": "wallet_key",
+      "extended_key": "xpub6FHa3pjLCk84BayeJxFW2SP4XRrFd1JYnxeLeU8EqN3vDfZmbqBqaGJAyiLjTAwm6ZLRQUMv1ZACTj37sR62cfN7fe5JnJ7dh8zL4fiyLHV",
+      "network": "main",
+      "depth": 4,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0/0",
+          "pubkey_hex": "0200e4f0020cb3c590fb2080ebdc76b53a489af8142c5cdcfb4e00153dc242f01e",
+          "address": "1AQrGoGDBAXt38Ht6dm4VisvkPNbW26HFX"
+        },
+        {
+          "path": "0/1",
+          "pubkey_hex": "03612c46ea093070b85e3730ebaf38a8029593a9352630fa69418e1c4371fd0c8e",
+          "address": "1hNHSkDb3gAXWJjhTqnL5PBNxJNFeegMF"
+        },
+        {
+          "path": "0/2",
+          "pubkey_hex": "020155a6541877c50ab128cc8a3d3d49b619ec2b7ec6f39b4e4f5e323fb709e02f",
+          "address": "14HJogSASNsyS6RD5kBUPzWE35bA8E4bTJ"
+        },
+        {
+          "path": "0/3",
+          "pubkey_hex": "030dbc901f6bb5e851e02ae4a9526b4758e6829161dce0c8ac663beea5cf2323d7",
+          "address": "1MjpMajvcdtbmNwb1mrobdHvRnHJhvpXgC"
+        },
+        {
+          "path": "0/4",
+          "pubkey_hex": "02b06e3664e69bd21060f2b6ccada89ea3fdd3f86c6da3f4679e06610598372b5c",
+          "address": "1MGU3T4584auNWvLUnwdndf8pVU4Zaxnbd"
+        },
+        {
+          "path": "0/5",
+          "pubkey_hex": "02c143b79d43eaaa5c7fac00e0f99a37d5108a72af022229d6f2395d0c68a1380c",
+          "address": "1LHrqwYTujG9oP5Ncp3yTSwoM62rEFrL1i"
+        },
+        {
+          "path": "0/6",
+          "pubkey_hex": "027e77b5e62215e5b5b4a46b702602950223c2e177e66dae4ed2b7211989663af1",
+          "address": "1CoHXr1swyd68pni1vLH6avZCSqqmUpTMa"
+        },
+        {
+          "path": "0/7",
+          "pubkey_hex": "0290e400766cbbe3c8e3d4ee43674c03a472900103fb549345cf13bfea89042fb6",
+          "address": "19geY3AWGZeKYtajQKDtghsShoMz45MbgC"
+        },
+        {
+          "path": "0/8",
+          "pubkey_hex": "02ae2ced5567c79c7b6952badc97025ed5790d33f11c933423e638b8f32108a2ba",
+          "address": "1J4xDgQn1iJzeQT6G2qHvnkieev35JaaYB"
+        },
+        {
+          "path": "0/9",
+          "pubkey_hex": "0209fa281db04db8cb6ce9e748b6e6767b18d54faa6ad1840b474a5a26a2f7017a",
+          "address": "1GjmUnACuELn4sQMUDYo3bSMSedEpBdE3Y"
+        },
+        {
+          "path": "0/10",
+          "pubkey_hex": "03ce0a58b77f6a8ebf88f0e8dc0ddcce9c48e313e80863353a17e6fb7dd23d1f41",
+          "address": "1DwUyTkLAuCYRiBczLkQUVQHvfHBTie2YE"
+        },
+        {
+          "path": "0/11",
+          "pubkey_hex": "03381ce943fe71440382d91f309e2374bb8a2e2b67c4ccc12eb31f85902f787a6e",
+          "address": "1JCGq7KQ9H8kWZJsTf4PMZk5osDgPUTjVx"
+        },
+        {
+          "path": "0/12",
+          "pubkey_hex": "0291da037365f7698877eae90fd13fc232fcb1b60b8445a1a2f28aaf6ca7d5048a",
+          "address": "1LrW9p9zqHgqAuPFaiyemD1ciTNsycbXEn"
+        },
+        {
+          "path": "0/13",
+          "pubkey_hex": "027e9b95917cb0608375d44cfee40cc31c771b1ccf02e175d29141ac79cd033c66",
+          "address": "14ykuPczN7szfaMmtTMryLUwe6FiL5YJZF"
+        },
+        {
+          "path": "0/14",
+          "pubkey_hex": "03966d8530de617e205b8d6d29dc79438e1c0ceb832de464c06f8a12649150043e",
+          "address": "1DN1Banan49bdfywyarSGwsdFie7xv1hjD"
+        },
+        {
+          "path": "0/15",
+          "pubkey_hex": "021758b308e6f6cda4b9b87c6944dd44ef7f11b0e00977d5a2c02c0c40d7380631",
+          "address": "1Pr1WTjLvgoF5a8MFvTiESLXhtFBd4SiUT"
+        },
+        {
+          "path": "0/16",
+          "pubkey_hex": "037ca7a154b282699b048472e79028033d9de2d417c32af0906b70c2b131f0ca2a",
+          "address": "1MNaLmuXsDYZRTqnveZYqRdErAW5XwNXhD"
+        },
+        {
+          "path": "0/17",
+          "pubkey_hex": "029a0e8c60943f477472a4fe6312409bd3659ce83433279767c13137defb705315",
+          "address": "1BzKzZn1u2fJwaqkYyphajG5jnun5Rp4Cz"
+        },
+        {
+          "path": "0/18",
+          "pubkey_hex": "022df62d26203b63dac6186b29283d4e86f35c7bb00aa0e484fdc4d225ea8bdfe2",
+          "address": "1fCKe44L239PeCNfZwFCp78Jwd1BMxR2r"
+        },
+        {
+          "path": "0/19",
+          "pubkey_hex": "0309b0075282707625cbe412192996ea6b79f9019052226a0ac839a260c8d36295",
+          "address": "12vvESS2xyjaKFGxBzTAUJTmQkXwB7dR22"
+        }
+      ]
+    },
+    {
+      "name": "depth 5 (BIP32 test vector 1, m/0H/1/2H/2/1000000000)",
+      "kind": "wallet_key",
+      "extended_key": "xpub6H1LXWLaKsWFhvm6RVpEL9P4KfRZSW7abD2ttkWP3SSQvnyA8FSVqNTEcYFgJS2UaFcxupHiYkro49S8yGasTvXEYBVPamhGW6cFJodrTHy",
+      "network": "main",
+      "depth": 5,
+      "valid": true,
+      "derivations": [
+        {
+          "path": "0/0",
+          "pubkey_hex": "0241902f19a43d5f3147cf23926374d99a0facaad4a3acfbaff9edadbe1ea92a54",
+          "address": "13wdbUSg8vUoXbbpB3PiS6A7Azapbd2Fim"
+        },
+        {
+          "path": "0/1",
+          "pubkey_hex": "038434b12bf3d50f942809dcd5ce086dc504681461c58a0211b255a7891bdb017f",
+          "address": "1AiDw9VSTE3mX3AVKvzpJn5MmvQLG3LcKL"
+        },
+        {
+          "path": "0/2",
+          "pubkey_hex": "03a05e51f4e3afb65cc81296148873cf8e2a72d4fd14f321aff27f08a800164930",
+          "address": "1GNTuPebLNitpKhhT9S2YKeM7PA1kn41mC"
+        },
+        {
+          "path": "0/3",
+          "pubkey_hex": "022a5fb094b9b4a8084d8106843f9ea30b4c5bb6206999a5f9adf2957dab878368",
+          "address": "1L3kRFjjQckck1G5nKWfxGnUZjTxJnZbKE"
+        },
+        {
+          "path": "0/4",
+          "pubkey_hex": "0309764151abaaafc3efc24c6ae95602f5d6f46c8c87310b1cf6830adbd8abd7a2",
+          "address": "1E5wncJnaarnnt2WGFkVAwknG1aXvbVSQX"
+        },
+        {
+          "path": "0/5",
+          "pubkey_hex": "03a663005ddda2c639b5f89e1cb64aeb84ab327174e5dd521ed97670b0994c9d91",
+          "address": "18cw77G5i3vPtTuAuu8kZvrz8K7SuYSbym"
+        },
+        {
+          "path": "0/6",
+          "pubkey_hex": "03d0ad575fde442b93e85efc6fa10ffd0bad5c0009f87be0a548ef4b5be5540ed5",
+          "address": "15shbMXiX68b9MQEYGyZ3nGpmVjiMcm3F5"
+        },
+        {
+          "path": "0/7",
+          "pubkey_hex": "039d0b912882df22d9080ce13f2d7da81e4b534b492920d8bbda0cfc0e8262dccb",
+          "address": "1KqmfzfdbAnzps8gCCKNZvthWwBNsQeAxg"
+        },
+        {
+          "path": "0/8",
+          "pubkey_hex": "02e7d9f722e5bca9de78cf35363e279db472eb65feef3c448e62036e1704f0cbf9",
+          "address": "1Dq6E4cRfSr2NnGWRhivphVizR8GQfuwdQ"
+        },
+        {
+          "path": "0/9",
+          "pubkey_hex": "0209fe64eaaadd12b59525de2405f6f98e251c6717472ac40426d55b28a40ed6b5",
+          "address": "15P7cq8h89xstn7LYPxNgBkJGdPsdNnDsJ"
+        },
+        {
+          "path": "0/10",
+          "pubkey_hex": "039540ffff91506ad01e93cafb06bb7148902987ce47c112fb1b9dbc3c5fe6f501",
+          "address": "1HVh7CTLreoCNLbFYL9LVoEeXfEsmEHsQo"
+        },
+        {
+          "path": "0/11",
+          "pubkey_hex": "02649f506aad555360c09409dcdba9846fd4d1d41c55f008f3e730b2d9b37a6ffc",
+          "address": "1JPeVyunbHF2DG2r17fRmLe4PK21moWqi3"
+        },
+        {
+          "path": "0/12",
+          "pubkey_hex": "03c2725dae5de0cbf0101cf57a3aadfb301bc3b432fa8ea38515198e41df12199f",
+          "address": "1BU4Tx5b3NRoMZ7aLC26Upwe1BcTjgB7Bx"
+        },
+        {
+          "path": "0/13",
+          "pubkey_hex": "03467bf777cac8559fb6ae134e196356f9a21806b3f995f7a9a275eb10c3c715eb",
+          "address": "18AzRJoULsas34KN94RKSx3Db2gkWvHs6Y"
+        },
+        {
+          "path": "0/14",
+          "pubkey_hex": "0274bad9d56ee02e7e60f127fbe8d11fc632fea11fc6abafd72033c7770a6c1d8e",
+          "address": "1L4UVzCvVEePBiA5MqxnVWgvQobSzZw3Y5"
+        },
+        {
+          "path": "0/15",
+          "pubkey_hex": "02b61dbc73ce05895c4e030ef6a78f491122e7ad5728207c7fb6f604f90eedb86f",
+          "address": "1ADsJ3pqMw16SePVNuZzm8HJEsNfrFzNG5"
+        },
+        {
+          "path": "0/16",
+          "pubkey_hex": "02be70839903e5ce0f203e93223703c18dd7b6863f5cf9d9105cf485483cf8515c",
+          "address": "16jrLnNtPupnv6u6N9j12CRvKTpmH22Vhv"
+        },
+        {
+          "path": "0/17",
+          "pubkey_hex": "0267773674e667a96455ccb0c8559940390410753ec62ed78aff645b3fb0effb84",
+          "address": "1ETSiB692Mxot6mBEvL5EXJUCRsKVXm2Xa"
+        },
+        {
+          "path": "0/18",
+          "pubkey_hex": "0263850ffa82f587adf6c153d1108c9f2222e9c50f7f18dcd5838aa45fbdcd217a",
+          "address": "139P3WMLmwun6by4XuxN1vYDNeAWP3owSs"
+        },
+        {
+          "path": "0/19",
+          "pubkey_hex": "02a299f79d38092138413bb191f5c14aa5627bc37c87c84213e8a8019a357e546d",
+          "address": "1JPMebvNVcwrAmEZmJNns8giwh36KkZich"
+        }
+      ]
+    },
+    {
+      "name": "depth 0 xpub whose public key is not a curve point (x = 5)",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gYym6yCVZtiQKSpLUqpuy2xafsZZR8vydJmD1kZ1yXu2LotCeeYJ",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "public key is not a point on the curve",
+      "derivations": []
+    },
+    {
+      "name": "depth 0 xpub whose public key x equals the field prime",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ1hr9Rwbk95YadvBkQXxzHBSngB8ndpW6QH7zhhrnjWVq6ie3F1",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "public key is not a point on the curve",
+      "derivations": []
+    },
+    {
+      "name": "depth 0 xpub with an uncompressed-style first byte 04 (changed from test vector 1)",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ45ycVBsADt89FVXeDkYqbSeZmpjjnJETkyyiMwXokWPisrtUjm",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad public key prefix",
+      "derivations": []
+    },
+    {
+      "name": "77 bytes after Base58Check (one byte missing)",
+      "kind": "invalid",
+      "extended_key": "Deb7pNXSbX7qSvc2eMjkNYTrggh4pBgYa2QMFjEjj6hUy1i6QK7Zm1qdZkHEwqHpT7WeE6V55dTU8PuuzPAiP8JDwAcsuN3v858r83c7mPeYLX",
+      "network": null,
+      "depth": null,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad length",
+      "derivations": []
+    },
+    {
+      "name": "79 bytes after Base58Check (one byte added)",
+      "kind": "invalid",
+      "extended_key": "5FQT7TT6bZmQ6QjZkciSR3iW58jYrY1rhLE3ozYsiUF7K4LwZQpHenGJQ2TxRaL3LJU44DYwWYtx9hCtKjJviZDe3oQfLFfWMm75bUsH21DUWZFJB",
+      "network": null,
+      "depth": null,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad length",
+      "derivations": []
+    },
+    {
+      "name": "unknown version bytes 0488B21F",
+      "kind": "invalid",
+      "extended_key": "xpubEPi3iGSX9RiyvsV1Di18LRuDrFpz6df7c66p4wnNJAPnoasbg8Cz2EL4st4MxPJkjGD2cuow7PNo7bnjvJiKATe4D5SsVPBpUxLzYWtrgz1",
+      "network": null,
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "unknown version",
+      "derivations": []
+    },
+    {
+      "name": "ypub version bytes 049D7CB2",
+      "kind": "invalid",
+      "extended_key": "ypub6QqdH2c5z7967BioGSfAWFHM1EHzHPBZK7wrND3ZpEWFtzmCqvsD1bgpaE6pSAPkiSKhkuWPCJV6mZTSNMd2tK8xYTcJ48585pZecmSUzWp",
+      "network": null,
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "unknown version",
+      "derivations": []
+    },
+    {
+      "name": "depth 0 with a non-zero parent fingerprint (made up from test vector 1 m)",
+      "kind": "invalid",
+      "extended_key": "xpub67eHvn63ZXo8ZFhft3QpyvVYYGtMWzmngsPQuRTTFuh5KQHab67YrAFbXNFtLniqRx36JGgZYiUc9r66md9vu6y775doEWjG3KNhaHebTME",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "depth 0 with non-zero parent fingerprint",
+      "derivations": []
+    },
+    {
+      "name": "depth 0 with a non-zero child number (made up from test vector 1 m)",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcJSMey3ddJhFon1i55f2nLYgX5LxBDabkRyAsvzgomLjsqFzpRTFkwhazZ36LecmLvsoS7aLKHNc4nYPgvP3geewEjpUTwEd",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "depth 0 with non-zero child number",
+      "derivations": []
+    },
+    {
+      "name": "depth 0 tpub with a non-zero child number (made up from test vector 2 m)",
+      "kind": "invalid",
+      "extended_key": "tpubD6NzVbkrYhZ4q91gjAFX22ij1qKLC2q1Czbsg2Z8DzJjzgCCDiDobWqU6qJ6aPfWTaeGLvMU4euQcTmdR7rVUVxZNcDN9QxsaLp9q5Ym6x7",
+      "network": "test",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "depth 0 with non-zero child number",
+      "derivations": []
+    },
+    {
+      "name": "BIP32 test vector 5 entry 1: pubkey version / prvkey mismatch",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcEYS8w7XLSVeEsBXy79zSzH1J8vCdxAZningWLdN3zgtU6LBpB85b3D2yc8sfvZU521AAwdZafEz7mnzBBsz4wKY5fTtTQBm",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad public key prefix",
+      "derivations": [],
+      "source_line": 293,
+      "why": "pubkey version / prvkey mismatch"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 2: prvkey version / pubkey mismatch",
+      "kind": "invalid",
+      "extended_key": "xprv9s21ZrQH143K24Mfq5zL5MhWK9hUhhGbd45hLXo2Pq2oqzMMo63oStZzFGTQQD3dC4H2D5GBj7vWvSQaaBv5cxi9gafk7NF3pnBju6dwKvH",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": [],
+      "source_line": 294,
+      "why": "prvkey version / pubkey mismatch"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 3: invalid pubkey prefix 04",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcEYS8w7XLSVeEsBXy79zSzH1J8vCdxAZningWLdN3zgtU6Txnt3siSujt9RCVYsx4qHZGc62TG4McvMGcAUjeuwZdduYEvFn",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad public key prefix",
+      "derivations": [],
+      "source_line": 295,
+      "why": "invalid pubkey prefix 04"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 4: invalid prvkey prefix 04",
+      "kind": "invalid",
+      "extended_key": "xprv9s21ZrQH143K24Mfq5zL5MhWK9hUhhGbd45hLXo2Pq2oqzMMo63oStZzFGpWnsj83BHtEy5Zt8CcDr1UiRXuWCmTQLxEK9vbz5gPstX92JQ",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": [],
+      "source_line": 296,
+      "why": "invalid prvkey prefix 04"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 5: invalid pubkey prefix 01",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcEYS8w7XLSVeEsBXy79zSzH1J8vCdxAZningWLdN3zgtU6N8ZMMXctdiCjxTNq964yKkwrkBJJwpzZS4HS2fxvyYUA4q2Xe4",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "bad public key prefix",
+      "derivations": [],
+      "source_line": 297,
+      "why": "invalid pubkey prefix 01"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 6: invalid prvkey prefix 01",
+      "kind": "invalid",
+      "extended_key": "xprv9s21ZrQH143K24Mfq5zL5MhWK9hUhhGbd45hLXo2Pq2oqzMMo63oStZzFAzHGBP2UuGCqWLTAPLcMtD9y5gkZ6Eq3Rjuahrv17fEQ3Qen6J",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": [],
+      "source_line": 298,
+      "why": "invalid prvkey prefix 01"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 7: zero depth with non-zero parent fingerprint",
+      "kind": "invalid",
+      "extended_key": "xprv9s2SPatNQ9Vc6GTbVMFPFo7jsaZySyzk7L8n2uqKXJen3KUmvQNTuLh3fhZMBoG3G4ZW1N2kZuHEPY53qmbZzCHshoQnNf4GvELZfqTUrcv",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": [],
+      "source_line": 299,
+      "why": "zero depth with non-zero parent fingerprint"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 8: zero depth with non-zero parent fingerprint",
+      "kind": "invalid",
+      "extended_key": "xpub661no6RGEX3uJkY4bNnPcw4URcQTrSibUZ4NqJEw5eBkv7ovTwgiT91XX27VbEXGENhYRCf7hyEbWrR3FewATdCEebj6znwMfQkhRYHRLpJ",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "depth 0 with non-zero parent fingerprint",
+      "derivations": [],
+      "source_line": 300,
+      "why": "zero depth with non-zero parent fingerprint"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 9: zero depth with non-zero index",
+      "kind": "invalid",
+      "extended_key": "xprv9s21ZrQH4r4TsiLvyLXqM9P7k1K3EYhA1kkD6xuquB5i39AU8KF42acDyL3qsDbU9NmZn6MsGSUYZEsuoePmjzsB3eFKSUEh3Gu1N3cqVUN",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": [],
+      "source_line": 301,
+      "why": "zero depth with non-zero index"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 10: zero depth with non-zero index",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAuDcm6CRQ5N4qiHKrJ39Xe1R1NyfouMKTTWcguwVcfrZJaNvhpebzGerh7gucBvzEQWRugZDuDXjNDRmXzSZe4c7mnTK97pTvGS8",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "depth 0 with non-zero child number",
+      "derivations": [],
+      "source_line": 302,
+      "why": "zero depth with non-zero index"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 11: unknown extended key version",
+      "kind": "invalid",
+      "extended_key": "DMwo58pR1QLEFihHiXPVykYB6fJmsTeHvyTp7hRThAtCX8CvYzgPcn8XnmdfHGMQzT7ayAmfo4z3gY5KfbrZWZ6St24UVf2Qgo6oujFktLHdHY4",
+      "network": null,
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "unknown version",
+      "derivations": [],
+      "source_line": 303,
+      "why": "unknown extended key version"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 12: unknown extended key version",
+      "kind": "invalid",
+      "extended_key": "DMwo58pR1QLEFihHiXPVykYB6fJmsTeHvyTp7hRThAtCX8CvYzgPcn8XnmdfHPmHJiEDXkTiJTVV9rHEBUem2mwVbbNfvT2MTcAqj3nesx8uBf9",
+      "network": null,
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "unknown version",
+      "derivations": [],
+      "source_line": 304,
+      "why": "unknown extended key version"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 13: private key 0 not in 1..n-1",
+      "kind": "invalid",
+      "extended_key": "xprv9s21ZrQH143K24Mfq5zL5MhWK9hUhhGbd45hLXo2Pq2oqzMMo63oStZzF93Y5wvzdUayhgkkFoicQZcP3y52uPPxFnfoLZB21Teqt1VvEHx",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": [],
+      "source_line": 305,
+      "why": "private key 0 not in 1..n-1"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 14: private key n not in 1..n-1",
+      "kind": "invalid",
+      "extended_key": "xprv9s21ZrQH143K24Mfq5zL5MhWK9hUhhGbd45hLXo2Pq2oqzMMo63oStZzFAzHGBP2UuGCqWLTAPLcMtD5SDKr24z3aiUvKr9bJpdrcLg1y3G",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": [],
+      "source_line": 306,
+      "why": "private key n not in 1..n-1"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 15: invalid pubkey 020000000000000000000000000000000000000000000000000000000000000007",
+      "kind": "invalid",
+      "extended_key": "xpub661MyMwAqRbcEYS8w7XLSVeEsBXy79zSzH1J8vCdxAZningWLdN3zgtU6Q5JXayek4PRsn35jii4veMimro1xefsM58PgBMrvdYre8QyULY",
+      "network": "main",
+      "depth": 0,
+      "valid": false,
+      "error": "BadKey",
+      "reason": "public key is not a point on the curve",
+      "derivations": [],
+      "source_line": 307,
+      "why": "invalid pubkey 020000000000000000000000000000000000000000000000000000000000000007"
+    },
+    {
+      "name": "BIP32 test vector 5 entry 16: invalid checksum",
+      "kind": "invalid",
+      "extended_key": "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHL",
+      "network": null,
+      "depth": null,
+      "valid": false,
+      "error": "PrivateKeyRefused",
+      "reason": "private key",
+      "derivations": [],
+      "source_line": 308,
+      "why": "invalid checksum"
+    }
+  ]
+}

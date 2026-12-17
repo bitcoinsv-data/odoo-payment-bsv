@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="ir_cron_bsv_check" model="ir.cron">
+        <field name="name">Bitcoin SV: check payments</field>
+        <field name="model_id" ref="model_payment_bsv_invoice"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+
+    <record id="seq_payment_bsv_refund" model="ir.sequence">
+        <field name="name">Bitcoin SV refund claims</field>
+        <field name="code">payment_bsv.refund</field>
+        <field name="prefix">BSVR-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

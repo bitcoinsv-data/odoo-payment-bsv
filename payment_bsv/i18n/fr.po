@@ -1,0 +1,2394 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: payment_bsv 20.0.1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:00+0000\n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: BSV Data\n"
+"Language-Team: BSV Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "%s BSV"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "1 BSV = {rate} {currency}"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_form
+msgid "<span class=\"badge text-bg-warning\" invisible=\"not is_test\">Test</span>"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "A Bitcoin SV amount has at most 8 decimals."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid ""
+"A payment that was made to an approved payout by an external wallet is "
+"waiting for your confirmation."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "A valid address was not provided"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_output__double_spend_state__accepted
+msgid "Accepted"
+msgstr "Accepté"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__accepted_at
+msgid "Accepted At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__accepted_by
+msgid "Accepted by"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__access_token
+msgid "Access Token"
+msgstr "Jeton d'accès"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_needaction
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_refund_wizard__bsv_open_claim_id
+msgid "Active refund"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+#: code:addons/payment_bsv/wizards/payment_bsv_key_setup.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__address
+msgid "Address"
+msgstr "Adresse"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__confirmed
+msgid "Addresses confirmed"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__agreed_hash
+msgid "Agreed Hash"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__agreed_height
+msgid "Agreed Height"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__agreed_mtp
+msgid "Agreed Mtp"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__amount_admin
+msgid "Amount"
+msgstr "Montant"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Amount Due"
+msgstr "Montant dû"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__received_bsv
+msgid "Amount Paid"
+msgstr "Montant payé"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Amount must be greater than 0"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Amount requested"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid ""
+"An invoice is only valid for {minutes} minutes.\n"
+"\n"
+"Return to {shop} if you would like to resubmit a payment."
+msgstr "Une facture n'est valable que {minutes} minutes. Revenez à {shop} si vous souhaitez soumettre un nouveau paiement."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid ""
+"An invoice is only valid for {minutes} minutes.\n"
+"\n"
+"This invoice expired with partial payment. Please contact us, so that we can fulfill your order."
+msgstr ""
+"Une facture n'est valide que pendant {minutes} minutes. Cette facture a "
+"expiré avec un paiement partiel. Veuillez nous contacter afin que nous "
+"puissions traiter votre commande."
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_form
+msgid "Approve"
+msgstr "Approuver"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__approved_height
+msgid "Approved Height"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_attachment_count
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Available claim"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__state__address_received
+msgid "Awaiting Approval"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__state__approved
+msgid "Awaiting Payment"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.actions.act_window,name:payment_bsv.payment_bsv_refund_action
+#: model:ir.ui.menu,name:payment_bsv.menu_payment_bsv_refund
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_list
+msgid "BSV Refunds"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "BSV is not fully synched"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__rate_source__bananablocks
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_rate__source__bananablocks
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__rate_source__bananablocks
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__family__bananablocks
+msgid "BananaBlocks"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__base_url
+msgid "Base Url"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__before_issue
+msgid "Before Issue"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__family__bitails
+msgid "Bitails"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+#: code:addons/payment_bsv/wizards/payment_bsv_key_setup.py:0
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_provider__code__bsv
+#: model:payment.method,name:payment_bsv.payment_method_bsv
+#: model:payment.provider,name:payment_bsv.payment_provider_bsv
+msgid "Bitcoin SV"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.module.module,shortdesc:base.module_payment_bsv
+msgid "Bitcoin SV (BSV) Payments"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_header
+msgid "Bitcoin SV block header (best chain)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_chain
+msgid "Bitcoin SV chain state"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_rate
+msgid "Bitcoin SV exchange rate"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_key_setup
+msgid "Bitcoin SV key setup"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_service
+msgid "Bitcoin SV outside service"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_invoice
+msgid "Bitcoin SV payment"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_output
+msgid "Bitcoin SV payment output"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_raw_cache
+msgid "Bitcoin SV raw transaction kept for the double-spend check"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_refund_output
+msgid "Bitcoin SV refund output"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_key
+msgid "Bitcoin SV wallet key"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.actions.server,name:payment_bsv.ir_cron_bsv_check_ir_actions_server
+msgid "Bitcoin SV: check payments"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__bits
+msgid "Bits"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__block_hash
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__block_hash
+msgid "Block Hash"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__block_height
+msgid "Block Height"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid ""
+"Blockchain services, to find and check payments: WhatsOnChain, BananaBlocks "
+"and Bitails. They receive the payment addresses, the transaction IDs and the"
+" refund addresses customers enter."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__blocked_until
+msgid "Blocked Until"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__kind__booked
+msgid "Booked"
+msgstr "Réservé"
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__kind__broadcaster
+msgid "Broadcaster"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__double_spend_instance
+msgid "Broadcaster instance"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__bsv_can_invalidate
+msgid "Bsv Can Invalidate"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__bsv_can_refund
+msgid "Bsv Can Refund"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__bsv_can_settle
+msgid "Bsv Can Settle"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__budget_per_day
+msgid "Calls per day"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__budget_per_min
+msgid "Calls per minute"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__budget_per_sec
+msgid "Calls per second"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_dialog_view_form
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__odoo_target__cancel
+msgid "Canceled"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__state__cancelled
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__chain_work
+msgid "Chain Work"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__kind__read
+msgid "Chain data"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__checked_at
+msgid "Checked At"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid ""
+"Choosing to accept an unconfirmed invoice can lead to double-spending and is"
+" strongly discouraged."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Claim Funds"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__amount_text
+msgid "Claim amount"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Claims"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_export_view_form
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_key_setup_view_form
+msgid "Close"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__code
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__code
+msgid "Code"
+msgstr "Code"
+
+#. module: payment_bsv
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_service_code_unique
+msgid "Code must be unique."
+msgstr "Le code doit être unique !"
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__rate_source__coingecko
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_rate__source__coingecko
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__rate_source__coingecko
+msgid "CoinGecko"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__coinbase
+msgid "Coinbase"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__company_id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__company_id
+msgid "Company"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__state__done
+msgid "Completed"
+msgstr "Terminé"
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_key_setup_view_form
+msgid "Confirm"
+msgstr "Confirmer"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__confirmations
+msgid "Confirmations"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__confirmed_by
+msgid "Confirmed by"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__confirmed_date
+msgid "Confirmed on"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_output__double_spend_state__conflict
+msgid "Conflict"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__bsv_connection_status
+msgid "Connection Status"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "Connection Test Successful!"
+msgstr "Test de connexion réussi !"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "Connection failed"
+msgstr "Échec de la connexion"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "Connection test failed: %s"
+msgstr "Le test de connexion a échoué: %s"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__bsv_payment_tolerance
+msgid ""
+"Consider the invoice paid even if the paid amount is … % less than expected"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__bsv_speed_policy
+msgid "Consider the invoice settled when the payment transaction …"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Contact us"
+msgstr "Contactez-nous"
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_key_setup_view_form
+msgid "Continue"
+msgstr "Continuer"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Copied"
+msgstr "Copié"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Copy"
+msgstr "Copier"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__counted
+msgid "Counted"
+msgstr "Compté"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__counted_at_settlement
+msgid "Counted At Settlement"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__covered_sats
+msgid "Covered (sats)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__created_at
+msgid "Created At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__create_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__create_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__currency_id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__currency
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__currency_id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__custom_currency
+msgid "Currency"
+msgstr "Devise"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "Currency rate unavailable."
+msgstr "Taux de change indisponible."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__custom_amount
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__custom_amount
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__option__custom
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund_dialog__option__custom
+msgid "Custom amount"
+msgstr "Montant personnalisé"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__custom_entered
+msgid "Custom amount before the deduction"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__custom_currency
+msgid "Custom currency"
+msgstr "Devise personnalisée"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__daily_run_at
+msgid "Daily Run At"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_list
+msgid "Date"
+msgstr "Date"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__day_start
+msgid "Day Start"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__deduction
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__deduction
+msgid "Deduction (%)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__delayed
+msgid "Delayed"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__delayed_reason
+msgid "Delayed Reason"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__depth
+msgid "Depth"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__derivation_index
+msgid "Derivation Index"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__refund_address
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_form
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_list
+msgid "Destination"
+msgstr "Destination"
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid "Disconnect"
+msgstr "Déconnecter"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_refund_wizard__display_name
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__odoo_target__done
+msgid "Done"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__double_spend_asked_at
+msgid "Double Spend Asked At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__double_spend_state
+msgid "Double-spend check"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__double_spend_detail
+msgid "Double-spend check detail"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__double_spend_submits
+msgid "Double-spend check submissions"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__odoo_target__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Enter destination to claim funds"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__odoo_target__error
+msgid "Error"
+msgstr "Erreur"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__exception
+msgid "Exception"
+msgstr "Exception"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__exchange_rate
+msgid "Exchange Rate"
+msgstr "Taux de change"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__expected_sats
+msgid "Expected (sats)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__expires_at
+msgid "Expiration Date"
+msgstr "Date d'expiration"
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__status__expired
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Expired"
+msgstr "Expiré"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__expiry_height
+msgid "Expiry Height"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.actions.act_window,name:payment_bsv.payment_bsv_export_action
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_export_view_form
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_list
+msgid "Export"
+msgstr "Exporter"
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_export
+msgid "Export Bitcoin SV payments"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_key.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__xpub
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__xpub_input
+msgid "Extended public key"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__families
+msgid "Families"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__family
+msgid "Family"
+msgstr "Famille"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__fetched_at
+msgid "Fetched At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__data
+msgid "File"
+msgstr "Fichier"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__filename
+msgid "Filename"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__final
+msgid "Final"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__fingerprint
+msgid "Fingerprint"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__first_listed_at
+msgid "First Listed At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__first_mined
+msgid "First Mined"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__addresses_preview
+msgid "First receive addresses"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__floor_tripped
+msgid "Floor Tripped"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_follower_ids
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_partner_ids
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__date_from
+msgid "From"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__full_at
+msgid "Full At"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_form
+msgid "General Information"
+msgstr "Informations générales"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__gone
+msgid "Gone"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__gone_seen_at
+msgid "Gone Seen At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__family__gorillapool
+msgid "GorillaPool"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__has_message
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__speed_policy__1
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_provider__bsv_speed_policy__1
+msgid "Has at least 1 confirmation"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__speed_policy__2
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_provider__bsv_speed_policy__2
+msgid "Has at least 2 confirmations"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__speed_policy__6
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_provider__bsv_speed_policy__6
+msgid "Has at least 6 confirmations"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__height
+msgid "Height"
+msgstr "Hauteur"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__hour_start
+msgid "Hour Start"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund_flow.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__bsv_refund_variant
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_dialog_view_form
+msgid "How much to refund?"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_refund_wizard__id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_transaction__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__message_needaction
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_refund__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__message_has_error
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__message_has_sms_error
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_refund__message_has_error
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_refund__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Impossible to fetch rate: %s"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__state__sent
+msgid "In Progress"
+msgstr "En cours"
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__status__invalid
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Invalid"
+msgstr "Invalide"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_key.py:0
+msgid "Invalid account key format."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Invalid currency"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Invoice Expired"
+msgstr "Facture expirée"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_transaction__bsv_invoice_id
+msgid "Invoice ID"
+msgstr "Numéro de facture"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Invoice Paid"
+msgstr "Facture payée"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid "Invoice expired with partial payments"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__invoice_expiration
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__bsv_invoice_expiration
+msgid "Invoice expires if the full amount has not been paid after … minutes"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid "Invoice has payments that failed to confirm on time"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid "Invoice was paid after expiration"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_is_follower
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__speed_policy__0
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_provider__bsv_speed_policy__0
+msgid "Is unconfirmed"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__issued_height
+msgid "Issued Height"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.pay_page
+msgid "Javascript is currently disabled in your browser."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__key_id
+msgid "Key"
+msgstr "Clé"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_key.py:0
+msgid "Key %(tail)s %(network)s"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_key.py:0
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_key_xpub_unique
+msgid "Key must be unique."
+msgstr "La clé doit être unique."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/wizards/payment_bsv_key_setup.py:0
+msgid "Key path"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__kind
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__kind
+msgid "Kind"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__large_txids
+msgid "Large Txids"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__last_check_at
+msgid "Last Check At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__last_cron_ok_at
+msgid "Last Cron Ok At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__last_error
+msgid "Last Error"
+msgstr "Dernière erreur"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__last_ok_at
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__last_ok_at
+msgid "Last Ok At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__last_ok_bananablocks
+msgid "Last Ok Bananablocks"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__last_ok_bitails
+msgid "Last Ok Bitails"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__last_ok_bsva
+msgid "Last Ok Bsva"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__last_reorg_at
+msgid "Last Reorg At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__last_run_at
+msgid "Last Run At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__write_uid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__write_date
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__is_live
+msgid "Live"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_chain__network__main
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_header__network__main
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__network__main
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_key__network__main
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__network__main
+msgid "Main"
+msgstr "Principal"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid "Manually confirmed by the user."
+msgstr "Confirmé manuellement par l'utilisateur."
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_form
+msgid "Mark as already paid"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_form
+msgid "Mark as awaiting payment"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_form
+msgid "Mark as invalid"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_form
+msgid "Mark as settled"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__exception__marked
+msgid "Marked"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__merkle_root
+msgid "Merkle Root"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_has_error
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_ids
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Method"
+msgstr "Mode"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__monitoring_ends_at
+msgid "Monitoring Date"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__network
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__network
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__network
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__network
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__network
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__network
+msgid "Network"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__status__new
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "New"
+msgstr "Nouveau"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__next_check_at
+msgid "Next Check At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__next_index
+msgid "Next address index"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__state__waiting_address
+msgid "No claim made yet"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "No claim made yet."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__held__none
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__family__none
+msgid "None"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__note_key
+msgid "Note Key"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_needaction_counter
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_has_error_counter
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__message_needaction_counter
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_refund__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__message_has_error_counter
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_refund__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__odoo_target
+msgid "Odoo Target"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__odoo_target_seq
+msgid "Odoo Target Seq"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__held
+msgid "On Hold"
+msgstr "En attente"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__on_time
+msgid "On Time"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.actions.act_window,name:payment_bsv.payment_bsv_invoice_action
+#: model:ir.ui.menu,name:payment_bsv.menu_payment_bsv_invoice
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_list
+msgid "On-Chain Payments"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "On-Chain payment for BSV has been removed."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.module.module,description:base.module_payment_bsv
+msgid ""
+"Once a wallet is set up, the module connects to:\n"
+"\n"
+"- Blockchain services, to find and check payments: WhatsOnChain, BananaBlocks and Bitails. They receive the payment addresses, the transaction IDs and the refund addresses customers enter.\n"
+"- The BSV Broadcaster of GorillaPool and of the BSV Association, for the double-spend check on the main network. It receives the payer's transaction.\n"
+"- Price sources, to convert the order amount: CoinGecko, and BananaBlocks if CoinGecko does not answer. The request carries only the currency code, no order or customer details.\n"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid "Once a wallet is set up, the module connects to:"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid ""
+"Once your payment has received {count} confirmations on the {chain} "
+"blockchain, your invoice will be settled."
+msgstr "Une fois que votre paiement aura reçu {count} confirmations sur la blockchain {chain}, votre facture sera réglée."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "Only administrators can execute this action."
+msgstr "Seuls les administrateurs peuvent exécuter cette action."
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__option
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__option
+msgid "Option"
+msgstr "Option"
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_refund_dialog__deduction
+msgid ""
+"Optional: Specify the percentage by which to reduce the refund, e.g. as "
+"processing charge or to compensate for the mining fee."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__options
+msgid "Options"
+msgstr "Options"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Order ID"
+msgstr "Numéro de commande"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__other_txids
+msgid "Other Txids"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__output_ids
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_form
+msgid "Outputs"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__option__overpaid
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund_dialog__option__overpaid
+msgid "Overpaid amount"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__overpaid_sats
+msgid "Overpaid before the deduction (sats)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__overpay_warning
+msgid "Overpay Warning"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__exception__paid_late
+msgid "Paid late"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__done_at
+msgid "Paid on"
+msgstr "Payé le"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__paid_output_ids
+msgid "Paid outputs"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__exception__paid_over
+msgid "Paid over"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__exception__paid_partial
+msgid "Paid partial"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Pay in wallet"
+msgstr "Payer dans le portefeuille"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__invoice_id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__invoice_id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__invoice_id
+#: model_terms:ir.ui.view,arch_db:payment_bsv.pay_page
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_form
+msgid "Payment"
+msgstr "Paiement"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__settled_at
+msgid "Payment Date"
+msgstr "Date de règlement"
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Payment Received"
+msgstr "Paiement reçu"
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_refund_wizard
+msgid "Payment Refund Wizard"
+msgstr "Assistant du remboursement de paiement"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_transaction__bsv_status
+msgid "Payment Status"
+msgstr "Statut du paiement"
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__monitoring_expiration
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__bsv_monitoring_expiration
+msgid ""
+"Payment invalid if transactions fails to confirm … minutes after invoice "
+"expiration"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid "Payments"
+msgstr "Paiements"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Payout payments have been marked as awaiting payment"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__odoo_target__pending
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_output__double_spend_state__pending
+msgid "Pending"
+msgstr "En attente"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Percentage must be a numeric value between 0 and 100"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/wizards/payment_bsv_key_setup.py:0
+msgid ""
+"Please check that your wallet is generating the same addresses as below."
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.pay_page
+msgid ""
+"Please enable Javascript and refresh this page for the best experience."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_key_next_index_positive
+msgid "Please enter a positive whole number."
+msgstr "Veuillez saisir un nom entier positif."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_key.py:0
+msgid "Please provide your extended public key"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid ""
+"Please send {amount}\n"
+"to the address below."
+msgstr "Veuillez envoyer {amount} à l'adresse ci-dessous."
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__policy_json
+msgid "Policy Json"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__policy_read_at
+msgid "Policy Read At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__pos_closed
+msgid "Pos Closed"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Powered by CoinGecko"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__prev_hash
+msgid "Prev Hash"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__kind__rate
+msgid "Price source"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid ""
+"Price sources, to convert the order amount: CoinGecko, and BananaBlocks if "
+"CoinGecko does not answer. The request carries only the currency code, no "
+"order or customer details."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__status__processing
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Processing"
+msgstr "En cours de traitement"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__provider_id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key_setup__provider_id
+msgid "Provider"
+msgstr "Fournisseur"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "Provider %s is not properly configured."
+msgstr "Le fournisseur %s n'est pas correctement configuré."
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__provider_ids
+msgid "Providers"
+msgstr "Fournisseurs"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__rate
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__rate
+msgid "Rate"
+msgstr "Taux"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__rate
+msgid "Rate (currency units per 1 BSV)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__rate_credit
+msgid "Rate Credit"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__rate_source
+msgid "Rate Source"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__rate_time
+msgid "Rate Time"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__rate_source
+msgid "Rate source"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__rate_time
+msgid "Rate time"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__rating_ids
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__raw_hex
+msgid "Raw Hex"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__raw_ok
+msgid "Raw Ok"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.module.module,summary:base.module_payment_bsv
+msgid "Receive payments directly to your wallet"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__received_sats
+msgid "Received (sats)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__reference
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__name
+msgid "Reference"
+msgstr "Référence"
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_refund
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__claim_id
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_form
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_dialog_view_form
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_form
+msgid "Refund"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Refund %s"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model,name:payment_bsv.model_payment_bsv_refund_dialog
+msgid "Refund a Bitcoin SV payment"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "Refund amount must be greater than 0"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_refund_open_claim_unique
+msgid "Refund in process"
+msgstr "Remboursement en cours"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid ""
+"Refund successfully created! The customer needs to enter their address and "
+"claim the refund."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__transaction_id
+msgid "Refund transaction"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Refund transaction ID"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__refunded_sats
+msgid "Refunded (sats)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__refunded_amount
+msgid "Refunded Amount"
+msgstr "Montant remboursé"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__refund_ids
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_form
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid "Refunds"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__refunds_checked_at
+msgid "Refunds Checked At"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid "Replace wallet"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__replaced_noted
+msgid "Replaced Noted"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Return to {shop}"
+msgstr "Retourner sur {shop}"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_has_sms_error
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_invoice_expected_sats_whole
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_invoice_received_sats_whole
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_invoice_settled_sats_whole
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_invoice_threshold_sats_whole
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_output_sats_whole
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_refund_output_sats_whole
+#: model:ir.model.constraint,message:payment_bsv.constraint_payment_bsv_refund_sats_due_whole
+msgid "Satoshi amounts are whole numbers and never negative."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__sats
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__sats
+msgid "Satoshis"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__sats_due
+msgid "Satoshis due"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__second_start
+msgid "Second Start"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+#: code:addons/payment_bsv/wizards/payment_bsv_key_setup.py:0
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid "Set up a wallet"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__status__settled
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Settled"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__settled_sats
+msgid "Settled (sats)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__claim_url
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_transaction__bsv_refund_link
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_form
+msgid "Share Link"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_output__double_spend_state__skipped
+msgid "Skipped"
+msgstr "Ignoré"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_rate__source
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_list
+msgid "Source"
+msgstr "Source"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__document_refs
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Source Document"
+msgstr "Document d'origine"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__state
+msgid "State"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__status
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__external_text
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__synced
+msgid "Synced"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_transaction.py:0
+msgid "Technical error. Please try again later."
+msgstr "Erreur technique. Veuillez réessayer ultérieurement."
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__is_test
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_chain__network__test
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_header__network__test
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__network__test
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_key__network__test
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__network__test
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Test"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid "Test Connection"
+msgstr "Test de connexion"
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid ""
+"The BSV Broadcaster of GorillaPool and of the BSV Association, for the "
+"double-spend check on the main network. It receives the payer's transaction."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_key.py:0
+msgid "The address counter is never lowered."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_output__families
+msgid ""
+"The chain data services that listed this transaction for the address, in any"
+" check."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "The crypto currency amount that was overpaid."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__option__current_rate
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund_dialog__option__current_rate
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_provider__bsv_refund_variant__current_rate
+msgid "The crypto currency price, at the current rate."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__option__rate_then
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund_dialog__option__rate_then
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_provider__bsv_refund_variant__rate_then
+msgid "The crypto currency price, at the rate the invoice got paid."
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid ""
+"The current wallet will be replaced once you finish the setup of the new "
+"wallet. If you cancel the setup, the current wallet will stay active."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_transaction__bsv_refund_link
+msgid "The customer needs to enter their address and claim the refund."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__reference
+msgid "The internal reference of the transaction"
+msgstr "La référence interne de la transaction"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__option__fiat
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund_dialog__option__fiat
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_provider__bsv_refund_variant__fiat
+msgid "The invoice currency, at the rate when the refund will be sent."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "The invoice hasn't been paid in full."
+msgstr "La facture n'a pas été entièrement payée."
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_chain__tips_json
+msgid "The last tip each family reported."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_output__replaced_noted
+msgid ""
+"The line saying that this transaction was replaced is on the payment record."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "The overpaid amount has not settled yet"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_refund__overpaid_sats
+msgid "The overpaid amount this claim was created for, before the deduction."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "The payment check is not running."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "The percentage tolerance must be between 0 and 100."
+msgstr "Le pourcentage de tolérance doit être compris entre 0 et 100."
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__refunded_sats
+msgid "The received satoshis that the done refunds cover."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_refund__covered_sats
+msgid ""
+"The received satoshis this refund covers. A refund that Odoo does not book "
+"counts them before any deduction, a booked one by its own amount after the "
+"deduction."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid ""
+"The specified amount with the specified currency, at the rate when the "
+"refund will be sent."
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid ""
+"The store won't be able to receive BSV onchain payments until a new wallet "
+"is set up."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_provider__code
+msgid "The technical code of this payment provider."
+msgstr "Le code technique de ce fournisseur de paiement."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid "The transaction %s has been replaced."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "The value must be between %s and %s"
+msgstr "La valeur doit être comprise entre %s et %s"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid "The wallet key is for the other network."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "There are no settled payments to refund"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_key.py:0
+msgid "These fields cannot be modified: %(fields)s"
+msgstr "Ces champs ne peuvent pas être modifiés : %(fields)s"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_buttons.py:0
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+#: code:addons/payment_bsv/wizards/payment_bsv_key_setup.py:0
+msgid "This action isn't available for this document."
+msgstr "Cette action n'est pas disponible pour ce document."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid "This address is already used for another payout"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "This invoice will expire in"
+msgstr "Cette facture expirera dans"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_dialog_view_form
+msgid "This is an overpayment of the initial amount."
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_key_setup_view_form
+msgid ""
+"This key, also called \"xpub\", is used to generate individual destination "
+"addresses for your invoices."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__threshold_sats
+msgid "Threshold (sats)"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_header__time
+msgid "Time"
+msgstr "Temps"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__tips_json
+msgid "Tips Json"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_export__date_to
+msgid "To"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__tolerance
+msgid "Tolerance"
+msgstr "Tolérance"
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_output__double_spend_state__too_large
+msgid "Too large"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__fiat_amount
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__fiat_amount
+msgid "Total Fiat"
+msgstr "Total en monnaie fiduciaire"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__expected_bsv
+msgid "Total Price"
+msgstr "Prix total"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__transaction_id
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__txid
+msgid "Transaction"
+msgstr "Transaction"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__txid_link
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Transaction ID"
+msgstr "ID de transaction"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__speed_policy
+msgid "Transaction Speed"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__other_txids
+msgid ""
+"Transactions listed for the address that pay nothing to it (spends of its "
+"money). They are not fetched again."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__unfetched_txids
+msgid ""
+"Transactions that were listed for the address but could not be fetched yet, "
+"with the time and block height of the first listing, as JSON."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__txid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_raw_cache__txid
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__txid
+msgid "Txid"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_output__double_spend_state__unavailable
+msgid "Unavailable"
+msgstr "Non disponible"
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_refund__kind__unbooked
+msgid "Unbooked"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__unfetched_families
+msgid "Unfetched Families"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__unfetched_txids
+msgid "Unfetched Txids"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__unusual
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_invoice_view_search
+msgid "Unusual"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__used_in_hour
+msgid "Used In Hour"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__used_in_second
+msgid "Used In Second"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__used_in_window
+msgid "Used In Window"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__used_today
+msgid "Used Today"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "View Details"
+msgstr "Voir les détails"
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__vout
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_output__vout
+msgid "Vout"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_chain__wake_claimed_at
+msgid "Wake Claimed At"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_provider__bsv_key_id
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_key_setup_view_form
+msgid "Wallet"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/wizards/payment_bsv_key_setup.py:0
+msgid "Wallet settings for BSV have been updated."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__watching
+msgid "Watching"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_service__family__bsva
+msgid "WhatsOnChain / BSV Association"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_service__window_start
+msgid "Window Start"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid ""
+"You are not allowed to create '%(document_kind)s' (%(document_model)s) "
+"records."
+msgstr "Vous n'êtes pas autorisé à créer des enregistrements '%(document_kind)s' (%(document_model)s)."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_invoice.py:0
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid ""
+"You are not allowed to modify '%(document_kind)s' (%(document_model)s) "
+"records."
+msgstr "Vous n'êtes pas autorisé à modifier les enregistrements '%(document_kind)s' (%(document_model)s)."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_channels.py:0
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+#: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__held__pos_closed
+msgid "You cannot edit a payment for a posted order."
+msgstr ""
+"Vous ne pouvez pas modifier un paiement pour une commande enregistrée."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid ""
+"You cannot set the provider to live mode until a main network wallet key is "
+"set up."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_provider.py:0
+msgid ""
+"You cannot set the provider to test mode while it uses a main network wallet"
+" key."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid ""
+"Your claim request of %(amount)s to %(address)s has been submitted and is "
+"awaiting approval"
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_refund.py:0
+msgid ""
+"Your claim request of %(amount)s to %(address)s has been submitted and is "
+"awaiting payment"
+msgstr ""
+
+#. module: payment_bsv
+#: model_terms:payment.provider,auth_msg:payment_bsv.payment_provider_bsv
+msgid "Your payment has been authorized."
+msgstr "Votre paiement a été autorisé."
+
+#. module: payment_bsv
+#: model_terms:payment.provider,cancel_msg:payment_bsv.payment_provider_bsv
+msgid "Your payment has been cancelled."
+msgstr "Votre paiement a été annulé."
+
+#. module: payment_bsv
+#: model_terms:payment.provider,pending_msg:payment_bsv.payment_provider_bsv
+msgid "Your payment has been processed but is waiting for approval."
+msgstr "Votre paiement a été traité mais est en attente d’approbation."
+
+#. module: payment_bsv
+#: model_terms:payment.provider,done_msg:payment_bsv.payment_provider_bsv
+msgid "Your payment has been processed."
+msgstr "Votre paiement a été traité."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid "Your payment has been received and is now processing."
+msgstr "Votre paiement a été reçu et est en cours de traitement"
+

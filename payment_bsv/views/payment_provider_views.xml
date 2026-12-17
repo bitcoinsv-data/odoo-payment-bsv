@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">Bitcoin SV Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group name="bsv_credentials" colspan="2" invisible="code != 'bsv'">
+                    <field name="bsv_key_id" options="{'no_create': True, 'no_open': True}" readonly="1"/>
+                    <field name="bsv_connection_status" invisible="not bsv_connection_status"/>
+                    <div name="bsv_wallet_buttons" colspan="2">
+                        <button name="action_bsv_set_up_key" type="object" string="Set up a wallet"
+                                class="btn-primary" groups="base.group_system"
+                                invisible="bsv_key_id"/>
+                        <button name="action_bsv_set_up_key" type="object" string="Replace wallet"
+                                class="btn-secondary" groups="base.group_system"
+                                confirm="The current wallet will be replaced once you finish the setup of the new wallet. If you cancel the setup, the current wallet will stay active."
+                                invisible="not bsv_key_id"/>
+                        <button name="action_bsv_disconnect" type="object" string="Disconnect"
+                                class="btn-secondary ms-2" groups="base.group_system"
+                                confirm="The store won't be able to receive BSV onchain payments until a new wallet is set up."
+                                invisible="not bsv_key_id"/>
+                        <button name="action_bsv_test_connection" type="object" string="Test Connection"
+                                class="btn-secondary ms-2" groups="base.group_system"
+                                invisible="not bsv_key_id"/>
+                    </div>
+                    <div name="bsv_privacy_note" class="text-muted" colspan="2">
+                        <p class="mb-1">Once a wallet is set up, the module connects to:</p>
+                        <ul class="mb-0">
+                            <li>Blockchain services, to find and check payments: WhatsOnChain, BananaBlocks and Bitails. They receive the payment addresses, the transaction IDs and the refund addresses customers enter.</li>
+                            <li>The BSV Broadcaster of GorillaPool and of the BSV Association, for the double-spend check on the main network. It receives the payer's transaction.</li>
+                            <li>Price sources, to convert the order amount: CoinGecko, and BananaBlocks if CoinGecko does not answer. The request carries only the currency code, no order or customer details.</li>
+                        </ul>
+                    </div>
+                </group>
+                <group name="bsv_invoice" string="Payments" colspan="2" invisible="code != 'bsv'">
+                    <field name="bsv_speed_policy"/>
+                    <div class="alert alert-warning" role="alert" colspan="2"
+                         invisible="bsv_speed_policy != '0'">
+                        Choosing to accept an unconfirmed invoice can lead to double-spending and is strongly discouraged.
+                    </div>
+                    <field name="bsv_invoice_expiration"/>
+                    <field name="bsv_monitoring_expiration"/>
+                    <field name="bsv_payment_tolerance"/>
+                </group>
+                <group name="bsv_refunds" string="Refunds" colspan="2" invisible="code != 'bsv'">
+                    <label for="bsv_refund_variant" colspan="2"/>
+                    <field name="bsv_refund_variant" nolabel="1" colspan="2"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+</odoo>
