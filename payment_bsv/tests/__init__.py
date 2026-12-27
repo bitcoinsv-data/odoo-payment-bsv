@@ -6,6 +6,7 @@ from . import test_rates
 from . import test_detection
 from . import test_services
 from . import test_lifecycle_flows
+from . import test_watch_and_notes
 from . import test_handout
 from . import test_admin
 from . import test_security

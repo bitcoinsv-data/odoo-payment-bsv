@@ -1,6 +1,6 @@
 {
     "name": "Bitcoin SV (BSV) Payments",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting/Payment Providers",
     "sequence": 350,
     "summary": "Receive payments directly to your wallet",

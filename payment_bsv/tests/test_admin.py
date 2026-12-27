@@ -330,7 +330,7 @@ class TestMarkAsConfirmed(AdminCase):
 @tagged("post_install", "-at_install", "payment_bsv")
 class TestListAndSearch(AdminCase):
 
-    def test_unusual_means_invalid_or_any_exception(self):
+    def test_unusual_means_that_a_payment_may_need_the_merchant(self):
         def payment(**values):
             invoice = self.make_payment()
             invoice.write(values)
@@ -342,6 +342,8 @@ class TestListAndSearch(AdminCase):
             "over": payment(exception="paid_over"),
             "late": payment(exception="paid_late"),
             "marked": payment(exception="marked", status="settled"),
+            "held": payment(held="pos_closed", status="settled"),
+            "more money": payment(noted_txids="ab" * 32, status="settled"),
         }
         claimed = payment(status="settled")
         self.env["payment.bsv.refund"].create({
@@ -349,7 +351,6 @@ class TestListAndSearch(AdminCase):
         plain = {
             "new": payment(),
             "settled": payment(status="settled"),
-            "held": payment(held="pos_closed", status="settled"),
             "open claim": claimed,
         }
         done = payment(status="settled")

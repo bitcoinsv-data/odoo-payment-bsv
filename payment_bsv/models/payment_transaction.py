@@ -9,7 +9,7 @@ import psycopg2.errors
 
 from odoo import api, fields, models
 from odoo.addons.payment import utils as payment_utils
-from odoo.exceptions import ConcurrencyError, ValidationError
+from odoo.exceptions import ConcurrencyError, UserError, ValidationError
 from odoo.tools.translate import LazyTranslate
 
 from ..bsv_core import amounts as core_amounts
@@ -87,6 +87,16 @@ class PaymentTransaction(models.Model):
         pos_order = self.pos_order_id if "pos_order_id" in self._fields else empty
         return sale_orders, invoices, pos_order
 
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_bsv_address_in_use(self):
+        """The payment record goes with its transaction, and nobody would see the money that
+        reaches its address."""
+        invoices = self.env["payment.bsv.invoice"].sudo().search([("transaction_id", "in", self.ids)])
+        if invoices.filtered(lambda i: i.watching or i.received_sats or i.output_ids or i.large_txids):
+            raise UserError(self.env._(
+                "You cannot delete this transaction, as its Bitcoin SV address has received a "
+                "payment or is still monitored for payments."))
+
     # === ADDRESS HAND-OUT === #
 
     def _get_specific_rendering_values(self, processing_values):
@@ -159,8 +169,8 @@ class PaymentTransaction(models.Model):
             "odoo_target": "draft",
             "next_check_at": now,
         })
-        # The scheduled check is triggered one minute before expiry, at expiry and at the end of
-        # monitoring, the moments the payment is due. A cron worker runs it at its next wake.
+        # The scheduled check is triggered one minute before expiry, 10 seconds after it and at the
+        # end of monitoring, the moments the payment is due. A cron worker runs it at its next wake.
         self.env.ref("payment_bsv.ir_cron_bsv_check").sudo()._trigger(
             at=lifecycle.expiry_checks(expires_at) + [monitoring_ends_at])
         # The redirect to the payment page. The routes take the transaction id,

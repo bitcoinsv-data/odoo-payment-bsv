@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: payment_bsv 20.0.1.0.0\n"
+"Project-Id-Version: payment_bsv 20.0.1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-08 00:00+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
@@ -34,6 +34,21 @@ msgstr ""
 #. odoo-python
 #: code:addons/payment_bsv/models/payment_bsv_refund.py:0
 msgid "A Bitcoin SV amount has at most 8 decimals."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_output__noted
+msgid ""
+"A note already reported this money, or it had arrived before the merchant "
+"made a decision."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid ""
+"A payment of %(amount)s was detected. Transaction ID: %(txid)s. Total paid: "
+"%(total)s."
 msgstr ""
 
 #. module: payment_bsv
@@ -93,6 +108,20 @@ msgstr ""
 #: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__address
 msgid "Address"
 msgstr "Endereço"
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid ""
+"Address %s has more than 50 payments, only the first 50 will be counted."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid ""
+"Address %s has too many transactions. Please check the payment manually."
+msgstr ""
 
 #. module: payment_bsv
 #: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_key__confirmed
@@ -160,10 +189,16 @@ msgid ""
 "An invoice is only valid for {minutes} minutes.\n"
 "\n"
 "This invoice expired with partial payment. Please contact us, so that we can fulfill your order."
-msgstr ""
-"Uma fatura é válida apenas por {minutes} minutos. Esta fatura expirou com "
-"pagamento parcial. Por favor, entre em contato conosco para que possamos "
-"concluir o seu pedido."
+msgstr "Uma fatura é válida apenas por {minutes} minutos. Esta fatura expirou com pagamento parcial. Por favor, contacte-nos para podermos concluir a sua encomenda."
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid ""
+"An invoice is only valid for {minutes} minutes.\n"
+"\n"
+"This invoice was paid after expiration. Please contact us, so that we can fulfill your order."
+msgstr "Uma fatura é válida apenas por {minutes} minutos. Esta fatura foi paga após o vencimento. Por favor, contacte-nos para podermos concluir a sua encomenda."
 
 #. module: payment_bsv
 #: model_terms:ir.ui.view,arch_db:payment_bsv.payment_bsv_refund_view_form
@@ -1195,6 +1230,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__late_from
+msgid "Late From"
+msgstr ""
+
+#. module: payment_bsv
 #: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__is_live
 msgid "Live"
 msgstr ""
@@ -1321,6 +1361,16 @@ msgid "Note Key"
 msgstr ""
 
 #. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_output__noted
+msgid "Noted"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__noted_txids
+msgid "Noted Txids"
+msgstr ""
+
+#. module: payment_bsv
 #: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__message_needaction_counter
 #: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund__message_needaction_counter
 msgid "Number of Actions"
@@ -1378,6 +1428,11 @@ msgid "On-Chain payment for BSV has been removed."
 msgstr ""
 
 #. module: payment_bsv
+#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
+msgid "Once a wallet is set up, the module connects to:"
+msgstr ""
+
+#. module: payment_bsv
 #: model:ir.module.module,description:base.module_payment_bsv
 msgid ""
 "Once a wallet is set up, the module connects to:\n"
@@ -1385,11 +1440,6 @@ msgid ""
 "- Blockchain services, to find and check payments: WhatsOnChain, BananaBlocks and Bitails. They receive the payment addresses, the transaction IDs and the refund addresses customers enter.\n"
 "- The BSV Broadcaster of GorillaPool and of the BSV Association, for the double-spend check on the main network. It receives the payer's transaction.\n"
 "- Price sources, to convert the order amount: CoinGecko, and BananaBlocks if CoinGecko does not answer. The request carries only the currency code, no order or customer details.\n"
-msgstr ""
-
-#. module: payment_bsv
-#: model_terms:ir.ui.view,arch_db:payment_bsv.payment_provider_form
-msgid "Once a wallet is set up, the module connects to:"
 msgstr ""
 
 #. module: payment_bsv
@@ -1455,6 +1505,11 @@ msgstr ""
 #. module: payment_bsv
 #: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_refund_dialog__overpay_warning
 msgid "Overpay Warning"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__overtime_from
+msgid "Overtime From"
 msgstr ""
 
 #. module: payment_bsv
@@ -2033,6 +2088,12 @@ msgstr ""
 
 #. module: payment_bsv
 #. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid "The payment was received, but Odoo could not record it."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
 #: code:addons/payment_bsv/models/payment_provider.py:0
 msgid "The percentage tolerance must be between 0 and 100."
 msgstr ""
@@ -2068,6 +2129,34 @@ msgstr ""
 #. module: payment_bsv
 #: model:ir.model.fields,help:payment_bsv.field_payment_provider__code
 msgid "The technical code of this payment provider."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__late_from
+msgid ""
+"The time of the first answer of a data service after expiry. A payment first"
+" listed after this time is late, unless it was in a block before expiry."
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__overtime_from
+msgid ""
+"The time of the first answer of a data service after the monitoring period."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid ""
+"The transaction %(txid)s of %(amount)s has been confirmed. Total paid: "
+"%(total)s."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_notify.py:0
+msgid ""
+"The transaction %s could not be verified. Please check the payment manually."
 msgstr ""
 
 #. module: payment_bsv
@@ -2113,6 +2202,14 @@ msgstr "Esta ação não está disponível para este documento."
 #: code:addons/payment_bsv/models/payment_bsv_refund.py:0
 msgid "This address is already used for another payout"
 msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
+#: code:addons/payment_bsv/models/payment_bsv_page.py:0
+msgid ""
+"This invoice has payments that failed to confirm on time. Please contact us,"
+" so that we can fulfill your order."
+msgstr "Esta fatura tem pagamentos que falharam ao confirmar no prazo. Por favor, contacte-nos para podermos concluir a sua encomenda."
 
 #. module: payment_bsv
 #. odoo-python
@@ -2194,6 +2291,11 @@ msgstr ""
 #. module: payment_bsv
 #: model:ir.model.fields,field_description:payment_bsv.field_payment_bsv_invoice__speed_policy
 msgid "Transaction Speed"
+msgstr ""
+
+#. module: payment_bsv
+#: model:ir.model.fields,help:payment_bsv.field_payment_bsv_invoice__noted_txids
+msgid "Transactions and problems that already have a note."
 msgstr ""
 
 #. module: payment_bsv
@@ -2326,6 +2428,14 @@ msgstr "Você não tem permissão para modificar registros de '%(document_kind)s
 
 #. module: payment_bsv
 #. odoo-python
+#: code:addons/payment_bsv/models/payment_transaction.py:0
+msgid ""
+"You cannot delete this transaction, as its Bitcoin SV address has received a"
+" payment or is still monitored for payments."
+msgstr ""
+
+#. module: payment_bsv
+#. odoo-python
 #: code:addons/payment_bsv/models/payment_bsv_channels.py:0
 #: code:addons/payment_bsv/models/payment_bsv_notify.py:0
 #: model:ir.model.fields.selection,name:payment_bsv.selection__payment_bsv_invoice__held__pos_closed
@@ -2390,4 +2500,3 @@ msgstr "O seu pagamento foi processado."
 #: code:addons/payment_bsv/models/payment_bsv_page.py:0
 msgid "Your payment has been received and is now processing."
 msgstr "O seu pagamento foi recebido e está agora a ser processado."
-

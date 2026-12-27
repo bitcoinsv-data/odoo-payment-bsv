@@ -148,11 +148,13 @@ class TestStatusRows(FlowCase):
         self.assertEqual((invoice.status, invoice.odoo_target), ("processing", "pending"))
         self.assertTrue(invoice.output_ids.on_time)
 
-    def test_a_new_payment_checked_in_the_last_minute_expires_at_the_run_at_expiry(self):
+    def test_a_new_payment_checked_in_the_last_minute_expires_ten_seconds_after_expiry(self):
         invoice = self.make_payment()
         self.run_check(14 * 60 + 20)
-        self.assertEqual(invoice.next_check_at, invoice.expires_at)
+        self.assertEqual(invoice.next_check_at, invoice.expires_at + timedelta(seconds=10))
         self.run_check(40)
+        self.assertEqual((invoice.status, invoice.odoo_target), ("new", "draft"))
+        self.run_check(10)
         self.assertEqual((invoice.status, invoice.odoo_target), ("expired", "cancel"))
 
     def test_expired_with_partial_payment_writes_one_note_and_cancels(self):
@@ -222,7 +224,7 @@ class TestStatusRows(FlowCase):
         self.assertEqual((invoice.status, invoice.exception, invoice.odoo_target),
                          ("settled", "marked", "done"))
 
-    def test_an_on_time_output_counted_after_expiry_leaves_the_payment_expired_and_paid_late(self):
+    def test_a_payment_does_not_expire_while_no_data_service_answers(self):
         invoice = self.make_payment(speed="2")
         self.pay(invoice.address, 100000, confirmed=True)
         self.mc.fail("bsva", "timeout", only="addresses/history")
@@ -230,24 +232,19 @@ class TestStatusRows(FlowCase):
         self.run_check(60)
         self.assertEqual(invoice.expiry_height, self.mc.main.tip.height)
         self.run_check(16 * 60)
-        self.assertEqual((invoice.status, invoice.odoo_target), ("expired", "cancel"))
-        self.process()
-        self.assertEqual(self.state(invoice), "cancel")
+        self.assertEqual((invoice.status, invoice.odoo_target, invoice.delayed), ("new", "draft", True))
         self.mc.heal()
         self.run_check(60)
         output = invoice.output_ids
         self.assertTrue(output.first_mined)
         self.assertTrue(output.on_time)
-        # Only a New payment moves to Processing.
         self.assertEqual((invoice.status, invoice.exception, invoice.odoo_target),
-                         ("expired", "paid_late", "cancel"))
-        self.process()
-        self.assertEqual(self.state(invoice), "cancel")
+                         ("processing", "none", "pending"))
         self.mc.main.mine()
         self.run_check(60)
-        self.assertEqual((invoice.status, invoice.exception), ("expired", "paid_late"))
+        self.assertEqual((invoice.status, invoice.exception), ("settled", "none"))
         self.process()
-        self.assertEqual(self.state(invoice), "cancel")
+        self.assertEqual(self.state(invoice), "done")
 
     def test_overpayment_before_settlement_is_done_with_the_overpayment_message(self):
         invoice = self.make_payment()
@@ -265,7 +262,7 @@ class TestStatusRows(FlowCase):
         self.run_check(60)
         self.assertEqual(invoice.odoo_target, "done")
 
-    def test_more_money_after_done_only_raises_the_received_total(self):
+    def test_more_money_after_done_raises_the_received_total_and_gets_one_note(self):
         invoice = self.make_payment()
         self.pay(invoice.address, 100000, confirmed=True)
         self.run_check()
@@ -280,8 +277,8 @@ class TestStatusRows(FlowCase):
         self.assertEqual(invoice.odoo_target_seq, 1)
         self.process()
         self.assertEqual(self.state(invoice), "done")
-        self.assertFalse(self.merchant_alerts(invoice))
-        self.assertFalse(invoice.unusual)
+        self.assertEqual(len(self.merchant_alerts(invoice)), 1)
+        self.assertTrue(invoice.unusual)
 
     def test_a_payment_for_a_cancelled_invoice_is_done_like_any_settled_payment(self):
         customer_invoice = self.make_customer_invoice()
@@ -341,9 +338,10 @@ class TestStatusRows(FlowCase):
         self.assertEqual((invoice.status, invoice.odoo_target, invoice.odoo_target_seq), ("new", "pending", 1))
         self.process()
         self.assertEqual(self.state(invoice), "pending")
-        # At the end of the invoice time it expires, with the transaction cancelled.
+        # A transaction that was there in time is waited for: a data service can lose it for a while.
         self.run_check(16 * 60)
-        self.assertEqual((invoice.status, invoice.odoo_target), ("expired", "cancel"))
+        self.assertEqual((invoice.status, invoice.odoo_target, invoice.delayed), ("new", "pending", True))
+        # At the end of the monitoring time the payment expires, with the transaction cancelled.
         self.run_check((15 + 1440) * 60)
         self.assertEqual((invoice.status, invoice.odoo_target), ("expired", "cancel"))
 
@@ -752,7 +750,7 @@ class TestAlertsAndEmails(FlowCase):
         bodies = customer_invoice.message_ids.mapped("body")
         self.assertTrue(any(text in body for body in bodies))
 
-    def test_the_note_is_written_only_when_the_status_or_the_exception_changes(self):
+    def test_a_note_is_written_when_the_status_or_the_exception_changes_and_for_more_money(self):
         invoice = self.make_payment()
         self.pay(invoice.address, 100000)
         self.run_check()
@@ -760,15 +758,18 @@ class TestAlertsAndEmails(FlowCase):
         self.run_check(60)
         self.assertEqual(len(self.merchant_alerts(invoice)), 1)
         self.assertEqual(invoice.note_key, "processing/none")
-        # Settled has no message, and more money or a mined output is no change.
+        # Settled has no message. More money after it gets one note, and none when it is mined.
         self.mc.main.mine()
         self.run_check(60)
         self.assertEqual((invoice.status, invoice.exception), ("settled", "none"))
         self.assertEqual(invoice.note_key, "settled/none")
         self.pay(invoice.address, 10000)
-        self.run_check(60)
-        self.assertEqual(len(self.merchant_alerts(invoice)), 1)
+        self.run_check(600)
+        self.assertEqual(len(self.merchant_alerts(invoice)), 2)
         self.assertEqual(invoice.note_key, "settled/none")
+        self.mc.main.mine()
+        self.run_check(600)
+        self.assertEqual(len(self.merchant_alerts(invoice)), 2)
 
     def test_no_customer_email_goes_out_for_a_short_or_late_payment(self):
         for amount, wait in ((40000, 16 * 60), (100000, 16 * 60)):

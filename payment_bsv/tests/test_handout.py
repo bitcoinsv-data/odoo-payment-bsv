@@ -104,13 +104,13 @@ class TestHandoutRecord(HandoutCase):
         self.assertEqual(invoice.rate_source, "bananablocks")
         self.assertEqual(Decimal(invoice.rate), Decimal("54.30"))
 
-    def test_the_cron_gets_a_trigger_before_expiry_at_expiry_and_at_monitoring_end(self):
+    def test_the_cron_gets_a_trigger_before_and_after_expiry_and_at_monitoring_end(self):
         cron = self.env.ref("payment_bsv.ir_cron_bsv_check")
         before = set(self.env["ir.cron.trigger"].search([("cron_id", "=", cron.id)]).mapped("call_at"))
         _tx, invoice = self.handed_out()
         after = set(self.env["ir.cron.trigger"].search([("cron_id", "=", cron.id)]).mapped("call_at"))
         self.assertEqual(after - before, {
-            invoice.expires_at - timedelta(seconds=60), invoice.expires_at,
+            invoice.expires_at - timedelta(seconds=60), invoice.expires_at + timedelta(seconds=10),
             invoice.monitoring_ends_at})
 
     def test_the_redirect_values_carry_the_transaction_id_and_a_token_built_with_env(self):

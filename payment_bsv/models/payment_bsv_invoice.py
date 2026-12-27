@@ -76,6 +76,13 @@ class PaymentBsvInvoice(models.Model):
     monitoring_ends_at = fields.Datetime(string="Monitoring Date", readonly=True)
     issued_height = fields.Integer(readonly=True)
     expiry_height = fields.Integer(readonly=True)
+    late_from = fields.Datetime(
+        help="The time of the first answer of a data service after expiry. A payment first listed "
+             "after this time is late, unless it was in a block before expiry.",
+        readonly=True)
+    overtime_from = fields.Datetime(
+        help="The time of the first answer of a data service after the monitoring period.",
+        readonly=True)
     status = fields.Selection(
         [
             ("new", "New"),
@@ -146,6 +153,10 @@ class PaymentBsvInvoice(models.Model):
     unfetched_families = fields.Text(readonly=True)
     unusual = fields.Boolean(compute="_compute_unusual", store=True, index=True)
     note_key = fields.Char(readonly=True)
+    noted_txids = fields.Text(
+        help="Transactions and problems that already have a note.",
+        readonly=True,
+    )
     output_ids = fields.One2many("payment.bsv.output", "invoice_id", string="Outputs", readonly=True)
     refund_ids = fields.One2many("payment.bsv.refund", "invoice_id", string="Refunds", readonly=True)
 
@@ -181,17 +192,21 @@ class PaymentBsvInvoice(models.Model):
         for invoice in self:
             invoice.rate_credit = CREDIT_TEXT.get(invoice.rate_source, False)
 
-    @api.depends("status", "exception")
+    @api.depends("status", "exception", "held", "noted_txids")
     def _compute_unusual(self):
-        """Invalid, or any exception: the Unusual filter."""
+        """The Unusual filter: Invalid, any exception, a payment Odoo cannot register, or a
+        transaction that got a note of its own."""
         for invoice in self:
-            invoice.unusual = bool(invoice.status == "invalid" or invoice.exception != "none")
+            invoice.unusual = bool(
+                invoice.status == "invalid" or invoice.exception != "none"
+                or invoice.held != "none" or invoice.noted_txids)
 
     def _bsv_record(self, target_seq):
         """Queue the transaction for processing (`_record`, then the caller commits)."""
         self.ensure_one()
         tx = self.transaction_id
-        tx._record({"reference": tx.reference, "bsv_seq": target_seq})
+        tx._record({
+            "reference": tx.reference, "bsv_seq": target_seq, "bsv_target": self.odoo_target})
 
     def _bsv_returned(self, status, held, received):
         """Whether done refunds returned all that a held payment received, never accepted."""
@@ -258,6 +273,8 @@ class PaymentBsvInvoice(models.Model):
                 counted.write({"counted_at_settlement": True})
                 (invoice.output_ids - counted).filtered("counted_at_settlement").write(
                     {"counted_at_settlement": False})
+            if decision:
+                invoice._bsv_mark_noted()
             invoice._bsv_record(values["odoo_target_seq"])
             if notify:
                 try:

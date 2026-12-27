@@ -1,6 +1,6 @@
 # payment_bsv: Bitcoin SV payments for Odoo
 
-Version 20.0.1.0.0, by BSV Data. Licence LGPL-3.
+Version 20.0.1.0.1, by BSV Data. Licence LGPL-3.
 
 ## What it is
 
@@ -15,14 +15,19 @@ Version 20.0.1.0.0, by BSV Data. Licence LGPL-3.
 ## Requirements
 
 - Odoo 20.0 with the Invoicing app (`account_payment`). Website, Sales and Point of Sale are used when they are installed.
-- Odoo cron workers must run: the scheduled check finds the payments. An open payment page shows the stored status. While the payment is watched, the page makes it due for the scheduled check at once and wakes the check, at most once every 10 seconds for each network, and shows what it found at the next status update. The page never runs the check itself. A payment is timed when the scheduled check reads the address history that first lists it. The check also looks at a New payment one minute before expiry and at expiry, when a cron worker next wakes, about once a minute. So a payment made in the last minute before expiry while the payment page is closed or hidden, or while cron workers stay busy, can turn into Expired, Paid late. The module does not work on Odoo Online, where third-party modules with Python files cannot run.
+- Odoo cron workers must run: the scheduled check finds the payments. An open payment page shows the stored status. While the payment is monitored, the page makes it due for the scheduled check at once and wakes the check, at most once every 10 seconds for each network, and shows what it found at the next status update. The page never runs the check itself. A payment is timed when the scheduled check reads the address history that first lists it. The scheduled check also looks at a New payment one minute before expiry and 10 seconds after it. It runs the next time a cron worker wakes up, about once a minute. A payment that is detected in the first answer of a blockchain explorer after expiry is on time. The module does not know when a payment was sent, so this also applies when the scheduled check did not run for some time. While no blockchain explorer answers, a New payment does not expire. The module does not work on Odoo Online, where third-party modules with Python files cannot run.
 - The Python package `qrcode`, which comes with Odoo 20.
 - A wallet that shows an extended public key: an `xpub` for the main network, a `tpub` for the test network.
 
 ## Install
 
-1. Copy the `payment_bsv` folder into your Odoo addons path, or unzip the release zip `payment_bsv-20.0.1.0.0.zip` into your Odoo addons path.
-2. Restart Odoo, update the apps list and install "Bitcoin SV (BSV) Payments".
+1. Copy the `payment_bsv` folder into your Odoo addons path, or unzip the release zip `payment_bsv-20.0.1.0.1.zip` into your Odoo addons path.
+2. Restart Odoo, go to Apps and update the apps list. Select Extra in the filters and install "Bitcoin SV (BSV) Payments".
+
+## Update
+
+1. Replace the `payment_bsv` folder in your Odoo addons path with the new version.
+2. Restart Odoo and go to Apps. Select Extra in the filters, search for "Bitcoin SV (BSV) Payments", open the menu (three dots) of its card and select Upgrade. The wallet, the settings and the existing payments are kept.
 
 ## Setup
 
@@ -62,23 +67,37 @@ The first four values in force when an address is handed out are copied onto the
 | New, Paid partial | Some money arrived, less than the price. The page asks for the rest. If the rest arrives before expiry, the payment moves on to Processing by itself. | Draft |
 | Processing | Enough money was seen. Waiting for the chosen confirmations. | Pending |
 | Processing, Paid over | As Processing, and more than the price was sent. | Pending |
-| Settled | The settle condition is met. More money that arrives later is added to Received and is returned from the Refund button with Custom amount. | Done |
+| Settled | The settlement conditions are met. A payment that arrives later is added to Received and adds a note. Refund it from the Refund button with Custom amount. | Done |
 | Settled, Paid over | Settled with more money than expected. Odoo books the order amount, the transaction is Done, and the transaction shows "Bitcoin SV: This is an overpayment of the initial amount." The extra money is returned from the Refund button. | Done |
 | Settled, point of sale order posted | Odoo refuses payments on a posted or invoiced point of sale order. The transaction stays Pending with the message "You cannot edit a payment for a posted order." Refund it from the Refund button. | Pending |
 | Expired | Nothing counted before expiry. | Cancelled |
 | Expired, Paid partial | Part of the price arrived before expiry. The transaction shows "Bitcoin SV: Invoice expired with partial payments". Refund it from the Refund button. | Cancelled |
-| Expired, Paid late | The full amount arrived after expiry. The transaction shows "Bitcoin SV: Invoice was paid after expiration". It waits for your decision with Mark as settled. | Cancelled |
-| Invalid | The payment did not confirm in the monitoring period. | Error |
+| Expired, Paid late | The full amount was detected after expiry. The transaction shows "Bitcoin SV: Invoice was paid after expiration". It waits for your decision with Mark as settled. The payment page asks the customer to contact you. | Cancelled |
+| Invalid | The payment did not confirm in the monitoring period. The payment page asks the customer to contact you. | Error |
 | Marked | You used Mark as settled or Mark as invalid. It shows as Marked in the Unusual filter. | Done after Mark as settled. Error after Mark as invalid, except on a payment already marked settled: Odoo does not move a Done transaction to Error, so it stays Done. Refund it from the Refund button. |
 
-Processing, Settled with Paid over or Marked, the held point of sale case, Expired and Invalid write a message on the Odoo transaction, starting with "Bitcoin SV: ". New and a plain Settled write none. Mark as invalid on a payment already marked settled writes no message there, because Odoo keeps that transaction Done. Return the money with Odoo's Refund button. A settled payment never moves back by itself. The "On-Chain Payments" list (Invoicing, Customers, On-Chain Payments) has an Unusual filter for payments that are Invalid or have an exception. A transaction that is dropped (replaced or lost) leaves the received total and the payment is New again. The buttons Mark as settled and Mark as invalid act at once, with no dialog.
+Processing, Settled with Paid over or Marked, the held point of sale case, Expired and Invalid write a message on the Odoo transaction, starting with "Bitcoin SV: ". New and a plain Settled write none. Mark as invalid on a payment already marked settled writes no message there, because Odoo keeps that transaction Done. Return the money with Odoo's Refund button. A settled payment never moves back by itself. A transaction that is dropped (replaced or lost) leaves the received total and the payment is New again. If the payment was complete on time, a lost transaction is waited for until the monitoring period is over, and then the payment expires. The buttons Mark as settled and Mark as invalid act at once, with no dialog.
+
+### Notes and the Unusual filter
+
+When the check changes the status, the message is also added as a note to the sale order, the customer invoice or the point of sale order. If there is none, for example because it was deleted, the note is added to the payment in the On-Chain Payments list. These cases also add a note:
+
+- A payment that arrives when the status is already Settled, Expired or Invalid and does not change it: one note for each transaction, with the amount and the transaction ID. For an Invalid payment, the note is added when the transaction meets the settlement conditions (for example 1 confirmation).
+- An incoming transaction that could not be verified, for example because it is too large.
+- A settled payment that Odoo could not record. The module and Odoo try again first, for up to one day.
+
+In the "On-Chain Payments" list (Invoicing > Customers > On-Chain Payments), select the Unusual filter to find invalid payments and payments with exceptions (Paid partial, Paid over, Paid late, Marked). It also shows payments on hold for a posted point of sale order and payments with one of these notes.
+
+### How long an address is monitored
+
+Every address is monitored until the monitoring period is over, two blockchain explorers have answered after that, and every detected transaction is counted. If only one of them answers, monitoring ends 7 days after its first answer. A payment that does not meet the settlement conditions yet stays monitored until it does, or until its transaction is no longer listed. If the scheduled check did not run and a payment is detected late, the payment still has the whole monitoring period to confirm, counted from that moment. A payment transaction cannot be deleted while its address is monitored or when it has received money.
 
 ## Refunds
 
 - Odoo's Refund button opens Odoo's own wizard, unchanged. A full refund pays what the "How much to refund?" setting says. A smaller amount is a custom amount in the order currency. When a refund is already active, the button opens it instead of making a second one.
 - When the refund is created, the refund transaction is pending with "Bitcoin SV: Refund successfully created! The customer needs to enter their address and claim the refund." The read-only field "Share Link" on Odoo's transaction form holds the link. Send it to the customer. The module does not send it.
 - When a refund cannot be created, Odoo shows its red notice and the refund transaction goes to Error with the reason.
-- Money Odoo never booked (an expired partial payment, a late payment that was not marked settled, an invalid payment, a held payment, or only the overpaid part) is refunded from the Refund button on the BSV payment. Its dialog has the options "Overpaid amount", "The crypto currency price, at the rate the invoice got paid.", "The crypto currency price, at the current rate.", "The invoice currency, at the rate when the refund will be sent." and "Custom amount" with a currency, and the optional "Deduction (%)". The button shows once the payment is no longer New or Processing and its money meets the settle condition of the first setting (for example 1 confirmation).
+- Money Odoo never booked (an expired partial payment, a late payment that was not marked settled, an invalid payment, a held payment, or only the overpaid part) is refunded from the Refund button on the BSV payment. Its dialog has the options "Overpaid amount", "The crypto currency price, at the rate the invoice got paid.", "The crypto currency price, at the current rate.", "The invoice currency, at the rate when the refund will be sent." and "Custom amount" with a currency, and the optional "Deduction (%)". The button shows once the payment is no longer New or Processing and its money meets the settlement conditions of the first setting (for example 1 confirmation).
 - The customer opens the claim link, sees the available claim, enters a destination and clicks "Claim Funds". The page then shows a Claims table with the destination, the method, the amount requested and the status.
 - The steps are No claim made yet, Awaiting Approval, Awaiting Payment, In Progress, Completed and Cancelled. From Awaiting Approval on, each step is written on the refund transaction as "Bitcoin SV: <step>", except the message for a payment from an outside wallet described below.
 - A claim in BSV made from the Refund button on the BSV payment is approved by the address. Every claim from Odoo's Refund button, and a claim in the order currency or another currency, waits for "Approve". For a claim in the order currency or another currency, Approve fixes the BSV amount at that moment's rate. A claim under "The crypto currency price, at the rate the invoice got paid." or "The crypto currency price, at the current rate." keeps the BSV amount set when the refund was created.
@@ -150,6 +169,20 @@ This line in the server log means the block headers sent by the blockchain servi
 Questions and bug reports: GitHub issues in the bitcoinsv-data/odoo-payment-bsv repository. For security reports see `SECURITY.md`.
 
 ## Changelog
+
+### 20.0.1.0.1
+
+- Payment page: customers who paid late, or whose payment did not confirm in time, are now asked to contact the store. Before, the page asked them to pay again.
+- A payment that arrives after the status is Settled, Expired or Invalid now adds a note to the order or invoice, with the amount or the new status. Before, such a payment could arrive without a note.
+- A payment made shortly before expiry is no longer recorded as Paid late when the scheduled check runs later, or when the blockchain explorers are temporarily unavailable.
+- A payment that was complete on time is no longer recorded as Paid late when the blockchain explorers do not list one of its transactions for a while.
+- An address is now monitored until two blockchain explorers have answered after the monitoring period. Before, monitoring could end during an outage, and a payment made at that time could be missed.
+- Mark as settled and Mark as invalid are no longer overwritten when the scheduled check runs at the same moment.
+- The notes are now also added to point of sale orders. If the order was deleted, the note is added to the payment in the On-Chain Payments list.
+- A payment transaction can no longer be deleted while its address is monitored or when it has received money. Before, the payment record was deleted with it.
+- If Odoo could not record a settled payment, the module now tries again. If it still fails, a note is added to the order or invoice.
+- A transaction that could not be verified now adds a note to the order or invoice. Before, it was only recorded in the server log.
+- After the update, every earlier payment address is checked again, to find payments that were missed.
 
 ### 20.0.1.0.0
 

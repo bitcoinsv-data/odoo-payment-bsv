@@ -169,6 +169,8 @@ class TestStoreFiles(TransactionCase):
         self.assertIn("Copyright (c) 2017-2023 btcpayserver", notice)
         doc_notice = (MODULE / "LICENSE-BTCPAY-DOC.txt").read_text(encoding="utf-8")
         self.assertIn("Copyright (c) 2017-2019 BTCPayServer", doc_notice)
+        translator_notice = (MODULE / "LICENSE-BTCPAY-TRANSLATOR.txt").read_text(encoding="utf-8")
+        self.assertIn("Copyright (c) 2024 BTCPayTranslator", translator_notice)
         self.assertTrue((MODULE / "bsv_core/_vendor/COPYING").is_file())
 
     def test_the_lgpl_ships_with_the_module(self):

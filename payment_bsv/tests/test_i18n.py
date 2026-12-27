@@ -21,6 +21,7 @@ CHECKOUT_TEXTS = (
     'Amount Paid',
     'An invoice is only valid for {minutes} minutes.\n\nReturn to {shop} if you would like to resubmit a payment.',
     'An invoice is only valid for {minutes} minutes.\n\nThis invoice expired with partial payment. Please contact us, so that we can fulfill your order.',
+    'An invoice is only valid for {minutes} minutes.\n\nThis invoice was paid after expiration. Please contact us, so that we can fulfill your order.',
     'Contact us',
     'Copied',
     'Copy',
@@ -35,6 +36,7 @@ CHECKOUT_TEXTS = (
     'Please send {amount}\nto the address below.',
     'Return to {shop}',
     "The invoice hasn't been paid in full.",
+    'This invoice has payments that failed to confirm on time. Please contact us, so that we can fulfill your order.',
     'This invoice will expire in',
     'Total Fiat',
     'Total Price',
@@ -317,6 +319,7 @@ class TestTranslations(TransactionCase):
     def test_notice_for_copied_texts_is_shipped(self):
         notice = (MODULE / "LICENSE-BTCPAY.txt").read_text(encoding="utf-8")
         self.assertIn("MIT", notice)
+        self.assertTrue((MODULE / "LICENSE-BTCPAY-TRANSLATOR.txt").is_file())
 
     def test_python_translations_load(self):
         from odoo.tools.translate import code_translations  # noqa: PLC0415

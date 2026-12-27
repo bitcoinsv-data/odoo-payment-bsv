@@ -2757,7 +2757,7 @@
       ]
     },
     {
-      "name": "Processing that loses its transaction without a double-spend verdict: back to New, then Expired",
+      "name": "Processing that loses its transaction without a double-spend verdict: back to New, Expired at the end of monitoring",
       "settings": {
         "speed_policy": "1",
         "test_mode": false,
@@ -2834,12 +2834,12 @@
         },
         {
           "after_event": 3,
-          "status": "expired",
+          "status": "new",
           "exception": "none",
           "held": "none",
-          "odoo_target": "cancel",
+          "odoo_target": "pending",
           "watching": true,
-          "delayed": false
+          "delayed": true
         },
         {
           "after_event": 4,
@@ -2851,7 +2851,7 @@
           "delayed": false
         }
       ],
-      "note": "Invalid only comes from a fully paid payment that is not settled at the end of monitoring. A payment that lost its transaction is no longer fully paid."
+      "note": "Invalid only comes from a fully paid payment that is not settled at the end of monitoring. A payment that was complete in time and lost its transaction is New until the end of monitoring, because a data service can lose a transaction for a while."
     },
     {
       "name": "conflict on a part-paid New invoice: the transaction is dropped, New without Paid partial",

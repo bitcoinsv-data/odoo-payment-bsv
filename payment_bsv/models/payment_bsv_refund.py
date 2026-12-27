@@ -931,6 +931,11 @@ class PaymentBsvRefund(models.Model):
                 locked = False
             if not locked:
                 continue
+            # Read the claim again: it can have changed before the lock.
+            self.env.invalidate_all()
+            if claim.state not in ("approved", "sent"):
+                self.env["ir.cron"]._commit_progress()
+                continue
             try:
                 with self.env.cr.savepoint():
                     # A claim that was not read with the others reads its own address if it needs to.

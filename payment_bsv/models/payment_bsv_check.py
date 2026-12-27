@@ -16,6 +16,7 @@ from ..bsv_core.address import address_from_hash160, script_for_address, script_
 from ..bsv_core.errors import CoreError, TooLarge
 from ..bsv_core.finality import is_final
 from .payment_bsv_chain import RUN_PACE
+from .payment_bsv_notify import CLOSED
 from .payment_bsv_service import NO_BUDGET
 
 _logger = logging.getLogger(__name__)
@@ -23,6 +24,13 @@ _logger = logging.getLogger(__name__)
 MAX_OUTPUTS = 50
 GONE_GAP = timedelta(minutes=10)
 DAILY_GAP = timedelta(hours=24)
+# After the end of monitoring a payment is watched until a check gets every answer. When a data
+# service stays away or a block has no proof, one answer is enough this much later.
+WATCH_EXTRA = timedelta(days=7)
+# How often a settled payment is given to Odoo's processing when it fails there.
+PROCESSING_TRIES = 4
+# How long Odoo tries to record a transaction that is done.
+POST_PROCESSING_TIME = timedelta(days=1)
 CRON_LIMIT = 100
 ADDRESS_BATCH = 20
 DOUBLE_SPEND_MAX_SUBMITS = 3
@@ -193,6 +201,8 @@ class PaymentBsvInvoice(models.Model):
                 if not locked:
                     time_left = cron._commit_progress(processed=1)
                     continue
+                # Read the payment again: it can have changed before the lock.
+                self.env.invalidate_all()
                 invoice._bsv_check_guarded(chain, answers, run_start, step)
                 time_left = cron._commit_progress(processed=1)
                 self.env.invalidate_all()
@@ -381,10 +391,11 @@ class PaymentBsvInvoice(models.Model):
         if step.get("ran") and not step.get("agreed"):
             reasons.append("the chain data is not up to date")
         if listing.more_pages:
-            # The reason is kept from the last check, so the log line is written once.
-            if "too many transactions at this address" not in (self.delayed_reason or ""):
+            if "pages" not in self._bsv_told():
                 notes.add("pages")
             reasons.append("too many transactions at this address")
+        self._bsv_first_answer(listing)
+        self._bsv_first_answer_after_the_end(listing)
         self._bsv_new_outputs(chain, listing, now, run_start, notes)
         self._bsv_recheck_final(chain, listing)
         self._bsv_status_of_unlisted(chain, listing, run_start)
@@ -412,7 +423,8 @@ class PaymentBsvInvoice(models.Model):
         """What each family said about this invoice's address in this run.
 
         `listed_at` holds, for each listed transaction, the earliest time a history answer that
-        lists it was asked for.
+        lists it was asked for. `asked_at` is the time the last answer was asked for, and
+        `reliable_at` the time the first of the reliable ones was, None when there is none.
         """
         seen, answered, reliable, more, asked = {}, set(), set(), False, {}
         for family, entries in answers.items():
@@ -436,7 +448,9 @@ class PaymentBsvInvoice(models.Model):
                 listed_at[txid] = min(times)
         listing = SimpleNamespace(
             seen=seen, answered=answered, reliable=reliable, more_pages=more,
-            status_cache={}, bitails_history=None, owner=self, listed_at=listed_at)
+            status_cache={}, bitails_history=None, owner=self, listed_at=listed_at,
+            asked_at=max(asked.values(), default=None),
+            reliable_at=min((asked[family] for family in reliable if family in asked), default=None))
         listing.families = lambda txid: self._bsv_families(listing, txid)
         return listing
 
@@ -497,6 +511,22 @@ class PaymentBsvInvoice(models.Model):
                         listing.seen.setdefault(item["txid"], {})["bitails"] = item["height"]
         return listing.bitails_history
 
+    # -- in time or late --------------------------------------------------------------------
+
+    def _bsv_first_answer(self, listing):
+        """Keep the time of the first reliable answer that was asked for after expiry.
+
+        What it lists was sent before anyone could see that the time was over: it is in time. Only
+        a payment listed later is late. Until such an answer comes, a New payment does not expire.
+        """
+        decided_from = self.expires_at + timedelta(seconds=lifecycle.EXPIRY_GRACE_SECONDS)
+        if not self.late_from and listing.reliable_at and listing.reliable_at >= decided_from:
+            self.late_from = listing.asked_at
+
+    def _bsv_in_time(self, listed_at):
+        """Whether a payment first listed at `listed_at` is in time."""
+        return not self.late_from or listed_at <= self.late_from
+
     # -- new transactions ---------------------------------------------------------
 
     def _bsv_new_outputs(self, chain, listing, now, run_start, notes):
@@ -552,17 +582,18 @@ class PaymentBsvInvoice(models.Model):
                 continue
             mined = height is not None
             first_mined = first_height is not None
-            final = True if mined else is_final(tx, chain.agreed_height + 1, chain.agreed_mtp)
+            final = True if mined else self._bsv_is_final(tx, chain)
             coinbase = core_tx.is_coinbase(tx)
-            on_time = bool(first_at <= self.expires_at
+            on_time = bool(self._bsv_in_time(first_at)
                            or (first_mined and first_height <= self.expiry_height))
             before_issue = self._bsv_before_issue(first_height)
             for vout, out in pays:
                 if len(self.output_ids) >= MAX_OUTPUTS:
-                    notes.add("many")
-                    if not output_model.search_count(
+                    if "many" not in self._bsv_told():
+                        notes.add("many")
+                    elif not output_model.search_count(
                             [("invoice_id", "=", self.id), ("txid", "=", txid)]):
-                        # Refused for the cap: it is not read again, so the line is written once.
+                        # Refused for the cap, and the note is there: it is not read again.
                         other.add(txid)
                     break
                 if output_model.search_count([("txid", "=", txid), ("vout", "=", vout)]):
@@ -677,16 +708,35 @@ class PaymentBsvInvoice(models.Model):
             entry[1] = height
 
     def _bsv_waiting_unfetched(self):
-        """True when a transaction listed before expiry is still not fetched and not vanished.
+        """The transactions listed in time that are still not fetched and not vanished.
 
         A transaction listed in a block below the height at which the address was handed out
-        would not be counted, so it is not waited for.
+        would not be counted, so it is not waited for. Returns the time the last one was first
+        listed, or False.
         """
-        return any(
-            fields.Datetime.to_datetime(entry[0]) <= self.expires_at
-            or (entry[1] and entry[1] <= self.expiry_height)
-            for entry in self._bsv_unfetched().values()
-            if len(entry) < 4 and not self._bsv_before_issue(entry[1]))
+        times = [fields.Datetime.to_datetime(entry[0]) for entry in self._bsv_unfetched().values()
+                 if len(entry) < 4 and not self._bsv_before_issue(entry[1])
+                 and (self._bsv_in_time(fields.Datetime.to_datetime(entry[0]))
+                      or (entry[1] and entry[1] <= self.expiry_height))]
+        return max(times, default=False)
+
+    def _bsv_unread(self):
+        """The listed transactions no data service could deliver: `{txid: time of the first listing}`.
+
+        One that vanished, or that is older than the address, never counts.
+        """
+        return {
+            txid: fields.Datetime.to_datetime(entry[0])
+            for txid, entry in self._bsv_unfetched().items()
+            if len(entry) < 4 and not self._bsv_before_issue(entry[1])}
+
+    def _bsv_uncounted(self):
+        """The listed transactions that are not counted: `{txid: time of the first listing}`."""
+        found = self._bsv_unread()
+        for out in self.output_ids:
+            if not (out.counted or out.gone or out.before_issue):
+                found[out.txid] = out.first_listed_at
+        return found
 
     # -- finality -----------------------------------------------------------------
 
@@ -700,8 +750,17 @@ class PaymentBsvInvoice(models.Model):
                 tx = core_tx.parse_hex(raw) if raw else None
             except CoreError:
                 continue
-            if tx and is_final(tx, chain.agreed_height + 1, chain.agreed_mtp):
+            if tx and self._bsv_is_final(tx, chain):
                 out.final = True
+
+    def _bsv_is_final(self, tx, chain):
+        """Whether the next block can include the transaction.
+
+        A wallet can write the height of the newest block into it. That block counts as soon as its
+        header is checked, before a second service names it.
+        """
+        height = max(chain.agreed_height, chain._tip_row().height or 0)
+        return is_final(tx, height + 1, chain.agreed_mtp)
 
     # -- proofs -------------------------------------------------------------------
 
@@ -724,7 +783,7 @@ class PaymentBsvInvoice(models.Model):
                 values = {"block_hash": proof["block_hash"], "block_height": proof["block_height"]}
                 if proof["coinbase_position"]:
                     values["coinbase"] = True
-                if not out.counted and out.first_listed_at > self.expires_at:
+                if not out.counted and not self._bsv_in_time(out.first_listed_at):
                     # A late output is on time only when its proven block is at or below the
                     # expiry height, not on the word of one data service.
                     values["on_time"] = bool(
@@ -750,7 +809,7 @@ class PaymentBsvInvoice(models.Model):
                 lambda o: not o.counted and o.raw_ok and o.final and not o.gone
                 and not o.before_issue):
             txid = out.txid
-            if out.first_mined and not out.block_hash and out.first_listed_at > self.expires_at:
+            if out.first_mined and not out.block_hash and not self._bsv_in_time(out.first_listed_at):
                 continue
             families = self._bsv_all_families(listing, out)
             if network == "test" and "bsva" in families and "bitails" not in families:
@@ -957,14 +1016,17 @@ class PaymentBsvInvoice(models.Model):
 
     # -- gone --------------------------------------------------------------------
 
-    def _bsv_unlisted_is_reliable(self, chain, listing, run_start):
-        """True when a txid missing from the listings really is missing (no reorg, reliable answers)."""
+    def _bsv_all_reliable(self, listing):
+        """True when every history service answered in a way that can be relied on."""
         network = self.network
-        aware_ok = set(HISTORY_FAMILIES[network]) <= listing.answered and (
+        return set(HISTORY_FAMILIES[network]) <= listing.answered and (
             {"bsva", "bananablocks"} <= listing.reliable if network == "main"
             else "bsva" in listing.reliable)
+
+    def _bsv_unlisted_is_reliable(self, chain, listing, run_start):
+        """True when a txid missing from the listings really is missing (no reorg, reliable answers)."""
         quiet = not chain.last_reorg_at or chain.last_reorg_at < run_start
-        return aware_ok and quiet
+        return self._bsv_all_reliable(listing) and quiet
 
     def _bsv_asks_status(self, listing, out, reliable):
         """Whether the gone check asks the Bitails status of `out`: on the test network, for an
@@ -1036,9 +1098,57 @@ class PaymentBsvInvoice(models.Model):
             return self.pos_closed
         return tx._bsv_pos_order_closed()
 
+    # -- what the clock may end ---------------------------------------------------
+
+    def _bsv_first_answer_after_the_end(self, listing):
+        """Keep the time of the first reliable answer that was asked for after monitoring.
+
+        The extra week counts from it and not from the clock: after a long stop of the scheduled
+        check, one call that fails in the first check decides nothing.
+        """
+        if (not self.overtime_from and listing.reliable_at
+                and listing.reliable_at >= self.monitoring_ends_at):
+            self.overtime_from = listing.reliable_at
+
+    def _bsv_week_over(self, now):
+        """Whether the extra week after monitoring is over."""
+        return bool(self.overtime_from and now >= self.overtime_from + WATCH_EXTRA)
+
+    def _bsv_blocks_known(self, chain, listing, now):
+        """Whether this check knows the block of every payment after the end of monitoring.
+
+        A data service answered, two services agree on the newest block, and no block it named still
+        waits for its proof. A week later the answer is enough.
+        """
+        end = lifecycle.monitored_until(
+            self.expires_at, self.monitoring_ends_at,
+            self._bsv_full_at(self.output_ids.filtered(lambda o: o.counted and not lifecycle._dropped(o))))
+        if not listing.reliable_at or listing.reliable_at < end:
+            return False
+        if self._bsv_week_over(now):
+            return True
+        return bool(
+            chain.last_ok_at and chain.last_ok_at >= end and not chain.floor_tripped
+            and chain.agreed_height >= (chain._tip_row().height or 0)
+            and not self.output_ids.filtered(
+                lambda o: o.counted and not o.block_hash and self._bsv_height(listing, o.txid)))
+
+    def _bsv_watch_complete(self, listing, now):
+        """Whether nothing can be missing any more after the end of monitoring.
+
+        Every service answered a question asked after it, and every listed transaction is counted.
+        A week later one answer is enough.
+        """
+        if not listing.reliable_at or listing.reliable_at < self.monitoring_ends_at:
+            return False
+        if self._bsv_week_over(now):
+            return True
+        return bool(self._bsv_all_reliable(listing) and not listing.more_pages
+                    and not self._bsv_uncounted())
+
     # -- evaluate and write ------------------------------------------------------
 
-    def _bsv_snapshot(self, listing, pos_closed):
+    def _bsv_snapshot(self, chain, listing, now, pos_closed):
         outputs = []
         # An output that is never counted plays no part in the status.
         for out in self.output_ids.filtered(lambda o: not o.before_issue):
@@ -1048,16 +1158,19 @@ class PaymentBsvInvoice(models.Model):
                 bool(out.coinbase),
                 out.double_spend_state or "pending", out.confirmations, bool(out.counted),
                 bool(out.counted_at_settlement), bool(out.gone)))
+        unfetched_at = self._bsv_waiting_unfetched()
         return lifecycle.InvoiceSnapshot(
             self.status, self.exception, self.held, self.odoo_target,
             self.accepted_at or None, self.settled_at or None, self.expires_at,
             self.monitoring_ends_at, int(self.expected_sats), int(self.threshold_sats),
             self.speed_policy or "1", bool(pos_closed), not self.is_live, outputs,
-            self._bsv_waiting_unfetched())
+            bool(unfetched_at), bool(self.late_from),
+            self._bsv_blocks_known(chain, listing, now), self._bsv_watch_complete(listing, now),
+            unfetched_at or None)
 
     def _bsv_finish(self, chain, listing, now, pos_closed, reasons, notes):
         self.ensure_one()
-        result = lifecycle.evaluate(self._bsv_snapshot(listing, pos_closed), now)
+        result = lifecycle.evaluate(self._bsv_snapshot(chain, listing, now, pos_closed), now)
         counted = self.output_ids.filtered(
             lambda o: o.counted and not o.gone
             and not (o.double_spend_state == "conflict" and o.confirmations < 1))
@@ -1098,8 +1211,10 @@ class PaymentBsvInvoice(models.Model):
         if target_changed:
             values["odoo_target"] = target
             values["odoo_target_seq"] = self.odoo_target_seq + 1
-        old_message = self._bsv_state_message()
+        old_message, old_status = self._bsv_state_message(), (self.status, self.exception)
         self.write(values)
+        if self.status in CLOSED and (self.status, self.exception) != old_status:
+            self._bsv_mark_noted()
         if target_changed:
             self._bsv_record(values["odoo_target_seq"])
         elif target in ("pending", "cancel") and (
@@ -1108,11 +1223,64 @@ class PaymentBsvInvoice(models.Model):
             # payment after Expired, a held payment after Processing): queue it once more.
             self.write({"odoo_target_seq": self.odoo_target_seq + 1})
             self._bsv_record(self.odoo_target_seq)
+        elif 0 < self._bsv_processing_errors() < PROCESSING_TRIES:
+            # Odoo stopped with an error on this payment and does not try it again by itself.
+            self.write({"odoo_target_seq": self.odoo_target_seq + 1})
+            self._bsv_record(self.odoo_target_seq)
         try:
             with self.env.cr.savepoint():
                 self._bsv_notify(notes)
         except Exception:  # noqa: BLE001 - a failed note must not undo the check
             _logger.exception("Writing the note for payment %s failed.", self.reference)
+            if not self._bsv_week_over(now):
+                self.watching = True  # The next check writes the note.
+        if self._bsv_recording():
+            self.watching = True  # The next check gives it to Odoo again or writes the note.
+
+    def _bsv_processing_errors(self):
+        """How often Odoo failed to bring its transaction to the state of this payment.
+
+        0 when it did, or when the last try is still in the queue.
+        """
+        self.ensure_one()
+        tx = self.transaction_id
+        if tx.state == "done":
+            return 0
+        rows = self.env["payment.data"].sudo().search([("transaction_id", "=", tx.id)])
+        failed = [
+            row.payload.get("bsv_seq") for row in rows
+            if row.errored and row.payload.get("bsv_target", self.odoo_target) == self.odoo_target]
+        # A try that worked leaves no row.
+        return len(failed) if self.odoo_target_seq in failed else 0
+
+    def _bsv_recording(self):
+        """Whether Odoo still has to record this settled payment, and no note tells that it could
+        not."""
+        self.ensure_one()
+        if (self.status != "settled" or self.odoo_target != "done"
+                or "unregistered" in self._bsv_told()):
+            return False
+        tx = self.transaction_id
+        if tx.state == "done":
+            return not tx.is_post_processed
+        return bool(self.env["payment.data"].sudo().search_count(
+            [("transaction_id", "=", tx.id)], limit=1))
+
+    def _bsv_not_registered(self):
+        """Whether Odoo gave up on a settled payment.
+
+        Its processing failed every time, the point of sale order was posted before Odoo added the
+        payment to it, or Odoo tried for a day to record it on the order or invoice.
+        """
+        self.ensure_one()
+        if self.status != "settled" or self.odoo_target != "done":
+            return False
+        tx = self.transaction_id
+        if tx.state == "done":
+            return not tx.is_post_processed and (
+                tx._bsv_pos_order_closed()
+                or tx.last_state_change < self.last_check_at - POST_PROCESSING_TIME)
+        return self._bsv_processing_errors() >= PROCESSING_TRIES
 
     def _bsv_completing_txid(self):
         """The transaction that brought the counted total to the threshold, or False."""

@@ -235,8 +235,8 @@ class TestPayPage(PageCase):
             self.assertNotIn("to the address below", text)
         values = invoice._bsv_page_values()
         self.assertFalse(values["show_pay"])
-        self.assertFalse(values["status_title"])
-        self.assertEqual(values["status_paragraphs"], [])
+        self.assertEqual(values["status_title"], "Invoice Expired")
+        self.assertIn("contact us", " ".join(values["status_paragraphs"]))
 
     def test_with_javascript_off_the_pay_block_is_hidden_and_the_notice_shows(self):
         # v-cloak on the pay block and a noscript notice.
@@ -323,6 +323,10 @@ class TestPayPage(PageCase):
         short = ["An invoice is only valid for 15 minutes.",
                  "This invoice expired with partial payment. Please contact us, so that we can "
                  "fulfill your order."]
+        contact = "Please contact us, so that we can fulfill your order."
+        valid = "An invoice is only valid for 15 minutes."
+        late = [valid, "This invoice was paid after expiration. " + contact]
+        unconfirmed = ["This invoice has payments that failed to confirm on time. " + contact]
         full = dict(received_sats="all")
         cases = [
             # (name, values, title, exact paragraphs, buttons)
@@ -344,15 +348,23 @@ class TestPayPage(PageCase):
              [back]),
             ("expired", dict(status="expired"), "Invoice Expired", resubmit, [back]),
             ("expired partial", dict(status="expired", exception="paid_partial", received_sats=5),
-             "Invoice Expired", short, [back]),
+             "Invoice Expired", short, []),
             ("expired late", dict(status="expired", exception="paid_late", **full),
-             "Invoice Expired", resubmit, [back]),
+             "Invoice Expired", late, []),
+            ("expired late within the tolerance",
+             dict(status="expired", exception="paid_late", received_sats=5), "Invoice Expired", late,
+             []),
             ("invalid", dict(status="invalid"), "Invoice Expired", resubmit, [back]),
-            ("invalid paid", dict(status="invalid", **full), "Invoice Expired", resubmit, [back]),
-            ("invalid partial", dict(status="invalid", received_sats=5), "Invoice Expired", short,
-             [back]),
+            ("invalid paid", dict(status="invalid", **full), "Invoice Expired", unconfirmed, []),
+            ("invalid within the tolerance", dict(status="invalid", received_sats=5),
+             "Invoice Expired", unconfirmed, []),
             ("marked invalid", dict(status="invalid", exception="marked"), "Invoice Expired",
              resubmit, [back]),
+            ("marked invalid paid", dict(status="invalid", exception="marked", **full),
+             "Invoice Expired", [contact], []),
+            ("marked invalid partial",
+             dict(status="invalid", exception="marked", received_sats=5), "Invoice Expired", short,
+             []),
         ]
         for name, values, title, paragraphs, buttons in cases:
             with self.subTest(name):
@@ -384,6 +396,101 @@ class TestPayPage(PageCase):
                 self.assertEqual(self.buttons(doc), buttons)
                 # The footer link is there on every screen because the company has an email.
                 self.assertEqual(self.footer(doc), [("Contact us", "mailto:shop@example.com")])
+
+    def test_a_payment_that_came_late_is_never_asked_for_again(self):
+        invoice = self.open_payment()
+        self.run_check(16 * 60)
+        self.assertEqual(invoice.status, "expired")
+        version = self.poll(invoice)["v"]
+        # One service lists the payment: it does not count yet, and the open page changes already.
+        self.mc.fail("bananablocks", "timeout")
+        self.pay_in_full(invoice)
+        self.run_check(60)
+        self.assertFalse(invoice.received_sats)
+        for late in (False, True):
+            answer = self.poll(invoice, version)
+            self.assertEqual("was paid after expiration" in answer["html"], late)
+            self.assertNotEqual(answer["v"], version)
+            self.assertNotIn("resubmit", answer["html"])
+            self.assertIn("Please contact us", answer["html"])
+            self.assertNotIn("/payment/bsv/return", answer["actions"])
+            version = answer["v"]
+            self.mc.heal()
+            self.run_check(60)
+        self.assertEqual((invoice.status, invoice.exception), ("expired", "paid_late"))
+
+    def test_a_payment_that_did_not_confirm_in_time_is_never_asked_for_again(self):
+        invoice = self.open_payment()
+        self.pay_in_full(invoice)
+        self.run_check()
+        self.run_check((15 + 1440) * 60 + 60)
+        self.assertEqual(invoice.status, "invalid")
+        _response, doc = self.page(invoice)
+        self.assertEqual(self.status_text(doc),
+                         "Invoice Expired This invoice has payments that failed to confirm on time. "
+                         "Please contact us, so that we can fulfill your order.")
+        self.assertEqual(self.buttons(doc), [])
+
+    def test_a_double_spend_does_not_count_as_money_that_arrived(self):
+        invoice = self.open_payment()
+        paid = self.pay_in_full(invoice)
+        self.mc.arc_status[paid.txid] = "DOUBLE_SPEND_ATTEMPTED"
+        self.run_check()
+        self.run_check(16 * 60)
+        self.assertEqual((invoice.status, invoice.received_sats), ("expired", 0))
+        _response, doc = self.page(invoice)
+        self.assertIn("resubmit a payment", self.status_text(doc))
+
+    def test_the_texts_for_a_customer_who_paid_in_every_language(self):
+        contact = {
+            "fr_FR": "Veuillez nous contacter afin que nous puissions traiter votre commande.",
+            "de_DE": "Bitte kontaktieren Sie uns, damit wir Ihren Auftrag ausführen können.",
+            "es_ES": "Por favor, contáctenos para que podamos completar su pedido.",
+            "it_IT": "Si prega di contattarci in modo da poter completare il suo ordine.",
+            "nl_NL": "Neem contact met ons op, zodat we uw bestelling kunnen vervullen.",
+            "pt_PT": "Por favor, contacte-nos para podermos concluir a sua encomenda.",
+        }
+        late = {
+            "fr_FR": "Cette facture a été payée après expiration.",
+            "de_DE": "Diese Rechnung wurde nach Ablauf bezahlt.",
+            "es_ES": "Esta factura fue pagada después del vencimiento.",
+            "it_IT": "Questa fattura è stata pagata dopo la scadenza.",
+            "nl_NL": "Deze factuur werd betaald na vervaldatum.",
+            "pt_PT": "Esta fatura foi paga após o vencimento.",
+        }
+        unconfirmed = {
+            "fr_FR": "Cette facture a des paiements qui n'ont pas été confirmés à temps.",
+            "de_DE": "Diese Rechnung hat Zahlungen, die nicht rechtzeitig bestätigt wurden.",
+            "es_ES": "Esta factura tiene pagos que no se confirmaron a tiempo.",
+            "it_IT": "Questa fattura ha pagamenti che non sono stati confermati in tempo.",
+            "nl_NL": "Deze factuur heeft betalingen die niet op tijd bevestigd zijn.",
+            "pt_PT": "Esta fatura tem pagamentos que falharam ao confirmar no prazo.",
+        }
+        valid = {
+            "fr_FR": "Une facture n'est valide que pendant 15 minutes.",
+            "de_DE": "Eine Rechnung ist nur 15 Minuten gültig.",
+            "es_ES": "Una factura es válida solo por 15 minutos.",
+            "it_IT": "Una fattura è valida solo per 15 minuti.",
+            "nl_NL": "Een factuur is slechts geldig voor 15 minuten.",
+            "pt_PT": "Uma fatura é válida apenas por 15 minutos.",
+        }
+        module = self.env["ir.module.module"].search([("name", "=", "payment_bsv")])
+        for lang in contact:
+            self.env["res.lang"]._activate_lang(lang)
+        module._update_translations(list(contact), overwrite=True)
+        invoice = self.open_payment()
+        for lang, sentence in contact.items():
+            for status, exception, expected in (
+                    ("expired", "paid_late", "%s %s %s" % (valid[lang], late[lang], sentence)),
+                    ("invalid", "none", "%s %s" % (unconfirmed[lang], sentence)),
+                    ("invalid", "marked", sentence)):
+                with self.subTest((lang, status, exception)):
+                    invoice.write({"status": status, "exception": exception,
+                                   "received_sats": invoice.expected_sats})
+                    values = invoice.with_context(lang=lang)._bsv_page_values()
+                    self.assertEqual(" ".join(values["status_paragraphs"]), expected)
+                    self.assertEqual(values["status_title"], values["t"]["invoice_expired"])
+                    self.assertFalse(values["return_url"])
 
     def test_the_rate_is_rounded_to_significant_decimals(self):
         invoice = self.open_payment()
@@ -693,25 +800,109 @@ class TestStatusAnswer(PageCase):
 
 @tagged("post_install", "-at_install", "payment_bsv")
 class TestReturnButton(PageCase):
-    """"Return to {shop}" always leads to the module's return route, on every result screen."""
+    """"Return to {shop}" always leads to the module's return route. It is on every result screen
+    except the one of a closed payment that received money."""
 
     def button(self, invoice):
         _response, doc = self.page(invoice)
         return self.buttons(doc)
 
-    def test_every_result_screen_has_the_return_button_and_the_payment_screen_has_none(self):
+    def test_a_result_screen_has_the_return_button_and_the_payment_screen_has_none(self):
         label = "Return to %s" % self.env.company.name
         self.assertEqual(self.button(self.open_payment()), [])
         for values in (dict(status="processing"), dict(status="settled"),
                        dict(status="settled", exception="marked"), dict(status="expired"),
-                       dict(status="expired", exception="paid_partial"),
-                       dict(status="expired", exception="paid_late"), dict(status="invalid"),
-                       dict(status="invalid", exception="marked")):
+                       dict(status="invalid"), dict(status="invalid", exception="marked")):
             with self.subTest(values):
                 invoice = self.with_state(**values)
                 self.assertEqual(self.button(invoice), [(label, "/payment/bsv/return")])
 
-    def test_after_expiry_a_payment_kept_new_or_partial_shows_the_return_button(self):
+    def test_a_closed_payment_that_received_money_has_no_button_to_the_payment_step(self):
+        for values in (dict(status="expired", exception="paid_partial"),
+                       dict(status="expired", exception="paid_late"), dict(status="invalid"),
+                       dict(status="invalid", exception="marked")):
+            with self.subTest(values):
+                invoice = self.with_state(received_sats=5, **values)
+                self.assertEqual(self.button(invoice), [])
+
+    def paid_and_vanished(self, **values):
+        """A payment that was complete in time, and its transaction is not listed for the moment."""
+        invoice = self.open_payment()
+        self.output(invoice, **dict({"counted": True, "gone": True}, **values))
+        invoice.write({"odoo_target": "pending"})
+        return invoice
+
+    def output(self, invoice, sats=None, **values):
+        return self.env["payment.bsv.output"].create(dict({
+            "invoice_id": invoice.id, "txid": "ab" * 32, "vout": 0,
+            "sats": sats or invoice.expected_sats, "first_listed_at": fields.Datetime.now(),
+            "on_time": True, "raw_ok": True, "final": True}, **values))
+
+    def test_a_payment_that_vanished_for_a_while_still_shows_as_processing(self):
+        invoice = self.paid_and_vanished()
+        _response, before = self.page(self.with_state(status="processing"))
+        self.advance(16 * 60)
+        self.assertIn("/timeout", self.poll(invoice)["v"])
+        _response, doc = self.page(invoice)
+        self.assertEqual(self.status_text(doc), self.status_text(before))
+        self.assertIn("Payment Received", self.status_text(doc))
+        self.assertEqual(self.buttons(doc), [
+            ("Return to %s" % self.env.company.name, "/payment/bsv/return")])
+
+    def test_a_double_spent_payment_is_not_shown_as_received(self):
+        invoice = self.paid_and_vanished()
+        self.advance(16 * 60)
+        shown = invoice._bsv_page_version()
+        invoice.output_ids.write({"gone": False, "double_spend_state": "conflict"})
+        self.assertNotEqual(invoice._bsv_page_version(), shown)
+        _response, doc = self.page(invoice)
+        self.assertNotIn("Payment Received", self.status_text(doc))
+
+    def test_a_payment_one_service_lists_shows_as_processing_when_the_time_is_over(self):
+        """The way back leads to the payment step while the transaction is a draft: no button."""
+        invoice = self.open_payment()
+        self.output(invoice)
+        _response, doc = self.page(invoice)
+        self.assertIn(invoice.address, words(doc.get_element_by_id("bsv-pay-block")))
+        self.advance(16 * 60)
+        _response, doc = self.page(invoice)
+        self.assertIn("Payment Received", self.status_text(doc))
+        self.assertEqual(self.buttons(doc), [])
+
+    def test_a_part_payment_has_no_way_back_when_the_time_is_over(self):
+        invoice = self.with_state(status="new", exception="paid_partial", received_sats=5)
+        self.output(invoice, sats=5, counted=True)
+        self.advance(16 * 60)
+        _response, doc = self.page(invoice)
+        self.assertIn("Invoice Expired", self.status_text(doc))
+        self.assertIn("Please contact us", self.status_text(doc))
+        self.assertEqual(self.buttons(doc), [])
+
+    def test_a_part_payment_one_service_lists_shows_as_expired_when_the_time_is_over(self):
+        invoice = self.open_payment()
+        self.output(invoice, sats=5)
+        self.advance(16 * 60)
+        _response, doc = self.page(invoice)
+        self.assertIn("Invoice Expired", self.status_text(doc))
+        self.assertIn("Please contact us", self.status_text(doc))
+        self.assertNotIn("resubmit", self.status_text(doc))
+        self.assertEqual(self.buttons(doc), [])
+
+    def test_a_payment_that_cannot_be_read_is_not_asked_for_again(self):
+        listed = fields.Datetime.to_string(fields.Datetime.now())
+        for values in (dict(large_txids="cd" * 32),
+                       dict(unfetched_txids=json.dumps({"cd" * 32: [listed, 0]}))):
+            with self.subTest(values):
+                invoice = self.with_state(status="expired")
+                before = invoice._bsv_page_version()
+                invoice.write(values)
+                self.assertNotEqual(invoice._bsv_page_version(), before)
+                _response, doc = self.page(invoice)
+                self.assertNotIn("resubmit", self.status_text(doc))
+                self.assertIn("Please contact us", self.status_text(doc))
+                self.assertEqual(self.buttons(doc), [])
+
+    def test_after_expiry_a_payment_kept_new_shows_the_return_button(self):
         label = "Return to %s" % self.env.company.name
         invoice = self.open_payment()
         self.assertEqual(self.button(invoice), [])
@@ -724,8 +915,9 @@ class TestReturnButton(PageCase):
         self.assertNotEqual(invoice._bsv_page_version(), before)
         self.assertIn('href="/payment/bsv/return"', invoice._bsv_render_fragments(
             invoice._bsv_page_values())["actions"])
+        # A customer who has paid something is not led back to the payment step.
         invoice.write({"exception": "paid_partial", "received_sats": int(invoice.expected_sats * 0.4)})
-        self.assertEqual(self.button(invoice), [(label, "/payment/bsv/return")])
+        self.assertEqual(self.button(invoice), [])
 
     def test_the_target_is_the_same_for_every_channel(self):
         label = "Return to %s" % self.env.company.name

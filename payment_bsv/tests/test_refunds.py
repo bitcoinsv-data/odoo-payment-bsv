@@ -1062,6 +1062,25 @@ class TestClaimLifecycle(RefundCase):
         rollback.assert_called_once()
         self.assertEqual([claim.txid for claim in claims], [tx.txid, False])
 
+    def test_a_claim_cancelled_while_the_check_asks_the_services_stays_cancelled(self):
+        """The merchant cancels the claim after the check chose it and before the check locks it."""
+        claim = self.claim_at("approved")
+        self.pay(claim.refund_address, 40000)
+        claim_class = type(self.Claim)
+        original = claim_class._bsv_read_history
+
+        def slow_answers(records, claims):
+            answers = original(records, claims)
+            self.assertEqual(claims.mapped("state"), ["approved"])
+            self.env.cr.execute(
+                "UPDATE payment_bsv_refund SET state = 'cancelled' WHERE id = %s", (claim.id,))
+            return answers
+
+        with patch.object(claim_class, "_bsv_read_history", slow_answers):
+            self.Claim._bsv_check_open()
+        self.env.invalidate_all()
+        self.assertEqual((claim.state, claim.txid), ("cancelled", False))
+
     def test_nothing_found_leaves_the_claim_awaiting_payment(self):
         claim = self.claim_at("approved")
         self.run_check()

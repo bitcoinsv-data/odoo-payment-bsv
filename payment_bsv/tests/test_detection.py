@@ -1421,7 +1421,7 @@ class TestOutputLimits(DetectionCase):
             self.run_check()
         self.assertEqual(len(invoice.output_ids), 50)
         self.assertEqual(invoice.received_sats, 50000)
-        self.assertIn("More than 50 payments reached address %s. Only the first 50 are counted."
+        self.assertIn("Address %s has more than 50 payments, only the first 50 will be counted."
                       % invoice.address, " ".join(logs.output))
         self.run_check(60)
         self.assertEqual(len(invoice.output_ids), 50)
@@ -1439,9 +1439,11 @@ class TestOutputLimits(DetectionCase):
         self.mc.main.add_to_mempool(late)
         with self.assertLogs(NOTIFY_MODULE, "WARNING") as logs:
             self.run_check(60)
-        self.assertEqual(len([line for line in logs.output if "More than 50 payments" in line]), 1)
-        before = self.raw_calls(late.txid)
+        self.assertEqual(len([line for line in logs.output if "more than 50 payments" in line]), 1)
         with self.assertNoLogs(NOTIFY_MODULE, "WARNING"):
+            # The note is written, so the next check puts the transaction aside and never reads it again.
+            self.run_check(60)
+            before = self.raw_calls(late.txid)
             self.run_check(60)
             self.run_check(60)
         self.assertEqual(self.raw_calls(late.txid), before)
@@ -1454,7 +1456,7 @@ class TestOutputLimits(DetectionCase):
             self.run_check()
         self.assertTrue(invoice.delayed)
         self.assertIn("too many transactions at this address", invoice.delayed_reason)
-        self.assertIn("Address %s has more transactions than can be checked." % invoice.address,
+        self.assertIn("Address %s has too many transactions." % invoice.address,
                       " ".join(logs.output))
         with self.assertNoLogs(NOTIFY_MODULE, "WARNING"):
             self.run_check(60)

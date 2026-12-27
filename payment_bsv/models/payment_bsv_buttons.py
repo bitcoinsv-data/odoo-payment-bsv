@@ -174,3 +174,4 @@ class PaymentBsvInvoice(models.Model):
         counted.write({"counted_at_settlement": True})
         (invoice.output_ids - counted).filtered("counted_at_settlement").write(
             {"counted_at_settlement": False})
+        invoice._bsv_mark_noted()

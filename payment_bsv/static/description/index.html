@@ -49,7 +49,7 @@
     <h2 class="oe_slogan">Setup</h2>
     <div class="oe_span12">
       <ol>
-        <li>Copy the module into your Odoo addons path, restart Odoo, update the apps list and install "Bitcoin SV (BSV) Payments".</li>
+        <li>Copy the module into your Odoo addons path, restart Odoo, go to Apps and update the apps list. Select Extra in the filters and install "Bitcoin SV (BSV) Payments".</li>
         <li>Open Invoicing &gt; Configuration &gt; Online Payments (or Website &gt; Configuration &gt; eCommerce &gt; Payments, or Sales &gt; Configuration &gt; Payments) and open Bitcoin SV.</li>
         <li>In the Credentials section, click "Set up a wallet", paste the extended public key and click Continue.</li>
         <li>Check the 10 addresses against your wallet and click Confirm. A main network key switches the provider on and publishes it. A test network key sets test mode and leaves it unpublished, for internal users to test.</li>
@@ -75,16 +75,17 @@
         <tr><td style="padding: 4px 8px;">New, Paid partial</td><td style="padding: 4px 8px;">Some money arrived, less than the price. The page asks for the rest. If the rest arrives before expiry, the payment moves on to Processing by itself.</td></tr>
         <tr><td style="padding: 4px 8px;">Processing</td><td style="padding: 4px 8px;">Enough money was seen and is waiting for the confirmations you chose. The transaction is pending.</td></tr>
         <tr><td style="padding: 4px 8px;">Processing, Paid over</td><td style="padding: 4px 8px;">As Processing, and more than the price was sent.</td></tr>
-        <tr><td style="padding: 4px 8px;">Settled</td><td style="padding: 4px 8px;">The settle condition is met. The transaction is done and Odoo books the payment.</td></tr>
+        <tr><td style="padding: 4px 8px;">Settled</td><td style="padding: 4px 8px;">The settlement conditions are met. The transaction is done and Odoo books the payment.</td></tr>
         <tr><td style="padding: 4px 8px;">Settled, Paid over</td><td style="padding: 4px 8px;">Settled with more than the price. The transaction is done and shows "Bitcoin SV: This is an overpayment of the initial amount."</td></tr>
         <tr><td style="padding: 4px 8px;">Settled, point of sale order posted</td><td style="padding: 4px 8px;">Odoo refuses payments on a posted or invoiced point of sale order. The transaction stays Pending with the message "You cannot edit a payment for a posted order." Refund it from the Refund button.</td></tr>
         <tr><td style="padding: 4px 8px;">Expired</td><td style="padding: 4px 8px;">Nothing counted before the invoice expired. The transaction is cancelled.</td></tr>
         <tr><td style="padding: 4px 8px;">Expired, Paid partial</td><td style="padding: 4px 8px;">Part of the price arrived before expiry. The transaction is cancelled. Refund it from the Refund button.</td></tr>
-        <tr><td style="padding: 4px 8px;">Expired, Paid late</td><td style="padding: 4px 8px;">The full amount arrived after expiry. The transaction is cancelled. It waits for your decision with Mark as settled.</td></tr>
-        <tr><td style="padding: 4px 8px;">Invalid</td><td style="padding: 4px 8px;">The payment did not confirm in the monitoring period. The transaction is in error.</td></tr>
+        <tr><td style="padding: 4px 8px;">Expired, Paid late</td><td style="padding: 4px 8px;">The full amount was detected after expiry. The transaction is cancelled. It waits for your decision with Mark as settled. The payment page asks the customer to contact you.</td></tr>
+        <tr><td style="padding: 4px 8px;">Invalid</td><td style="padding: 4px 8px;">The payment did not confirm in the monitoring period. The transaction is in error. The payment page asks the customer to contact you.</td></tr>
         <tr><td style="padding: 4px 8px;">Marked</td><td style="padding: 4px 8px;">You used Mark as settled or Mark as invalid.</td></tr>
       </table>
-      <p>Payments that are Invalid or have an exception are in the On-Chain Payments list with the Unusual filter.</p>
+      <p>A payment that arrives after the status is Settled, Expired or Invalid adds a note to the order or invoice, with the amount or the new status.</p>
+      <p>Select the Unusual filter in the On-Chain Payments list to find invalid payments, payments with exceptions (Paid partial, Paid over, Paid late, Marked) and payments with such a note.</p>
     </div>
     <div class="oe_span12">
       <div class="oe_bg_img">
@@ -100,7 +101,7 @@
     <div class="oe_span12">
       <ul>
         <li>Odoo's Refund button opens Odoo's own wizard. A full refund pays what the "How much to refund?" setting says. A smaller amount is a custom amount in the order currency.</li>
-        <li>Money Odoo never booked is refunded from the Refund button on the BSV payment, with an optional deduction in percent. The button shows once the payment is no longer New or Processing and its money meets the settle condition you chose (for example 1 confirmation).</li>
+        <li>Money Odoo never booked is refunded from the Refund button on the BSV payment, with an optional deduction in percent. The button shows once the payment is no longer New or Processing and its money meets the settlement conditions you chose (for example 1 confirmation).</li>
         <li>The customer opens a claim link and gives a Bitcoin SV address. A claim in BSV made from the Refund button on the BSV payment is approved by the address. Every claim from Odoo's Refund button, and a claim in the order currency or another currency, waits for "Approve". For a claim in the order currency or another currency, Approve fixes the BSV amount at that moment's rate. A claim under one of the two crypto currency price options keeps the BSV amount set when the refund was created. After approval the scheduled check watches the destination. A payment of exactly the amount, mined after the approval, is found by itself. A payment that spends outputs the module recorded for the shop's own payments moves the refund to In Progress by itself. Any other payment waits with "A payment that was made to an approved payout by an external wallet is waiting for your confirmation." Click "Mark as already paid" to move it to In Progress. One confirmation completes the refund.</li>
       </ul>
     </div>

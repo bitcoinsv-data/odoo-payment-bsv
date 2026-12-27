@@ -56,6 +56,9 @@ class PaymentBsvOutput(models.Model):
     gone = fields.Boolean()
     replaced_noted = fields.Boolean(
         help="The line saying that this transaction was replaced is on the payment record.")
+    noted = fields.Boolean(
+        help="A note already reported this money, or it had arrived before the merchant made a "
+             "decision.")
     families = fields.Char(
         readonly=True,
         help="The chain data services that listed this transaction for the address, in any check.")

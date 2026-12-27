@@ -15,12 +15,13 @@ from markupsafe import Markup
 from odoo import fields, models
 from odoo.tools.misc import formatLang
 
-from ..bsv_core import bip21
+from ..bsv_core import bip21, lifecycle
 from .payment_bsv_refund import CLAIM_TEXTS, CLAIM_TITLE
 
 CHAIN_NAME = "Bitcoin SV"
 SVG_PATH = re.compile(r'<path[^>]* d="([^"]*)"')
 SVG_VIEW_BOX = re.compile(r'viewBox="([^"]*)"')
+SENTENCE_END = re.compile(r"(?<=\.)\s+")
 
 # Poll interval in seconds for each page kind: New and Processing 5, Expired while watched 30.
 POLL_FAST = 5
@@ -97,10 +98,13 @@ class PaymentBsvInvoice(models.Model):
         """Which screen the page shows: Expired, Invalid and Marked invalid share one."""
         self.ensure_one()
         status, exception = self.status, self.exception
+        if status == "processing" or (status == "new" and self._bsv_seen_in_full()):
+            return "processing"
+        if status == "new" and self._bsv_countdown_seconds() == 0 and self._bsv_money_seen():
+            # Not paid in full, and the check has not closed it yet. The customer sees what to do.
+            return "expired"
         if status == "new":
             return "partial" if exception == "paid_partial" else "new"
-        if status == "processing":
-            return "processing"
         if status == "settled":
             return "settled"
         return "expired"
@@ -109,11 +113,38 @@ class PaymentBsvInvoice(models.Model):
         """The text the page script compares to find out whether the status changed."""
         self.ensure_one()
         version = "%s/%s/%s" % (self.status, self.exception, int(self.received_sats or 0))
-        if self._bsv_page_kind() in ("new", "partial") and self._bsv_countdown_seconds() == 0:
+        kind = self._bsv_page_kind()
+        if self.status == "new" and self._bsv_countdown_seconds() == 0:
             # Time ran out while the server still keeps the payment open: the page changes (the
             # pay block goes and the return button shows), so a page that is open sees the change.
             version += "/timeout"
+        if kind == "expired" and not self.received_sats and self._bsv_money_seen():
+            # A payment was listed that does not count yet: the page changes already.
+            version += "/seen"
+        if self.status == "new" and kind == "processing":
+            version += "/full"
         return version
+
+    def _bsv_money_seen(self):
+        """Whether a payment reached the address, counted already or not. A double spend and a
+        payment that vanished are none."""
+        self.ensure_one()
+        return bool(
+            int(self.received_sats or 0) > 0 or self.large_txids or self._bsv_unread()
+            or self.output_ids.filtered(lambda o: not o.before_issue and not lifecycle._dropped(o)))
+
+    def _bsv_seen_in_full(self):
+        """Whether a payment that is still New when the time is over was paid in full.
+
+        One of its transactions vanished for the moment, or it waits for the second data service.
+        """
+        self.ensure_one()
+        if self._bsv_countdown_seconds() > 0:
+            return False
+        seen = self.output_ids.filtered(
+            lambda o: not o.before_issue and not lifecycle._conflicted(o)
+            and o.on_time and (o.counted or (o.raw_ok and o.final and not o.gone)))
+        return bool(seen) and sum(seen.mapped("sats")) >= self.threshold_sats
 
     def _bsv_poll_seconds(self):
         """Seconds until the page asks again; 0 stops the polling."""
@@ -170,6 +201,13 @@ class PaymentBsvInvoice(models.Model):
                 "An invoice is only valid for {minutes} minutes.\n\n"
                 "This invoice expired with partial payment. Please contact us, so that we can "
                 "fulfill your order."),
+            "invoice_paidlate_body": _(
+                "An invoice is only valid for {minutes} minutes.\n\n"
+                "This invoice was paid after expiration. Please contact us, so that we can fulfill "
+                "your order."),
+            "invoice_unconfirmed_body": _(
+                "This invoice has payments that failed to confirm on time. Please contact us, so "
+                "that we can fulfill your order."),
             "return_to_store": _("Return to {shop}"),
             "contact_us": _("Contact us"),
             "copy": _("Copy"),
@@ -202,9 +240,23 @@ class PaymentBsvInvoice(models.Model):
         elif kind == "expired":
             title = texts["invoice_expired"]
             minutes = self.invoice_expiration
+            # A customer who has paid is never asked to pay again.
+            if self.status == "expired" and self.exception == "paid_late":
+                body = texts["invoice_paidlate_body"].format(minutes=minutes)
+            elif (self.status == "invalid" and self.exception != "marked"
+                    and self._bsv_money_seen()):
+                body = texts["invoice_unconfirmed_body"]
             # The partial text shows when more than 0 is paid and more than 0 is still due.
-            if int(self.received_sats or 0) > 0 and self._bsv_due_sats() > 0:
+            elif int(self.received_sats or 0) > 0 and self._bsv_due_sats() > 0:
                 body = texts["invoice_paidpartial_body"].format(minutes=minutes)
+            elif self._bsv_money_seen():
+                # Closed by the merchant, or a payment was seen that does not count yet. The first
+                # and the last sentence of the part-paid text fit here: how long an invoice is
+                # valid, and to contact the shop.
+                sentences = SENTENCE_END.split(
+                    texts["invoice_paidpartial_body"].format(minutes=minutes))
+                return title, sentences[-1:] if self.status == "invalid" else [
+                    sentences[0], sentences[-1]]
             else:
                 body = texts["invoice_expired_body"].format(
                     minutes=minutes, shop=self.company_id.name or "")
@@ -230,12 +282,18 @@ class PaymentBsvInvoice(models.Model):
         shop = company.name or ""
         title, paragraphs = self._bsv_status_block(texts, kind)
         due = self._bsv_due_sats()
-        # "Return to {shop}" is on every result screen. "Contact us" is the footer link, shown
-        # only when the company has an email address.
-        # After expiry a payment the server still keeps New or Partial (the check decides) has no
-        # pay block, so it has the button too.
-        timed_out = kind in ("new", "partial") and self._bsv_countdown_seconds() == 0
-        return_url = RETURN_ROUTE if kind in ("processing", "settled", "expired") or timed_out else False
+        # "Return to {shop}" is on every result screen, except when the customer has paid and Odoo
+        # does not know it: the way back leads to the payment step of the shop then. "Contact us" is
+        # the footer link, shown only when the company has an email address.
+        # After expiry a payment the server still keeps New (the check decides) has no pay block, so
+        # it has the button too.
+        if kind == "processing":
+            way_back = self.status == "processing" or self.odoo_target == "pending"
+        elif kind == "expired":
+            way_back = not self._bsv_money_seen()
+        else:
+            way_back = kind == "settled" or self._bsv_countdown_seconds() == 0
+        return_url = RETURN_ROUTE if way_back else False
         contact_url = "mailto:%s" % company.email if company.email else False
         values = {
             "invoice": self,

@@ -690,7 +690,7 @@ class TestLifecycleUnits(CoreCase):
         result = lifecycle.evaluate(snap, now)
         self.assertEqual(result.next_check_at - now, datetime.timedelta(seconds=600))
 
-    def test_a_new_payment_is_due_one_minute_before_expiry_and_at_expiry(self):
+    def test_a_new_payment_is_due_one_minute_before_expiry_and_ten_seconds_after_it(self):
         snap, _now = self.snapshot()
         expires = snap.expires_at
         minute = datetime.timedelta(seconds=60)
@@ -698,10 +698,61 @@ class TestLifecycleUnits(CoreCase):
         self.assertEqual(before.next_check_at, expires - minute)
         last = lifecycle.evaluate(snap, expires - minute)
         self.assertEqual(last.next_check_at, expires)
+        ten = datetime.timedelta(seconds=10)
+        end = lifecycle.evaluate(snap._replace(decided=False), expires)
+        self.assertEqual((end.status, end.next_check_at), ("new", expires + ten))
         self.assertEqual(lifecycle.evaluate(snap, expires).status, "expired")
-        after = lifecycle.evaluate(snap, expires + datetime.timedelta(seconds=5))
-        self.assertEqual(after.next_check_at, expires + datetime.timedelta(seconds=65))
-        self.assertEqual(lifecycle.expiry_checks(expires), [expires - minute, expires])
+        after = lifecycle.evaluate(snap, expires + datetime.timedelta(seconds=15))
+        self.assertEqual(after.next_check_at, expires + datetime.timedelta(seconds=75))
+        self.assertEqual(lifecycle.expiry_checks(expires), [expires - minute, expires + ten])
+
+    def test_a_payment_expires_only_after_an_answer_asked_after_expiry(self):
+        snap, _now = self.snapshot(decided=False)
+        for minutes in (0, 60, 3000):
+            at = snap.expires_at + datetime.timedelta(minutes=minutes)
+            result = lifecycle.evaluate(snap, at)
+            self.assertEqual((result.status, result.odoo_target, result.delayed, result.watching),
+                             ("new", "draft", True, True))
+        self.assertEqual(lifecycle.evaluate(snap._replace(decided=True), at).status, "expired")
+        # A Processing payment whose money is gone waits for it too: a new payment can be in it.
+        lost = snap._replace(status="processing", odoo_target="pending")
+        result = lifecycle.evaluate(lost, snap.expires_at)
+        self.assertEqual((result.status, result.odoo_target), ("new", "pending"))
+        self.assertEqual(
+            lifecycle.evaluate(lost._replace(decided=True), snap.expires_at).status, "expired")
+
+    def test_a_listed_payment_made_in_time_is_waited_for_until_it_counts(self):
+        """Also when two services list it, and the proof of its block is missing."""
+        for families in (("bsva",), ("bsva", "bitails")):
+            snap, _now = self.snapshot(outputs=(self.output(counted=False, families=families),))
+            result = lifecycle.evaluate(snap, snap.expires_at)
+            self.assertEqual((result.status, result.delayed), ("new", True), families)
+            self.assertEqual(lifecycle.evaluate(snap, snap.monitoring_ends_at).status, "expired")
+
+    def test_a_payment_is_invalid_only_when_the_blocks_are_known(self):
+        output = self.output(confirmations=0)
+        snap, _now = self.snapshot(
+            status="processing", odoo_target="pending", outputs=(output,), blocks_known=False)
+        result = lifecycle.evaluate(snap, snap.monitoring_ends_at)
+        self.assertEqual((result.status, result.odoo_target, result.delayed, result.watching),
+                         ("processing", "pending", True, True))
+        result = lifecycle.evaluate(snap._replace(blocks_known=True), snap.monitoring_ends_at)
+        self.assertEqual((result.status, result.delayed), ("invalid", False))
+
+    def test_the_watch_ends_only_with_a_complete_check(self):
+        snap, _now = self.snapshot(status="expired", odoo_target="cancel", watch_complete=False)
+        self.assertTrue(lifecycle.evaluate(snap, snap.monitoring_ends_at).watching)
+        self.assertFalse(lifecycle.evaluate(
+            snap._replace(watch_complete=True), snap.monitoring_ends_at).watching)
+        self.assertTrue(lifecycle.evaluate(
+            snap._replace(watch_complete=True),
+            snap.monitoring_ends_at - datetime.timedelta(seconds=1)).watching)
+
+    def test_the_checks_slow_down_an_hour_after_the_monitoring_end(self):
+        snap, _now = self.snapshot(status="expired", odoo_target="cancel", watch_complete=False)
+        for minutes, seconds in ((0, 60), (59, 60), (60, 600), (5000, 600)):
+            at = snap.monitoring_ends_at + datetime.timedelta(minutes=minutes)
+            self.assertEqual((lifecycle.evaluate(snap, at).next_check_at - at).total_seconds(), seconds)
 
     def test_only_a_new_payment_is_due_at_expiry_and_every_payment_at_monitoring_end(self):
         output = self.output(sats=1000, confirmations=0)
@@ -750,8 +801,23 @@ class TestLifecycleUnits(CoreCase):
         self.assertEqual((result.status, result.exception, result.odoo_target),
                          ("new", "paid_partial", "pending"))
         later = lifecycle.evaluate(snap, now + datetime.timedelta(minutes=16))
-        self.assertEqual((later.status, later.exception, later.odoo_target),
+        self.assertEqual((later.status, later.exception, later.odoo_target, later.delayed),
+                         ("new", "paid_partial", "pending", True))
+        end = lifecycle.evaluate(snap, now + datetime.timedelta(minutes=15 + 1440))
+        self.assertEqual((end.status, end.exception, end.odoo_target),
                          ("expired", "paid_partial", "cancel"))
+
+    def test_only_a_payment_that_was_complete_in_time_is_waited_for_after_it_vanished(self):
+        for lost, status in (
+                ({"sats": 1000}, "new"),
+                ({"sats": 900}, "expired"),
+                ({"sats": 1000, "on_time": False}, "expired"),
+                ({"sats": 1000, "double_spend_state": "conflict", "confirmations": 0}, "expired")):
+            for before in ("new", "processing"):
+                snap, now = self.snapshot(
+                    status=before, odoo_target="pending", outputs=(self.output(gone=True, **lost),))
+                result = lifecycle.evaluate(snap, now + datetime.timedelta(minutes=16))
+                self.assertEqual(result.status, status, (before, lost))
 
     def test_a_conflict_drops_the_transaction_until_it_is_mined(self):
         snap, now = self.snapshot(
